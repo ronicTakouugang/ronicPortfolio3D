@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B · Field notes · mockup</title>
+<!-- Mockup only: fonts come from Google Fonts here. The build self-hosts them (Fontsource, woff2, font-display: swap). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F6F3EC;
+    --surface: #ECE7DC;
+    --ink: #1A1917;
+    --ink-2: #4B4842;
+    --ink-3: #6A665E;
+    --accent: #2340C4;
+    --accent-hover: #1A33A3;
+    --rule: #D9D2C5;
+    --ui-border: #827C71;
+    --success: #1D6B40;
+    --warning: #8A5300;
+    --error: #B3261E;
+
+    --font-display: "Newsreader", Georgia, serif;
+    --font-text: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+
+    --step--1: 0.8125rem;                                  /* 13 */
+    --step-0: 0.9375rem;                                   /* 15 */
+    --step-1: 1.125rem;                                    /* 18 */
+    --step-2: clamp(1.25rem, 1.1rem + 0.5vw, 1.375rem);    /* 20 → 22 */
+    --step-3: clamp(1.5rem, 1.25rem + 0.8vw, 1.75rem);     /* 24 → 28 */
+    --step-4: clamp(1.875rem, 1.4rem + 1.4vw, 2.25rem);    /* 30 → 36 */
+    --step-5: clamp(2.25rem, 1.6rem + 2vw, 2.875rem);      /* 36 → 46 */
+    --step-6: clamp(2.5rem, 1.5rem + 3.2vw, 3.75rem);      /* 40 → 60 */
+    --step-7: clamp(2.75rem, 1.2rem + 4.8vw, 5.25rem);     /* 44 → 84 */
+
+    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+    --s-6: 32px; --s-7: 48px; --s-8: 72px; --s-9: 96px; --s-10: 144px;
+    --margin: clamp(20px, 5vw, 72px);
+    --gutter: clamp(16px, 2vw, 28px);
+    --ease: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 var(--step-1)/1.6 var(--font-text); -webkit-font-smoothing: antialiased;
+  }
+  p, figcaption { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .mono { font-family: var(--font-mono); font-size: var(--step--1); }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--margin); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .todo { font-family: var(--font-mono); font-size: var(--step--1); color: var(--warning); border-bottom: 1px dashed currentColor; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Masthead */
+  .masthead { border-bottom: 3px double var(--ink); }
+  .masthead .wrap { display: flex; align-items: center; gap: var(--s-6); min-height: 76px; }
+  .wordmark { font: 500 1.375rem/1 var(--font-display); font-variation-settings: "opsz" 36; color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
+  .wordmark i { font-style: italic; color: var(--ink-3); font-weight: 400; }
+  .nav { display: flex; gap: var(--s-5); }
+  .nav a { color: var(--ink-2); text-decoration: none; font-size: var(--step-0); padding: 12px 0; }
+  .nav a:hover { color: var(--ink); text-decoration: underline; }
+  .nav a[aria-current] { color: var(--ink); font-weight: 700; }
+  .tools { display: flex; align-items: center; gap: var(--s-4); }
+  .tools .cv { color: var(--ink); font-weight: 500; font-size: var(--step-0); min-height: 44px; display: inline-flex; align-items: center; }
+  .lang { display: inline-flex; gap: 2px; font: 500 var(--step--1)/1 var(--font-mono); }
+  .lang button { background: none; border: 0; min-width: 40px; min-height: 44px; font: inherit; color: var(--ink-3); cursor: pointer; }
+  .lang button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+
+  /* Hero */
+  .hero { padding: var(--s-8) 0 var(--s-7); row-gap: var(--s-6); }
+  .hero-main { grid-column: 1 / span 8; }
+  .meta-line { margin: 0 0 var(--s-5); color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  h1 {
+    margin: 0; font-family: var(--font-display); font-variation-settings: "opsz" 72; font-weight: 400;
+    font-size: var(--step-7); line-height: 1.02; letter-spacing: -0.022em;
+  }
+  h1 em { font-style: italic; font-weight: 400; }
+  .lead { margin: var(--s-5) 0 0; font-size: var(--step-2); line-height: 1.5; color: var(--ink-2); max-width: 36em; }
+  .actions { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; font: 700 var(--step-0)/1 var(--font-text); text-decoration: none; transition: background-color 150ms var(--ease); }
+  .btn-primary { background: var(--accent); color: var(--paper); }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { border: 1px solid var(--ink); color: var(--ink); }
+  .btn-secondary:hover { background: var(--surface); }
+  .text-links { display: flex; gap: var(--s-5); }
+  .text-links a { min-height: 44px; display: inline-flex; align-items: center; font-size: var(--step-0); }
+
+  .sidenote { grid-column: 10 / span 3; align-self: end; font-size: var(--step-0); color: var(--ink-2); }
+  .sidenote h2 { font: 500 var(--step--1)/1.3 var(--font-mono); color: var(--ink-3); margin: 0 0 var(--s-3); }
+  .sidenote ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .sidenote li { padding: var(--s-3) 0; border-bottom: 1px solid var(--rule); line-height: 1.45; }
+  .sidenote li b { display: block; font: 500 var(--step-3)/1.1 var(--font-display); font-variation-settings: "opsz" 36; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+
+  /* Figure 1 */
+  .fig { margin: var(--s-7) 0 0; padding-top: var(--s-5); border-top: 1px solid var(--ink); }
+  .fig .chart { grid-column: 1 / span 9; }
+  .fig figcaption { grid-column: 10 / span 3; font-size: var(--step-0); color: var(--ink-2); line-height: 1.5; }
+  .fig figcaption b { color: var(--ink); }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { font-family: var(--font-text); fill: var(--ink-2); }
+  .chart .tick { font-family: var(--font-mono); font-size: 12.5px; fill: var(--ink-3); }
+
+  /* Work */
+  .work { padding: var(--s-10) 0 var(--s-9); }
+  .work-head { border-top: 3px double var(--ink); padding-top: var(--s-5); margin-bottom: var(--s-8); }
+  .work-head h2 { grid-column: 1 / span 8; margin: 0; font: 400 var(--step-6)/1 var(--font-display); font-variation-settings: "opsz" 72; letter-spacing: -0.02em; }
+  .work-head p { grid-column: 10 / span 3; margin: 0; color: var(--ink-2); font-size: var(--step-0); }
+
+  .entry { position: relative; row-gap: var(--s-5); }
+  .entry figure { grid-column: 1 / span 6; margin: 0; }
+  .entry figure img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .entry figure figcaption { margin-top: var(--s-2); color: var(--ink-3); }
+  .entry-body { grid-column: 7 / span 6; padding-left: var(--s-5); border-left: 1px solid var(--rule); }
+  .entry .kicker { margin: 0; color: var(--ink-3); }
+  .entry h3 { margin: var(--s-2) 0 0; font: 500 var(--step-5)/1.02 var(--font-display); font-variation-settings: "opsz" 60; letter-spacing: -0.015em; }
+  .entry h3 a { color: var(--ink); text-decoration: none; }
+  .entry h3 a::after { content: ""; position: absolute; inset: 0; }
+  .entry:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+  .dek { margin: var(--s-4) 0 0; font: italic 400 var(--step-2)/1.45 var(--font-display); font-variation-settings: "opsz" 20; color: var(--ink-2); }
+  .finding { margin: var(--s-6) 0 0; padding: var(--s-4) 0 0; border-top: 1px solid var(--ink); }
+  .finding .num { font: 400 var(--step-7)/0.9 var(--font-display); font-variation-settings: "opsz" 72; color: var(--accent); letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+  .finding p { margin: var(--s-2) 0 0; max-width: 34em; }
+  .stack { margin: var(--s-5) 0 0; color: var(--ink-2); }
+  .entry-links { margin-top: var(--s-5); display: flex; gap: var(--s-5); flex-wrap: wrap; }
+  .entry-links a { position: relative; z-index: 1; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; font-size: var(--step-0); }
+  .entry-links a.quiet { color: var(--ink-2); font-weight: 400; }
+
+  /* Tokens annex */
+  .spec { padding: var(--s-9) 0; background: var(--surface); border-top: 1px solid var(--ui-border); }
+  .spec h2 { font: 500 var(--step-4)/1.1 var(--font-display); margin: 0 0 var(--s-2); }
+  .spec .intro { margin: 0 0 var(--s-7); color: var(--ink-2); max-width: 70ch; }
+  .spec h3 { font: 500 var(--step--1)/1 var(--font-mono); color: var(--ink-3); margin: 0 0 var(--s-4); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-3); margin-bottom: var(--s-8); }
+  .sw { background: var(--paper); border: 1px solid var(--rule); }
+  .sw i { display: block; height: 56px; }
+  .sw div { padding: 10px 12px; font: 400 12.5px/1.5 var(--font-mono); color: var(--ink-2); }
+  .sw div b { display: block; color: var(--ink); font-weight: 500; }
+  .specimens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-bottom: var(--s-8); }
+  .specimen { border-top: 1px solid var(--ink); padding-top: var(--s-4); }
+  .specimen p { color: var(--ink-2); font-size: var(--step-0); margin: var(--s-3) 0 0; }
+  .scale div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s-5); border-bottom: 1px solid var(--rule); padding: 6px 0; }
+  .scale div > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .scale span.l { width: 88px; flex: none; font: 400 12.5px/1 var(--font-mono); color: var(--ink-3); }
+  .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-8); }
+  .rules section { border-top: 1px solid var(--ink); padding-top: var(--s-4); color: var(--ink-2); font-size: var(--step-0); }
+  .rules ul { margin: 0; padding-left: 18px; }
+  .rules li { margin-bottom: 6px; }
+
+  .grid-toggle { position: fixed; right: 16px; bottom: 16px; z-index: 20; min-height: 40px; padding: 0 14px; font: 500 var(--step--1)/1 var(--font-mono); background: var(--paper); color: var(--ink); border: 1px solid var(--ink); cursor: pointer; }
+  .overlay { position: fixed; inset: 0; pointer-events: none; z-index: 10; display: none; }
+  .show-grid .overlay { display: block; }
+  .overlay .wrap, .overlay .grid { height: 100%; }
+  .overlay .grid i { background: rgba(35, 64, 196, 0.06); border-left: 1px solid rgba(35, 64, 196, 0.2); border-right: 1px solid rgba(35, 64, 196, 0.2); }
+
+  @media (max-width: 960px) {
+    .nav { display: none; }
+    .hero-main, .sidenote, .fig .chart, .fig figcaption, .work-head h2, .work-head p, .entry figure, .entry-body { grid-column: 1 / -1; }
+    .fig figcaption { margin-top: var(--s-4); }
+    .work-head p { margin-top: var(--s-4); }
+    .entry-body { padding-left: 0; border-left: 0; }
+    .specimens, .rules { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .overlay .grid i:nth-child(n+5) { display: none; }
+  }
+  @media (max-width: 520px) {
+    .masthead .wrap { gap: var(--s-3); }
+    .wordmark { font-size: 1.1875rem; }
+    .wordmark i { display: none; }
+    .tools { gap: var(--s-2); }
+    .actions .btn { flex: 1 1 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0ms !important; } }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Ronic Takougang <i>· data notes</i></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work" aria-current="true">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <a class="cv" href="#cv">CV (PDF)</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" aria-pressed="false" lang="fr">FR</button>
+        <button type="button" aria-pressed="true" lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap" aria-labelledby="hero-title">
+    <div class="grid hero">
+      <div class="hero-main">
+        <p class="meta-line mono"><span>Data engineer &amp; analyst</span><span>Paris</span><span class="todo">TODO(Ronic): current status</span></p>
+        <h1 id="hero-title">Ronic Takougang builds the pipelines between <em>raw data</em> and a decision.</h1>
+        <p class="lead">Ingestion, modelling, tests, then the dashboard someone actually opens. Mostly Python and SQL, with Airflow, dbt and PostgreSQL when the project needs them.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-secondary" href="#cv">Download CV (PDF)</a>
+          <span class="text-links"><a href="#linkedin">LinkedIn ↗</a><a href="#github">GitHub ↗</a></span>
+        </div>
+      </div>
+      <aside class="sidenote" aria-labelledby="volumes-title">
+        <h2 id="volumes-title">Recent volumes</h2>
+        <ol>
+          <li><b>240 M+</b> telecom records, Milan — anomaly detection</li>
+          <li><b>3.29 M</b> energy certificates — housing costs in Île-de-France</li>
+          <li><b>8,679</b> job ads from 3 APIs — a star schema for Tableau</li>
+        </ol>
+      </aside>
+    </div>
+
+    <figure class="grid fig" aria-labelledby="fig1-cap">
+      <div class="chart" id="chart" role="img" aria-label="Bar chart, log scale: cells flagged per day in Milan from 1 November 2013 to 1 January 2014. Most days have under 10 flagged cells. Peaks: 1 November, 52; 7 December, 50; 25 December, 423; 31 December, 360; 1 January, 1,140. Data for 11 to 20 December is missing."></div>
+      <figcaption id="fig1-cap"><b>Fig. 1 — The detector found the holidays on its own.</b> Cells flagged each day across 10,000 cells of Milan, Nov 2013 – Jan 2014 (log scale). Each day is compared with the same weekday in the same cell; the holiday calendar was only used afterwards, to check. Hatched: no export for 11–20 Dec. Data: Telecom Italia (ODbL). <a href="#milan-case">How it works →</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="grid work-head">
+        <h2 id="work-title">Selected work</h2>
+        <p>Data projects first. Each entry opens a case study: problem, sources, architecture, decisions, results, and what I would change.</p>
+      </div>
+      <article class="grid entry">
+        <figure>
+          <img src="assets/tt-rent-map.webp" width="880" height="700" loading="lazy" alt="Map of Île-de-France communes coloured by advertised rent per square metre, darkest in Paris and fading towards the outer ring.">
+          <figcaption class="mono">Advertised rent per m² by commune. Paris costs 2.12× the outer ring. Source: ANIL rent map, through the project's pipeline.</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p class="kicker mono">2026 · data engineering</p>
+          <h3><a href="#case-toit-et-trajet">Toit &amp; Trajet</a></h3>
+          <p class="dek">Where can an apprentice in Île-de-France live without losing their salary, or three hours a day, to rent and transport?</p>
+          <div class="finding">
+            <span class="num" aria-hidden="true">48</span>
+            <p><span class="sr-only">48 </span>communes are both affordable and under an hour from work and school for a 26-year-old on a professionalisation contract. For a first-year apprentice on €994 a month, <b>none</b>.</p>
+          </div>
+          <p class="stack mono">Airflow · dbt · PostgreSQL + PostGIS · r5py · FastAPI · React</p>
+          <div class="entry-links">
+            <a href="#case-toit-et-trajet">Read the case study →</a>
+            <a class="quiet" href="#gh-toit">Code on GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="spec-title">
+    <div class="wrap">
+      <h2 id="spec-title">Direction B · Field notes — tokens</h2>
+      <p class="intro">Mockup annex, not part of the site. Contrast ratios are WCAG 2.2 values against the paper (#F6F3EC).</p>
+      <h3>Colour</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:#F6F3EC"></i><div><b>paper</b>#F6F3EC</div></div>
+        <div class="sw"><i style="background:#ECE7DC"></i><div><b>surface</b>#ECE7DC</div></div>
+        <div class="sw"><i style="background:#1A1917"></i><div><b>ink</b>#1A1917 · 15.9:1</div></div>
+        <div class="sw"><i style="background:#4B4842"></i><div><b>ink-2</b>#4B4842 · 8.2:1</div></div>
+        <div class="sw"><i style="background:#6A665E"></i><div><b>ink-3 (meta)</b>#6A665E · 5.2:1</div></div>
+        <div class="sw"><i style="background:#2340C4"></i><div><b>accent · cobalt</b>#2340C4 · 7.3:1</div></div>
+        <div class="sw"><i style="background:#827C71"></i><div><b>ui-border</b>#827C71 · 3.7:1</div></div>
+        <div class="sw"><i style="background:#1D6B40"></i><div><b>success</b>#1D6B40 · 5.9:1</div></div>
+        <div class="sw"><i style="background:#8A5300"></i><div><b>warning</b>#8A5300 · 5.7:1</div></div>
+        <div class="sw"><i style="background:#B3261E"></i><div><b>error</b>#B3261E · 5.9:1</div></div>
+      </div>
+      <h3>Type</h3>
+      <div class="specimens">
+        <div class="specimen"><div style="font:400 64px/1 var(--font-display);font-variation-settings:'opsz' 72">Aa <i>48</i></div><p>Newsreader, display optical size, 400 + italic. Headlines, project titles, decks, key numbers.</p></div>
+        <div class="specimen"><div style="font:400 40px/1.1 var(--font-text)">Aa Il1</div><p>Atkinson Hyperlegible Next 400/500/700. Designed for legibility: 18 px body, line-height 1.6.</p></div>
+        <div class="specimen"><div style="font:400 34px/1.1 var(--font-mono)">0123 ·→</div><p>Atkinson Hyperlegible Mono. Captions, metadata, stacks, chart ticks. Never below 13 px.</p></div>
+      </div>
+      <div class="scale">
+        <div><span class="l">step-7 84</span><span style="font:400 60px/1 var(--font-display);font-variation-settings:'opsz' 72">Hero statement</span></div>
+        <div><span class="l">step-6 60</span><span style="font:400 46px/1 var(--font-display);font-variation-settings:'opsz' 72">Section title</span></div>
+        <div><span class="l">step-5 46</span><span style="font:500 36px/1 var(--font-display);font-variation-settings:'opsz' 60">Project title</span></div>
+        <div><span class="l">step-4 36</span><span style="font:500 30px/1.1 var(--font-display)">Case-study heading</span></div>
+        <div><span class="l">step-3 28</span><span style="font:500 24px/1.2 var(--font-display)">Subheading</span></div>
+        <div><span class="l">step-2 22</span><span style="font:italic 400 22px/1.4 var(--font-display)">Deck and lead</span></div>
+        <div><span class="l">step-1 18</span><span style="font:400 18px/1.6 var(--font-text)">Body text, the default for reading.</span></div>
+        <div><span class="l">step-0 15</span><span style="font:400 15px/1.5 var(--font-text)">UI labels, sidenotes, buttons.</span></div>
+        <div><span class="l">step--1 13</span><span style="font:400 13px/1.5 var(--font-mono)">Captions · metadata · ticks</span></div>
+      </div>
+      <div class="rules">
+        <section><h3>Grid &amp; space</h3><ul><li>12 columns: text in 1–8 or 1–9, margin notes and captions in 10–12 (Tufte-style). 4 columns below 961 px, notes fall inline.</li><li>Spacing: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 72 · 96 · 144.</li><li>Radius 0. Rules carry the structure: 1 px ink above sections, 1 px #D9D2C5 between items, a double rule under the masthead. Focus: 2 px cobalt, 3 px offset.</li></ul></section>
+        <section><h3>Motion</h3><ul><li>Almost none, on purpose. 150 ms colour and underline changes; 200 ms series highlight when a figure is hovered or focused.</li><li>No scroll animation, no page transitions. Reduced motion changes nothing because nothing depends on motion.</li></ul></section>
+        <section><h3>3D</h3><ul><li>None. Figures are static SVG generated at build time from my own exports (Milan anomalies, rent and DPE aggregates, job-ad skills).</li><li>Zero WebGL, so the whole site fits in well under 300 KB.</li></ul></section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="grid-toggle" type="button" aria-pressed="false" id="gridToggle">Show grid</button>
+<div class="overlay" aria-hidden="true"><div class="wrap"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+
+<script src="assets/milan-data.js"></script>
+<script>
+  // Annotated daily series, drawn from the real export (calendar x-axis, log y-axis).
+  (function () {
+    const host = document.getElementById('chart');
+    const days = MILAN.dates.map((d) => new Date(d + 'T12:00:00Z'));
+    const t0 = days[0].getTime(), dayMs = 864e5;
+    const span = Math.round((days[days.length - 1] - t0) / dayMs) + 1; // 62 calendar days
+    const notes = {
+      '2013-11-01': ['1 Nov', "All Saints' Day", 52],
+      '2013-12-07': ['7 Dec', "Sant'Ambrogio, Milan's patron saint", 50],
+      '2013-12-25': ['25 Dec', 'Christmas', 423],
+      '2013-12-31': ['31 Dec', "New Year's Eve", 360],
+      '2014-01-01': ['1 Jan', "New Year's Day", 1140],
+    };
+    function render() {
+      const W = host.clientWidth, narrow = W < 600;
+      const H = narrow ? 320 : 360, padL = 40, padR = 8, padT = 84, padB = 34;
+      const x = (i) => padL + ((Math.round((days[i] - t0) / dayMs) + 0.5) / span) * (W - padL - padR);
+      const yMax = Math.log10(2000);
+      const y = (v) => H - padB - (Math.log10(v + 1) / yMax) * (H - padT - padB);
+      const bw = Math.max(2, ((W - padL - padR) / span) * 0.55);
+      let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">`;
+      for (const [v, lab] of [[0, '0'], [10, '10'], [100, '100'], [1000, '1,000']]) {
+        s += `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="#D9D2C5" stroke-width="1"/>`;
+        s += `<text class="tick" x="${padL - 8}" y="${y(v) + 4}" text-anchor="end">${lab}</text>`;
+      }
+      // Missing export: 11–20 Dec
+      const g0 = padL + ((40 + 0) / span) * (W - padL - padR), g1 = padL + ((50) / span) * (W - padL - padR);
+      s += `<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#CFC7B8" stroke-width="2"/></pattern>`;
+      s += `<rect x="${g0}" y="${padT - 8}" width="${g1 - g0}" height="${H - padT - padB + 8}" fill="url(#hatch)"/>`;
+      if (!narrow) s += `<text class="tick" x="${(g0 + g1) / 2}" y="${H - padB + 22}" text-anchor="middle">no export</text>`;
+      MILAN.dailyFlagged.forEach((v, i) => {
+        const isNote = !!notes[MILAN.dates[i]];
+        s += `<rect x="${x(i) - bw / 2}" y="${y(v)}" width="${bw}" height="${H - padB - y(v)}" fill="${isNote ? '#2340C4' : '#8C867B'}"/>`;
+      });
+      // median, labelled with a paper halo so the bars never hide it
+      s += `<line x1="${padL}" x2="${W - padR}" y1="${y(4)}" y2="${y(4)}" stroke="#4B4842" stroke-dasharray="3 4"/>`;
+      s += `<text class="tick" x="${x(MILAN.dates.indexOf('2013-12-01')) + 6}" y="${y(4) - 7}" stroke="#F6F3EC" stroke-width="4" paint-order="stroke" fill="#4B4842">median day: 4</text>`;
+      // x labels
+      for (const [d, lab] of [['2013-11-01', 'Nov 2013'], ['2013-12-01', 'Dec'], ['2014-01-01', 'Jan 2014']]) {
+        const i = MILAN.dates.indexOf(d);
+        s += `<text class="tick" x="${x(i)}" y="${H - padB + 22}" text-anchor="${d === '2014-01-01' ? 'end' : 'start'}">${lab}</text>`;
+      }
+      const label = (tx, ty, anchor, day, name, v) =>
+        `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="13.5"><tspan font-weight="700" fill="#1A1917">${day}</tspan>${name ? `<tspan fill="#4B4842"> · ${name}</tspan>` : ''}<tspan fill="#2340C4" font-family="Atkinson Hyperlegible Mono"> ${v.toLocaleString('en-GB')}</tspan></text>`;
+      // Isolated peaks: a short vertical leader.
+      const single = narrow ? [['2013-11-01', 'start']] : [['2013-11-01', 'start'], ['2013-12-07', 'end']];
+      single.forEach(([d, anchor]) => {
+        const i = MILAN.dates.indexOf(d), [day, name, v] = notes[d];
+        const X = x(i), Y = y(v), ty = Y - 30;
+        s += `<line x1="${X}" x2="${X}" y1="${Y - 3}" y2="${ty + 5}" stroke="#2340C4"/>`;
+        s += label(X + (anchor === 'end' ? -6 : 6), ty, anchor, day, narrow ? '' : name.split(',')[0], v);
+      });
+      // Year-end cluster: stacked labels with elbow leaders, rightmost bar on the top row.
+      const cluster = ['2014-01-01', '2013-12-31', '2013-12-25'];
+      const xr = x(MILAN.dates.indexOf('2013-12-25')) - 12;
+      cluster.forEach((d, row) => {
+        const i = MILAN.dates.indexOf(d), [day, name, v] = notes[d];
+        const X = x(i), Y = y(v), ry = 16 + row * 19;
+        s += `<polyline points="${X},${Y - 3} ${X},${ry - 4} ${xr + 4},${ry - 4}" fill="none" stroke="#2340C4"/>`;
+        s += label(xr, ry, 'end', day, narrow ? '' : name, v);
+      });
+      s += '</svg>';
+      host.innerHTML = s;
+    }
+    render();
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 120); });
+  })();
+  document.getElementById('gridToggle').addEventListener('click', (e) => {
+    const on = document.body.classList.toggle('show-grid');
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    e.currentTarget.textContent = on ? 'Hide grid' : 'Show grid';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction A · Signal · mockup</title>
+<!-- Mockup only: fonts come from Google Fonts here. The build self-hosts them (Fontsource, woff2, font-display: swap). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0D10;
+    --surface: #14171C;
+    --surface-2: #1B1F25;
+    --text: #ECEEF1;
+    --text-2: #A7AEB8;
+    --text-3: #858C97;
+    --accent: #FF6B2C;
+    --accent-hover: #FF8650;
+    --line: #252A31;
+    --ui-border: #666E7A;
+    --success: #3FD68F;
+    --warning: #F2B33D;
+    --error: #FF6B85;
+
+    --font-display: "Archivo", system-ui, sans-serif;
+    --font-text: "IBM Plex Sans", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    --step--1: 0.8125rem;                         /* 13 */
+    --step-0: 0.9375rem;                          /* 15 */
+    --step-1: 1.0625rem;                          /* 17 */
+    --step-2: clamp(1.1875rem, 1rem + 0.6vw, 1.375rem);   /* 19 → 22 */
+    --step-3: clamp(1.5rem, 1.2rem + 0.9vw, 1.875rem);    /* 24 → 30 */
+    --step-4: clamp(1.875rem, 1.4rem + 1.4vw, 2.5rem);    /* 30 → 40 */
+    --step-5: clamp(2.25rem, 1.5rem + 2.4vw, 3.25rem);    /* 36 → 52 */
+    --step-6: clamp(2.75rem, 1.6rem + 3.6vw, 4.5rem);     /* 44 → 72 */
+    --step-7: clamp(3.25rem, 1.2rem + 6.4vw, 6.5rem);     /* 52 → 104 */
+
+    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+    --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+
+    --margin: clamp(20px, 5vw, 64px);
+    --gutter: clamp(16px, 2vw, 24px);
+    --radius: 2px;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dur-1: 150ms; --dur-2: 180ms; --dur-3: 240ms;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 var(--step-1)/1.6 var(--font-text);
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  p, figcaption { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius); }
+  .mono { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--margin); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .todo {
+    font-family: var(--font-mono); font-size: var(--step--1); color: var(--warning);
+    border: 1px dashed currentColor; padding: 2px 8px; border-radius: var(--radius);
+  }
+
+  /* Header */
+  .site-header { border-bottom: 1px solid var(--line); }
+  .site-header .wrap { display: flex; align-items: center; gap: var(--s-6); min-height: 72px; }
+  .wordmark {
+    font-family: var(--font-display); font-variation-settings: "wdth" 118; font-weight: 750;
+    font-size: 1.125rem; letter-spacing: -0.01em; text-decoration: none; margin-right: auto; white-space: nowrap;
+  }
+  .nav { display: flex; gap: var(--s-6); }
+  .nav a { color: var(--text-2); text-decoration: none; font-size: var(--step-0); padding: 12px 0; transition: color var(--dur-2) var(--ease-out); }
+  .nav a:hover, .nav a[aria-current] { color: var(--text); }
+  .nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--accent); }
+  .tools { display: flex; align-items: center; gap: var(--s-4); }
+  .cv-link {
+    display: inline-flex; align-items: center; gap: var(--s-2); min-height: 40px; padding: 0 14px;
+    border: 1px solid var(--ui-border); border-radius: var(--radius); text-decoration: none; font-size: var(--step-0); font-weight: 500;
+  }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius); }
+  .lang button {
+    font: 500 var(--step--1)/1 var(--font-mono); background: none; border: 0; color: var(--text-3);
+    min-width: 44px; min-height: 40px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { color: var(--text); background: var(--surface-2); }
+
+  /* Hero */
+  .hero { padding: var(--s-8) 0 var(--s-8); align-items: center; }
+  .hero-copy { grid-column: 1 / span 6; align-self: center; }
+  .status { margin: 0 0 var(--s-6); display: flex; align-items: center; gap: var(--s-3); color: var(--text-2); }
+  .status .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--success); flex: none; }
+  h1.name {
+    margin: 0; font-family: var(--font-display); font-variation-settings: "wdth" 112; font-weight: 760;
+    font-size: var(--step-7); line-height: 0.92; letter-spacing: -0.035em;
+  }
+  .role { margin: var(--s-5) 0 0; font-size: var(--step-2); font-weight: 500; }
+  .role span { color: var(--text-3); font-weight: 400; }
+  .lead { margin: var(--s-4) 0 0; font-size: var(--step-2); line-height: 1.45; color: var(--text-2); max-width: 31em; }
+  .proof { margin: var(--s-6) 0 0; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .proof b { color: var(--text); font-weight: 500; }
+  .ctas { margin-top: var(--s-7); display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px;
+    font: 600 var(--step-0)/1 var(--font-text); text-decoration: none; border-radius: var(--radius);
+    transition: background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+  }
+  .btn-primary { background: var(--accent); color: var(--bg); }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { border: 1px solid var(--ui-border); color: var(--text); }
+  .btn-secondary:hover { border-color: var(--text-2); }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+  .links { margin: var(--s-5) 0 0; padding: 0; list-style: none; display: flex; gap: var(--s-5); }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; color: var(--text-2); font-size: var(--step-0); text-underline-offset: 4px; }
+  .links a:hover { color: var(--text); }
+
+  .hero-fig { grid-column: 7 / span 6; margin: 0 calc(var(--margin) * -1) 0 0; }
+  .hero-fig canvas { display: block; width: 100%; aspect-ratio: 1.42; }
+  .hero-fig figcaption { margin-top: var(--s-4); color: var(--text-2); max-width: 58ch; line-height: 1.55; padding-right: var(--margin); }
+  .hero-fig figcaption .k { color: var(--text); }
+  .swatch { display: inline-block; width: 10px; height: 10px; vertical-align: 0; margin: 0 4px 0 0; }
+  .hero-fig figcaption a { color: var(--accent); text-underline-offset: 3px; }
+
+  /* Work */
+  .work { padding: var(--s-10) 0 var(--s-9); border-top: 1px solid var(--line); }
+  .section-head { margin-bottom: var(--s-8); align-items: end; }
+  .section-head h2 {
+    grid-column: 1 / span 6; margin: 0; font-family: var(--font-display); font-variation-settings: "wdth" 112;
+    font-weight: 740; font-size: var(--step-5); line-height: 1; letter-spacing: -0.03em;
+  }
+  .section-head p { grid-column: 8 / span 5; margin: 0; color: var(--text-2); }
+
+  .card { position: relative; row-gap: var(--s-6); }
+  .card .thumb { grid-column: 1 / span 7; margin: 0; border: 1px solid var(--line); overflow: hidden; background: var(--surface); }
+  .card .thumb img { display: block; width: 100%; height: auto; aspect-ratio: 960 / 614; transition: transform var(--dur-3) var(--ease-out); }
+  .card:hover .thumb { border-color: var(--ui-border); }
+  .card-body { grid-column: 8 / span 5; display: flex; flex-direction: column; }
+  .card .meta { margin: 0; color: var(--text-3); }
+  .card h3 {
+    margin: var(--s-3) 0 0; font-family: var(--font-display); font-variation-settings: "wdth" 110;
+    font-weight: 720; font-size: var(--step-4); line-height: 1.05; letter-spacing: -0.02em;
+  }
+  .card h3 a { text-decoration: none; }
+  .card h3 a::after { content: ""; position: absolute; inset: 0; }
+  .card:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--accent); }
+  .card .problem { margin: var(--s-4) 0 0; color: var(--text-2); }
+  .result { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: var(--s-4); align-items: start; }
+  .result .big {
+    font-family: var(--font-display); font-variation-settings: "wdth" 100; font-weight: 800; font-size: var(--step-6);
+    line-height: 0.85; color: var(--accent); letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+  }
+  .result p { margin: 0; font-size: var(--step-0); line-height: 1.5; }
+  .result p em { font-style: normal; color: var(--text); font-weight: 600; }
+  .stack { margin: var(--s-5) 0 0; color: var(--text-2); }
+  .card-links { margin-top: auto; padding-top: var(--s-6); display: flex; gap: var(--s-5); flex-wrap: wrap; }
+  .card-links a { position: relative; z-index: 1; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: var(--step-0); text-underline-offset: 4px; }
+  .card-links a.secondary { color: var(--text-2); font-weight: 500; }
+
+  /* Tokens panel (mockup only) */
+  .spec { padding: var(--s-9) 0; border-top: 4px solid var(--surface-2); background: #0E1014; }
+  .spec h2 { font: 600 var(--step-3)/1.2 var(--font-text); margin: 0 0 var(--s-2); }
+  .spec > .wrap > p { margin: 0 0 var(--s-7); color: var(--text-2); max-width: 70ch; }
+  .spec h3 { font: 500 var(--step--1)/1 var(--font-mono); color: var(--text-3); margin: 0 0 var(--s-4); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-3); margin-bottom: var(--s-8); }
+  .sw { border: 1px solid var(--line); }
+  .sw i { display: block; height: 56px; }
+  .sw div { padding: 10px 12px; font: 400 12.5px/1.5 var(--font-mono); color: var(--text-2); }
+  .sw div b { display: block; color: var(--text); font-weight: 500; }
+  .specimens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-bottom: var(--s-8); }
+  .specimen { border-top: 1px solid var(--line); padding-top: var(--s-4); }
+  .specimen .sample-display { font-family: var(--font-display); font-variation-settings: "wdth" 112; font-weight: 760; font-size: 64px; line-height: 1; letter-spacing: -0.035em; }
+  .specimen .sample-text { font-family: var(--font-text); font-size: 40px; line-height: 1.1; }
+  .specimen .sample-mono { font-family: var(--font-mono); font-size: 34px; line-height: 1.1; }
+  .specimen p { color: var(--text-2); font-size: var(--step-0); margin: var(--s-3) 0 0; }
+  .scale { display: grid; gap: 6px; margin-bottom: var(--s-8); }
+  .scale div { display: flex; align-items: baseline; gap: var(--s-5); border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .scale span.l { width: 88px; flex: none; font: 400 12.5px/1 var(--font-mono); color: var(--text-3); }
+  .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .rules section { border-top: 1px solid var(--line); padding-top: var(--s-4); color: var(--text-2); font-size: var(--step-0); }
+  .rules ul { margin: 0; padding-left: 18px; }
+  .rules li { margin-bottom: 6px; }
+
+  /* Grid overlay toggle (mockup only) */
+  .grid-toggle {
+    position: fixed; right: 16px; bottom: 16px; z-index: 20; min-height: 40px; padding: 0 14px;
+    font: 500 var(--step--1)/1 var(--font-mono); background: var(--surface-2); color: var(--text); border: 1px solid var(--ui-border); border-radius: var(--radius); cursor: pointer;
+  }
+  .overlay { position: fixed; inset: 0; pointer-events: none; z-index: 10; display: none; }
+  .show-grid .overlay { display: block; }
+  .overlay .wrap { height: 100%; }
+  .overlay .grid { height: 100%; }
+  .overlay .grid i { background: rgba(255, 107, 44, 0.07); border-left: 1px solid rgba(255, 107, 44, 0.25); border-right: 1px solid rgba(255, 107, 44, 0.25); }
+
+  @media (max-width: 960px) {
+    .nav { display: none; }
+    .hero { padding-top: var(--s-7); }
+    .hero-copy, .hero-fig, .section-head h2, .section-head p, .card .thumb, .card-body { grid-column: 1 / -1; }
+    .hero-fig { margin: var(--s-7) calc(var(--margin) * -1) 0; }
+    .hero-fig figcaption { padding: 0 var(--margin); }
+    .section-head p { margin-top: var(--s-4); }
+    .specimens, .rules { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .overlay .grid i:nth-child(n+5) { display: none; }
+  }
+  @media (max-width: 520px) {
+    .site-header .wrap { gap: var(--s-3); }
+    .wordmark { font-size: 1rem; }
+    .tools { gap: var(--s-2); }
+    .lang button { min-width: 40px; }
+    .cv-link span.long { display: none; }
+    .ctas .btn { flex: 1 1 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Ronic Takougang</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work" aria-current="true">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <a class="cv-link" href="#cv">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M3 13.5h10" stroke="currentColor" stroke-width="1.5"/></svg>
+        CV<span class="long">&nbsp;(PDF)</span>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" aria-pressed="false" lang="fr">FR</button>
+        <button type="button" aria-pressed="true" lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap" aria-labelledby="hero-name">
+    <div class="grid hero">
+      <div class="hero-copy">
+        <p class="status mono"><span class="dot" aria-hidden="true"></span><span class="todo">TODO(Ronic): current status</span></p>
+        <h1 class="name" id="hero-name">Ronic<br>Takougang</h1>
+        <p class="role">Data engineer &amp; analyst <span>· Paris</span></p>
+        <p class="lead">I build the pipelines between raw data and a decision: ingestion, modelling, tests, then the dashboard someone actually opens.</p>
+        <p class="proof mono" aria-label="Recent volumes">
+          <span><b>240 M+</b> telecom records</span>
+          <span><b>3.29 M</b> energy certificates</span>
+          <span><b>8,679</b> job ads from 3 APIs</span>
+        </p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#work">See selected work
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="btn btn-secondary" href="#cv">Download CV <span class="mono" style="color:var(--text-3)">PDF · 1 page</span></a>
+        </div>
+        <ul class="links">
+          <li><a href="#linkedin">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="#github">GitHub <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+
+      <figure class="hero-fig">
+        <canvas id="milan" role="img" aria-label="Isometric map of Milan split into 10,000 cells. Cell height shows average mobile internet activity; 1,140 cells flagged as anomalous on 1 January 2014 are highlighted in orange, spread across the whole city."></canvas>
+        <figcaption class="mono">
+          <span class="k">Fig. 1 — Milan, 1 January 2014.</span> 10,000 cells of 235&nbsp;m. Height: mean mobile-internet activity, Nov 2013 – Jan 2014.
+          <span class="swatch" style="background:var(--accent)"></span><span class="k">1,140 cells</span> broke their usual weekday pattern that day (z&nbsp;&gt;&nbsp;3); on a median day, 4.
+          Data: Telecom Italia (ODbL). Detector: mine. <a href="#milan-case">How it works&nbsp;→</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="grid section-head">
+        <h2 id="work-title">Selected work</h2>
+        <p>Data projects first. Each one has a case study: the problem, the sources, the architecture, the decisions I made and what came out of it.</p>
+      </div>
+
+      <article class="grid card">
+        <figure class="thumb">
+          <img src="assets/tt-app.webp" width="960" height="614" loading="lazy"
+               alt="Toit &amp; Trajet interface: Île-de-France communes ranked by money left each month after rent, energy and transport. Header reads 48 of 1,285 communes.">
+        </figure>
+        <div class="card-body">
+          <p class="meta mono">Data engineering · 2026</p>
+          <h3><a href="#case-toit-et-trajet">Toit &amp; Trajet</a></h3>
+          <p class="problem">Where can an apprentice in Île-de-France live without losing their salary, or three hours a day, to rent and transport?</p>
+          <div class="result">
+            <span class="big" aria-hidden="true">48</span>
+            <p><span class="sr-only">48 </span>communes are both affordable and under an hour from work and school for a 26-year-old on a professionalisation contract. For a first-year apprentice on €994 a month: <em>none</em>.</p>
+          </div>
+          <p class="stack mono">Airflow · dbt · PostgreSQL + PostGIS · r5py · FastAPI · React</p>
+          <div class="card-links">
+            <a href="#case-toit-et-trajet">Read the case study <span aria-hidden="true">→</span></a>
+            <a class="secondary" href="#gh-toit">Code on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="spec-title">
+    <div class="wrap">
+      <h2 id="spec-title">Direction A · Signal — tokens</h2>
+      <p>Mockup annex, not part of the site. Contrast ratios are WCAG 2.2 values against the page background (#0B0D10).</p>
+
+      <h3>Colour</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:#0B0D10;border-bottom:1px solid var(--line)"></i><div><b>bg</b>#0B0D10</div></div>
+        <div class="sw"><i style="background:#14171C"></i><div><b>surface</b>#14171C</div></div>
+        <div class="sw"><i style="background:#ECEEF1"></i><div><b>text</b>#ECEEF1 · 16.7:1</div></div>
+        <div class="sw"><i style="background:#A7AEB8"></i><div><b>text-2</b>#A7AEB8 · 8.7:1</div></div>
+        <div class="sw"><i style="background:#858C97"></i><div><b>text-3 (meta)</b>#858C97 · 5.7:1</div></div>
+        <div class="sw"><i style="background:#FF6B2C"></i><div><b>accent · signal</b>#FF6B2C · 6.9:1</div></div>
+        <div class="sw"><i style="background:#666E7A"></i><div><b>ui-border</b>#666E7A · 3.8:1</div></div>
+        <div class="sw"><i style="background:#3FD68F"></i><div><b>success</b>#3FD68F · 10.4:1</div></div>
+        <div class="sw"><i style="background:#F2B33D"></i><div><b>warning</b>#F2B33D · 10.5:1</div></div>
+        <div class="sw"><i style="background:#FF6B85"></i><div><b>error</b>#FF6B85 · 7.1:1</div></div>
+      </div>
+
+      <h3>Type</h3>
+      <div class="specimens">
+        <div class="specimen"><div class="sample-display">Aa 48</div><p>Archivo, width 112, weight 720–800. Display only: name, section and project titles, key numbers.</p></div>
+        <div class="specimen"><div class="sample-text">Aa Gg</div><p>IBM Plex Sans 400/500/600. Everything people read: 17 px body, line-height 1.6, 60–75 characters.</p></div>
+        <div class="specimen"><div class="sample-mono">0123 ·→</div><p>IBM Plex Mono 400/500. Data, metadata, captions, stacks. Never below 13 px.</p></div>
+      </div>
+      <div class="scale" aria-label="Type scale">
+        <div><span class="l">step-7 104</span><span style="font:760 64px/1 var(--font-display);font-variation-settings:'wdth' 112;letter-spacing:-.035em">Name</span></div>
+        <div><span class="l">step-6 72</span><span style="font:760 52px/1 var(--font-display);font-variation-settings:'wdth' 112;letter-spacing:-.03em">Key number</span></div>
+        <div><span class="l">step-5 52</span><span style="font:740 40px/1 var(--font-display);font-variation-settings:'wdth' 112;letter-spacing:-.03em">Section title</span></div>
+        <div><span class="l">step-4 40</span><span style="font:720 32px/1.1 var(--font-display);font-variation-settings:'wdth' 110">Project title</span></div>
+        <div><span class="l">step-3 30</span><span style="font:500 26px/1.2 var(--font-text)">Case-study heading</span></div>
+        <div><span class="l">step-2 22</span><span style="font:400 22px/1.4 var(--font-text)">Lead paragraph</span></div>
+        <div><span class="l">step-1 17</span><span style="font:400 17px/1.6 var(--font-text)">Body text, the default for reading.</span></div>
+        <div><span class="l">step-0 15</span><span style="font:400 15px/1.5 var(--font-text)">UI labels, buttons, secondary text.</span></div>
+        <div><span class="l">step--1 13</span><span style="font:400 13px/1.5 var(--font-mono)">Captions · stacks · metadata</span></div>
+      </div>
+
+      <div class="rules">
+        <section>
+          <h3>Grid &amp; space</h3>
+          <ul>
+            <li>12 columns ≥ 961 px, 4 below. Gutter 16–24 px, margin 20–64 px, max 1440 px.</li>
+            <li>Spacing tokens: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128.</li>
+            <li>Radius 2 px on controls, 0 on figures and cards. 1 px hairlines for structure, 1 px #666E7A for anything you can click or type into. Focus: 2 px accent ring, 3 px offset.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Motion</h3>
+          <ul>
+            <li>150 ms press, 180 ms hover/colour, 240 ms menus; ease cubic-bezier(.2,.8,.2,1).</li>
+            <li>Only the data moves: Fig. 1 plays the 24 hours of 1 Jan 2014 once (≈ 12 s), then stops on the busiest hour. Play/pause and a scrubber are always visible.</li>
+            <li>No scroll reveals. Text is readable at first paint. Reduced motion: static frame, no autoplay.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>3D</h3>
+          <ul>
+            <li>One WebGL canvas, on the home page only: the Milan field above, 10,000 instanced columns in one draw call (raw WebGL2, ~6 KB).</li>
+            <li>Mounted after first paint when idle and in view; dpr capped at 1.5; paused off-screen and in background tabs.</li>
+            <li>A pre-rendered AVIF of the same frame is shown first and stays for reduced motion, no WebGL or Save-Data.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="grid-toggle" type="button" aria-pressed="false" id="gridToggle">Show grid</button>
+<div class="overlay" aria-hidden="true"><div class="wrap"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+
+<script src="assets/milan-data.js"></script>
+<script>
+  // Static isometric render of the real Milan export (the build replaces this with a WebGL2 field).
+  (function () {
+    const decode = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const traffic = decode(MILAN.traffic);
+    const flagged = decode(MILAN.jan1);
+    const N = 100;
+    const order = [];
+    for (let s = 0; s <= 2 * (N - 1); s++)
+      for (let r = Math.max(0, s - (N - 1)); r <= Math.min(N - 1, s); r++) order.push(r * N + (s - r));
+
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    const low = [20, 23, 28], high = [232, 226, 214];
+    const rgb = (c, k = 1) => `rgb(${Math.round(c[0] * k)},${Math.round(c[1] * k)},${Math.round(c[2] * k)})`;
+    const accent = [255, 107, 44];
+
+    const heightOf = (k) => 34 * Math.pow(traffic[k] / 255, 3.2) + 0.3; // model units (a cell is 2 units wide)
+
+    function draw() {
+      const canvas = document.getElementById('milan');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = canvas.clientWidth, H = canvas.clientHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      // Fit the isometric field (model units: a = 1, b = 0.5) to the canvas.
+      let minY = Infinity, maxY = -Infinity;
+      for (let k = 0; k < N * N; k++) {
+        const r = Math.floor(k / N), c = k % N, Y = (c + r) * 0.5;
+        minY = Math.min(minY, Y - 0.5 - heightOf(k)); maxY = Math.max(maxY, Y + 0.5);
+      }
+      const modelW = 2 * N, modelH = maxY - minY, pad = 8;
+      const s = Math.min((W - 2 * pad) / modelW, (H - 2 * pad) / modelH);
+      const a = s, b = s * 0.5;
+      const ox = W / 2, oy = (H - modelH * s) / 2 - minY * s;
+      const shrink = 0.86;
+      for (const k of order) {
+        const r = Math.floor(k / N), c = k % N;
+        const v = traffic[k] / 255;
+        const isF = flagged[k] === 1;
+        const h = heightOf(k) * s;
+        const X = ox + (c - r) * a, Y = oy + (c + r) * b;
+        const ax = a * shrink, by = b * shrink;
+        const top = isF ? accent : mix(low, high, Math.pow(v, 2.4));
+        // left face
+        ctx.fillStyle = rgb(top, isF ? 0.62 : 0.55);
+        ctx.beginPath(); ctx.moveTo(X - ax, Y - h); ctx.lineTo(X, Y + by - h); ctx.lineTo(X, Y + by); ctx.lineTo(X - ax, Y); ctx.closePath(); ctx.fill();
+        // right face
+        ctx.fillStyle = rgb(top, isF ? 0.8 : 0.72);
+        ctx.beginPath(); ctx.moveTo(X, Y + by - h); ctx.lineTo(X + ax, Y - h); ctx.lineTo(X + ax, Y); ctx.lineTo(X, Y + by); ctx.closePath(); ctx.fill();
+        // top face
+        ctx.fillStyle = rgb(top);
+        ctx.beginPath(); ctx.moveTo(X, Y - by - h); ctx.lineTo(X + ax, Y - h); ctx.lineTo(X, Y + by - h); ctx.lineTo(X - ax, Y - h); ctx.closePath(); ctx.fill();
+      }
+      // North marker: the grid's north runs towards the top-right in this projection.
+      ctx.fillStyle = '#858C97';
+      ctx.font = '500 13px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('N ↗', W - pad, oy + (N - 1) * b * 0.55);
+    }
+    draw();
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 120); });
+    document.fonts && document.fonts.ready.then(draw);
+  })();
+
+  document.getElementById('gridToggle').addEventListener('click', (e) => {
+    const on = document.body.classList.toggle('show-grid');
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    e.currentTarget.textContent = on ? 'Hide grid' : 'Show grid';
+  });
+</script>
+</body>
+</html>

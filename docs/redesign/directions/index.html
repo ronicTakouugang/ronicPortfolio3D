@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio redesign · three directions</title>
+<style>
+  :root { --bg: #FAFAF8; --ink: #161615; --ink-2: #55554F; --line: #DEDED8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1440px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 56px) 80px; }
+  h1 { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .intro { margin: 0 0 40px; color: var(--ink-2); max-width: 72ch; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  article { border-top: 2px solid var(--ink); padding-top: 16px; }
+  h2 { margin: 0; font-size: 22px; }
+  h2 small { font-weight: 500; color: var(--ink-2); font-size: 15px; }
+  p { margin: 8px 0 16px; color: var(--ink-2); }
+  .shots { display: grid; grid-template-columns: 3fr 1fr; gap: 10px; align-items: start; }
+  .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  a.open { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-weight: 600; color: var(--ink); }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Portfolio redesign: three directions</h1>
+  <p class="intro">Hero and one project card for each direction, at 1440 and 390 px. Every number and image comes from the real repositories. Each mockup ends with its tokens (colour with contrast ratios, type scale, grid, motion, 3D). Details and the recommendation are in <a href="../README.md">README.md</a>.</p>
+  <div class="cols">
+    <article>
+      <h2>A · Signal <small>recommended</small></h2>
+      <p>The site is a data product: the hero is a real output of the Milan anomaly pipeline, drawn as a city of 10,000 columns. Dark, Archivo + IBM Plex, one signal orange.</p>
+      <div class="shots">
+        <img src="previews/a-signal-desktop.webp" width="1440" height="900" alt="Direction A at 1440 px: name and CTAs on the left, isometric Milan data field on the right.">
+        <img src="previews/a-signal-mobile.webp" width="390" height="844" alt="Direction A at 390 px.">
+      </div>
+      <a class="open" href="a-signal.html">Open mockup A →</a>
+    </article>
+    <article>
+      <h2>B · Field notes</h2>
+      <p>An engineering notebook: serif headline, margin notes, an annotated chart showing the detector finding the holidays on its own. Warm paper, Newsreader + Atkinson Hyperlegible, cobalt.</p>
+      <div class="shots">
+        <img src="previews/b-field-notes-desktop.webp" width="1440" height="900" alt="Direction B at 1440 px: editorial serif headline with margin notes.">
+        <img src="previews/b-field-notes-mobile.webp" width="390" height="844" alt="Direction B at 390 px.">
+      </div>
+      <a class="open" href="b-field-notes.html">Open mockup B →</a>
+    </article>
+    <article>
+      <h2>C · Lineage</h2>
+      <p>The work as one lineage graph, from real sources to what people use; pick a project to trace its path. Drafting white, Martian Mono + Hanken Grotesk, marker yellow.</p>
+      <div class="shots">
+        <img src="previews/c-lineage-desktop.webp" width="1440" height="900" alt="Direction C at 1440 px: name on the left, lineage graph on the right.">
+        <img src="previews/c-lineage-mobile.webp" width="390" height="844" alt="Direction C at 390 px.">
+      </div>
+      <a class="open" href="c-lineage.html">Open mockup C →</a>
+    </article>
+  </div>
+</main>
+</body>
+</html>

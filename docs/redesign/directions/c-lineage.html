@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C · Lineage · mockup</title>
+<!-- Mockup only: fonts come from Google Fonts here. The build self-hosts them (Fontsource, woff2, font-display: swap). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Martian+Mono:wdth,wght@75..112.5,300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F1F1EC;
+    --surface: #FFFFFF;
+    --ink: #0F0F0E;
+    --ink-2: #45453F;
+    --ink-3: #66665F;
+    --accent: #FFD400;
+    --grid-line: #D3D3CB;
+    --edge: #9A9A92;
+    --success: #12703A;
+    --warning: #8F4E00;
+    --error: #B42318;
+
+    --font-display: "Martian Mono", ui-monospace, monospace;
+    --font-text: "Hanken Grotesk", system-ui, sans-serif;
+
+    --step--1: 0.8125rem;                                 /* 13 */
+    --step-0: 0.9375rem;                                  /* 15 */
+    --step-1: 1.0625rem;                                  /* 17 */
+    --step-2: clamp(1.1875rem, 1rem + 0.5vw, 1.3125rem);  /* 19 → 21 */
+    --step-3: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);  /* 22 → 26 */
+    --step-4: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);    /* 26 → 34 */
+    --step-5: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);       /* 32 → 44 */
+    --step-6: clamp(2.25rem, 1.4rem + 2.8vw, 3.625rem);   /* 36 → 58 */
+    --step-7: clamp(2.5rem, 1.2rem + 4vw, 4.75rem);       /* 40 → 76 */
+
+    --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-5: 40px; --s-6: 48px; --s-7: 64px; --s-8: 80px; --s-9: 120px;
+    --margin: clamp(20px, 4.5vw, 64px);
+    --gutter: clamp(16px, 2vw, 24px);
+    --line: 1px solid var(--ink);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--step-1)/1.55 var(--font-text); -webkit-font-smoothing: antialiased; }
+  p, figcaption { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 5px var(--accent); }
+  .mono { font-family: var(--font-display); font-variation-settings: "wdth" 87.5; font-size: 0.78125rem; letter-spacing: -0.01em; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--margin); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .todo { color: var(--warning); border: 1px dashed currentColor; padding: 2px 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  mark { background: var(--accent); color: var(--ink); padding: 0 3px; }
+
+  /* Header */
+  .site-header { border-bottom: var(--line); background: var(--bg); }
+  .site-header .wrap { display: flex; align-items: center; gap: var(--s-4); min-height: 68px; }
+  .wordmark { font: 600 0.9375rem/1 var(--font-display); letter-spacing: -0.03em; text-decoration: none; margin-right: auto; white-space: nowrap; }
+  .nav { display: flex; gap: var(--s-3); }
+  .nav a { text-decoration: none; color: var(--ink-2); font-size: var(--step-0); padding: 12px 2px; }
+  .nav a[aria-current] { color: var(--ink); background: linear-gradient(var(--accent), var(--accent)) 0 85% / 100% 8px no-repeat; }
+  .nav a:hover { color: var(--ink); }
+  .tools { display: flex; align-items: center; gap: var(--s-2); }
+  .cv { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--ink); text-decoration: none; font-weight: 600; font-size: var(--step-0); background: var(--surface); }
+  .lang { display: inline-flex; border: 1.5px solid var(--ink); }
+  .lang button { min-width: 40px; min-height: 37px; border: 0; background: var(--surface); font: 500 0.75rem/1 var(--font-display); cursor: pointer; color: var(--ink-3); }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+
+  /* Hero */
+  .hero { padding: var(--s-7) 0 var(--s-7); row-gap: var(--s-5); align-items: start; }
+  .hero-copy { grid-column: 1 / span 5; }
+  .status { margin: 0 0 var(--s-3); }
+  h1 { margin: 0; font: 600 var(--step-7)/0.98 var(--font-display); font-variation-settings: "wdth" 100; letter-spacing: -0.06em; }
+  .role { margin: var(--s-3) 0 0; font-size: var(--step-2); font-weight: 600; }
+  .lead { margin: var(--s-2) 0 0; font-size: var(--step-2); line-height: 1.45; color: var(--ink-2); max-width: 30em; }
+  .proof { margin: var(--s-3) 0 0; padding: 0; list-style: none; border-top: var(--line); }
+  .proof li { display: flex; justify-content: space-between; gap: var(--s-2); padding: 9px 0; border-bottom: 1px solid var(--grid-line); font-size: var(--step-0); color: var(--ink-2); }
+  .proof li b { font: 600 0.875rem/1.4 var(--font-display); color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; }
+  .ctas { margin-top: var(--s-4); display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1.5px solid var(--ink); font: 700 var(--step-0)/1 var(--font-text); text-decoration: none; transition: transform 150ms ease, box-shadow 150ms ease; }
+  .btn-primary { background: var(--accent); }
+  .btn-secondary { background: var(--surface); }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 2px 2px 0 var(--ink); }
+  .links { margin: var(--s-2) 0 0; padding: 0; list-style: none; display: flex; gap: var(--s-3); }
+  .links a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; font-size: var(--step-0); }
+
+  .lineage { grid-column: 6 / span 7; margin: 0; }
+  .panel {
+    background-color: var(--surface); border: var(--line);
+    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px; background-position: -1px -1px;
+  }
+  .panel svg { display: block; width: 100%; height: auto; }
+  .panel .node rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1; }
+  .panel .node text { font: 500 11px/1 var(--font-display); font-variation-settings: "wdth" 87.5; fill: var(--ink-2); letter-spacing: -0.02em; }
+  .panel .node.on rect { fill: var(--accent); stroke-width: 1.5; }
+  .panel .node.on text { fill: var(--ink); font-weight: 600; }
+  .panel .edge { fill: none; stroke: var(--edge); stroke-width: 1; }
+  .panel .edge.on { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 5; animation: flow 900ms linear infinite; }
+  .panel .colhead { font: 500 11px/1 var(--font-display); fill: var(--ink-3); }
+  @keyframes flow { to { stroke-dashoffset: -11; } }
+  .lanes { margin-top: var(--s-2); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .lanes span { color: var(--ink-3); margin-right: 4px; }
+  .lanes button { min-height: 40px; padding: 0 12px; border: 1.5px solid var(--ink); background: var(--surface); font: 600 var(--step--1)/1 var(--font-text); cursor: pointer; }
+  .lanes button[aria-pressed="true"] { background: var(--accent); }
+  .lineage figcaption { margin-top: var(--s-2); color: var(--ink-2); font-size: var(--step-0); max-width: 62ch; }
+  .chain { display: none; margin: 0; padding: 0; list-style: none; }
+
+  /* Work */
+  .work { padding: var(--s-9) 0; border-top: var(--line); }
+  .work-head { margin-bottom: var(--s-6); align-items: end; }
+  .work-head h2 { grid-column: 1 / span 6; margin: 0; font: 600 var(--step-6)/1 var(--font-display); letter-spacing: -0.06em; }
+  .work-head p { grid-column: 8 / span 5; margin: 0; color: var(--ink-2); }
+  .card { position: relative; background: var(--surface); border: var(--line); }
+  .card .thumb { grid-column: 1 / span 5; margin: 0; border-right: var(--line); background: var(--ink); }
+  .card .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .card-body { grid-column: 6 / span 7; padding: var(--s-4) var(--s-4) var(--s-4) 0; }
+  .card h3 { margin: 0; font: 600 var(--step-5)/1 var(--font-display); letter-spacing: -0.06em; }
+  .card h3 a { text-decoration: none; }
+  .card h3 a::after { content: ""; position: absolute; inset: 0; }
+  .card:hover { box-shadow: 4px 4px 0 var(--ink); }
+  .spec-rows { margin: var(--s-3) 0 0; display: grid; grid-template-columns: 96px 1fr; border-top: var(--line); }
+  .spec-rows dt, .spec-rows dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--grid-line); }
+  .spec-rows dt { color: var(--ink-3); padding-top: 15px; }
+  .spec-rows dd { font-size: var(--step-0); line-height: 1.5; }
+  .spec-rows dd.result { font-size: var(--step-1); }
+  .card-links { margin-top: var(--s-3); display: flex; gap: var(--s-3); flex-wrap: wrap; }
+  .card-links a { position: relative; z-index: 1; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; font-size: var(--step-0); }
+
+  /* Tokens annex */
+  .spec { padding: var(--s-9) 0; border-top: var(--line); background: #E8E8E2; }
+  .spec h2 { font: 600 var(--step-4)/1.1 var(--font-display); letter-spacing: -0.05em; margin: 0 0 var(--s-1); }
+  .spec .intro { margin: 0 0 var(--s-6); color: var(--ink-2); max-width: 70ch; }
+  .spec h3 { font: 500 0.78125rem/1 var(--font-display); color: var(--ink-3); margin: 0 0 var(--s-2); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: var(--s-7); }
+  .sw { background: var(--surface); border: var(--line); }
+  .sw i { display: block; height: 56px; border-bottom: var(--line); }
+  .sw div { padding: 10px 12px; font: 400 12px/1.5 var(--font-display); font-variation-settings: "wdth" 87.5; color: var(--ink-2); }
+  .sw div b { display: block; color: var(--ink); font-weight: 600; }
+  .specimens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); margin-bottom: var(--s-7); }
+  .specimen { border-top: var(--line); padding-top: var(--s-2); }
+  .specimen p { color: var(--ink-2); font-size: var(--step-0); margin: 12px 0 0; }
+  .scale div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s-3); border-bottom: 1px solid var(--grid-line); padding: 6px 0; }
+  .scale span.l { width: 96px; flex: none; font: 400 12px/1 var(--font-display); color: var(--ink-3); }
+  .scale div > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-7); }
+  .rules section { border-top: var(--line); padding-top: var(--s-2); color: var(--ink-2); font-size: var(--step-0); }
+  .rules ul { margin: 0; padding-left: 18px; }
+  .rules li { margin-bottom: 6px; }
+
+  .grid-toggle { position: fixed; right: 16px; bottom: 16px; z-index: 20; min-height: 40px; padding: 0 14px; font: 600 0.75rem/1 var(--font-display); background: var(--surface); border: 1.5px solid var(--ink); cursor: pointer; }
+  .overlay { position: fixed; inset: 0; pointer-events: none; z-index: 10; display: none; }
+  .show-grid .overlay { display: block; }
+  .overlay .wrap, .overlay .grid { height: 100%; }
+  .overlay .grid i { background: rgba(255, 212, 0, 0.12); border-left: 1px solid rgba(15, 15, 14, 0.18); border-right: 1px solid rgba(15, 15, 14, 0.18); }
+
+  @media (max-width: 1100px) {
+    .hero-copy, .lineage { grid-column: 1 / -1; }
+  }
+  @media (max-width: 960px) {
+    .nav { display: none; }
+    .work-head h2, .work-head p, .card .thumb, .card-body { grid-column: 1 / -1; }
+    .work-head p { margin-top: var(--s-2); }
+    .card .thumb { border-right: 0; border-bottom: var(--line); }
+    .card-body { padding: var(--s-3); }
+    .specimens, .rules { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .overlay .grid i:nth-child(n+5) { display: none; }
+  }
+  @media (max-width: 640px) {
+    .panel { display: none; }
+    .chain { display: block; }
+    .chain li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--surface); border: var(--line); }
+    .chain li + li { margin-top: 22px; position: relative; }
+    .chain li + li::before { content: ""; position: absolute; left: 22px; top: -23px; height: 22px; border-left: 2px dashed var(--ink); }
+    .chain li.on { background: var(--accent); }
+    .chain .stage { width: 76px; flex: none; color: var(--ink-3); }
+    .chain .label { font: 600 0.8125rem/1.35 var(--font-display); font-variation-settings: "wdth" 87.5; letter-spacing: -0.02em; }
+    .spec-rows { grid-template-columns: 80px 1fr; }
+  }
+  @media (max-width: 520px) {
+    .site-header .wrap { gap: 12px; }
+    .ctas .btn { flex: 1 1 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel .edge.on { animation: none; }
+    .btn, .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Ronic Takougang</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work" aria-current="true">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <a class="cv" href="#cv">CV</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" aria-pressed="false" lang="fr">FR</button>
+        <button type="button" aria-pressed="true" lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap" aria-labelledby="hero-name">
+    <div class="grid hero">
+      <div class="hero-copy">
+        <p class="status mono"><span class="todo">TODO(Ronic): current status</span></p>
+        <h1 id="hero-name">Ronic Takougang</h1>
+        <p class="role">Data engineer &amp; analyst, Paris</p>
+        <p class="lead">I build the pipelines between raw data and a decision: ingestion, modelling, tests, then the dashboard someone actually opens.</p>
+        <ul class="proof" aria-label="Recent volumes">
+          <li>Telecom records, Milan <b>240 M+</b></li>
+          <li>Energy certificates, Île-de-France <b>3.29 M</b></li>
+          <li>Job ads from 3 APIs <b>8,679</b></li>
+        </ul>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#work">See selected work <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="#cv">Download CV (PDF)</a>
+        </div>
+        <ul class="links">
+          <li><a href="#linkedin">LinkedIn ↗</a></li>
+          <li><a href="#github">GitHub ↗</a></li>
+        </ul>
+      </div>
+
+      <figure class="lineage" aria-labelledby="lineage-cap">
+        <div class="panel" id="panel"></div>
+        <ol class="chain" id="chain" aria-label="Pipeline of the selected project"></ol>
+        <div class="lanes" role="group" aria-label="Trace a project">
+          <span class="mono">trace:</span>
+          <button type="button" data-lane="tt" aria-pressed="true">Toit &amp; Trajet</button>
+          <button type="button" data-lane="jm" aria-pressed="false">Job market ETL</button>
+          <button type="button" data-lane="mi" aria-pressed="false">Milan anomalies</button>
+        </div>
+        <figcaption id="lineage-cap"><b>Fig. 1 — Three of my pipelines as one lineage graph.</b> Every source is real and documented in its repository. Pick a project to trace its path from source to what people use.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="grid work-head">
+        <h2 id="work-title">Selected work</h2>
+        <p>Data projects first. Each card opens a case study with the sources, the architecture, the decisions and the results.</p>
+      </div>
+      <article class="grid card">
+        <figure class="thumb"><img src="assets/tt-app.webp" width="960" height="614" loading="lazy" alt="Toit &amp; Trajet interface: Île-de-France communes ranked by money left each month after rent, energy and transport."></figure>
+        <div class="card-body">
+          <p class="mono" style="margin:0 0 12px;color:var(--ink-3)">2026 · data engineering</p>
+          <h3><a href="#case-toit-et-trajet">Toit &amp; Trajet</a></h3>
+          <dl class="spec-rows">
+            <dt class="mono">problem</dt>
+            <dd>Where can an apprentice in Île-de-France live without losing their salary, or three hours a day, to rent and transport?</dd>
+            <dt class="mono">sources</dt>
+            <dd>geo.api.gouv.fr, ANIL rent map, ADEME DPE (3.29 M), IDFM GTFS + OSM, PRIM real time</dd>
+            <dt class="mono">result</dt>
+            <dd class="result"><mark>48 communes</mark> are both affordable and under an hour away for a 26-year-old on a professionalisation contract. For a first-year apprentice on €994 a month: none.</dd>
+            <dt class="mono">stack</dt>
+            <dd class="mono" style="font-size:.8125rem">Airflow · dbt · PostGIS · r5py · FastAPI · React</dd>
+          </dl>
+          <div class="card-links">
+            <a href="#case-toit-et-trajet">Read the case study →</a>
+            <a href="#gh-toit" style="font-weight:500;color:var(--ink-2)">Code on GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="spec-title">
+    <div class="wrap">
+      <h2 id="spec-title">Direction C · Lineage — tokens</h2>
+      <p class="intro">Mockup annex, not part of the site. Contrast ratios are WCAG 2.2 values against the background (#F1F1EC). Yellow is a fill only: text on it is always ink (13.4:1) and every yellow control also has an ink border.</p>
+      <h3>colour</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:#F1F1EC"></i><div><b>bg</b>#F1F1EC</div></div>
+        <div class="sw"><i style="background:#FFFFFF"></i><div><b>surface</b>#FFFFFF</div></div>
+        <div class="sw"><i style="background:#0F0F0E"></i><div><b>ink</b>#0F0F0E · 16.9:1</div></div>
+        <div class="sw"><i style="background:#45453F"></i><div><b>ink-2</b>#45453F · 8.5:1</div></div>
+        <div class="sw"><i style="background:#66665F"></i><div><b>ink-3 (meta)</b>#66665F · 5.1:1</div></div>
+        <div class="sw"><i style="background:#FFD400"></i><div><b>accent · marker</b>#FFD400 · fill only</div></div>
+        <div class="sw"><i style="background:#D3D3CB"></i><div><b>grid</b>#D3D3CB · decorative</div></div>
+        <div class="sw"><i style="background:#12703A"></i><div><b>success</b>#12703A · 5.4:1</div></div>
+        <div class="sw"><i style="background:#8F4E00"></i><div><b>warning</b>#8F4E00 · 5.7:1</div></div>
+        <div class="sw"><i style="background:#B42318"></i><div><b>error</b>#B42318 · 5.8:1</div></div>
+      </div>
+      <h3>type</h3>
+      <div class="specimens">
+        <div class="specimen"><div style="font:600 60px/1 var(--font-display);letter-spacing:-.06em">Aa 48</div><p>Martian Mono, width 100, weight 600, tracking −6 %. Name, titles, numbers; a condensed cut (width 87.5) for labels and nodes.</p></div>
+        <div class="specimen"><div style="font:500 44px/1.05 var(--font-text)">Aa Gg Rr</div><p>Hanken Grotesk 400/500/600/700. All reading text: 17 px body, line-height 1.55.</p></div>
+      </div>
+      <div class="scale">
+        <div><span class="l">step-7 76</span><span style="font:600 56px/1 var(--font-display);letter-spacing:-.06em">Name</span></div>
+        <div><span class="l">step-6 58</span><span style="font:600 44px/1 var(--font-display);letter-spacing:-.06em">Section</span></div>
+        <div><span class="l">step-5 44</span><span style="font:600 34px/1 var(--font-display);letter-spacing:-.06em">Project</span></div>
+        <div><span class="l">step-4 34</span><span style="font:600 28px/1.1 var(--font-text)">Case-study heading</span></div>
+        <div><span class="l">step-3 26</span><span style="font:600 24px/1.2 var(--font-text)">Subheading</span></div>
+        <div><span class="l">step-2 21</span><span style="font:400 21px/1.4 var(--font-text)">Lead paragraph</span></div>
+        <div><span class="l">step-1 17</span><span style="font:400 17px/1.55 var(--font-text)">Body text, the default for reading.</span></div>
+        <div><span class="l">step-0 15</span><span style="font:400 15px/1.5 var(--font-text)">UI labels, buttons, captions.</span></div>
+        <div><span class="l">mono 12.5</span><span class="mono">node labels · metadata · stacks</span></div>
+      </div>
+      <div class="rules">
+        <section><h3>grid &amp; space</h3><ul><li>12 columns, 4 below 961 px. Visible 24 px drafting grid inside figures only.</li><li>8-point spacing: 8 · 16 · 24 · 32 · 40 · 48 · 64 · 80 · 120.</li><li>Radius 0. Structure in 1 px ink; controls 1.5 px ink. Focus: 2 px ink ring plus a yellow halo.</li></ul></section>
+        <section><h3>motion</h3><ul><li>Only data flow moves: the traced path's edges carry a 900 ms linear dash loop; everything is drawn and readable at first paint.</li><li>150 ms press offset on buttons and cards. Reduced motion: no dash flow, highlight only.</li></ul></section>
+        <section><h3>3D</h3><ul><li>None. The lineage graph is SVG built from a small JSON of real nodes; on phones it becomes a vertical chain.</li><li>Each project path doubles as navigation to its case study.</li></ul></section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="grid-toggle" type="button" aria-pressed="false" id="gridToggle">Show grid</button>
+<div class="overlay" aria-hidden="true"><div class="wrap"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+
+<script>
+  // Real nodes from the three repositories (Job_Scrappers, toit-et-trajet, 4g-5g-anomaly-detection).
+  const COLS = ['sources', 'ingest', 'transform', 'serve'];
+  const NODES = [
+    ['s1', 0, 0, 'APEC API', 'jm'], ['s2', 0, 1, 'France Travail API', 'jm'], ['s3', 0, 2, 'Adzuna API', 'jm'],
+    ['s4', 0, 3.4, 'geo.api.gouv.fr', 'tt'], ['s5', 0, 4.4, 'ANIL rent map', 'tt'], ['s6', 0, 5.4, 'ADEME DPE, 3.29 M', 'tt'],
+    ['s7', 0, 6.4, 'IDFM GTFS + OSM', 'tt'], ['s8', 0, 7.4, 'PRIM SIRI-Lite', 'tt'],
+    ['s9', 0, 8.8, 'Telecom Italia, 240 M', 'mi'],
+    ['i1', 1, 1, 'Python extractors', 'jm'], ['i2', 1, 4.9, 'Airflow DAGs', 'tt'], ['i3', 1, 7.4, 'collector, every 3 min', 'tt'],
+    ['i4', 1, 8.8, '62 daily files', 'mi'],
+    ['t1', 2, 1, 'pandas medallion', 'jm'], ['t2', 2, 4.4, 'dbt silver → gold', 'tt'], ['t3', 2, 6.4, 'r5py + PostGIS', 'tt'],
+    ['t4', 2, 8.8, 'DNA signatures, z', 'mi'],
+    ['v1', 3, 1, 'star schema, Tableau', 'jm'], ['v2', 3, 5.4, 'FastAPI + React', 'tt'], ['v3', 3, 8.8, 'deck.gl 3D map', 'mi'],
+  ];
+  const EDGES = [
+    ['s1', 'i1'], ['s2', 'i1'], ['s3', 'i1'], ['i1', 't1'], ['t1', 'v1'],
+    ['s4', 'i2'], ['s5', 'i2'], ['s6', 'i2'], ['s7', 'i2'], ['s8', 'i3'], ['i2', 't2'], ['i2', 't3'], ['i3', 't2'], ['t2', 'v2'], ['t3', 'v2'],
+    ['s9', 'i4'], ['i4', 't4'], ['t4', 'v3'],
+  ];
+  const byId = Object.fromEntries(NODES.map((n) => [n[0], n]));
+  const W = 760, colX = [6, 200, 394, 588], nodeW = 166, nodeH = 26, rowH = 33, topY = 44;
+  const yOf = (row) => topY + row * rowH;
+
+  function draw(lane) {
+    let s = `<svg viewBox="0 0 ${W} ${yOf(9.6)}" role="img" aria-label="Lineage graph of three projects: sources, ingestion, transformation and serving layers. Highlighted: ${document.querySelector(`[data-lane="${lane}"]`).textContent}.">`;
+    COLS.forEach((c, i) => { s += `<text class="colhead" x="${colX[i]}" y="24">${c}</text>`; });
+    for (const [a, b] of EDGES) {
+      const A = byId[a], B = byId[b];
+      const x1 = colX[A[1]] + nodeW, y1 = yOf(A[2]) + nodeH / 2, x2 = colX[B[1]], y2 = yOf(B[2]) + nodeH / 2, xm = (x1 + x2) / 2;
+      const on = A[4] === lane && B[4] === lane;
+      s += `<path class="edge${on ? ' on' : ''}" d="M${x1} ${y1} H${xm} V${y2} H${x2}"/>`;
+    }
+    for (const [id, col, row, label, l] of NODES) {
+      s += `<g class="node${l === lane ? ' on' : ''}"><rect x="${colX[col]}" y="${yOf(row)}" width="${nodeW}" height="${nodeH}"/><text x="${colX[col] + 9}" y="${yOf(row) + 17}">${label}</text></g>`;
+    }
+    s += '</svg>';
+    document.getElementById('panel').innerHTML = s;
+    // Phone version: the selected path as a vertical chain.
+    const chain = document.getElementById('chain');
+    chain.innerHTML = COLS.map((c, i) => {
+      const labels = NODES.filter((n) => n[1] === i && n[4] === lane).map((n) => n[3]).join(' · ');
+      return `<li class="${i === COLS.length - 1 ? 'on' : ''}"><span class="stage mono">${c}</span><span class="label">${labels}</span></li>`;
+    }).join('');
+  }
+  draw('tt');
+  document.querySelectorAll('[data-lane]').forEach((btn) => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-lane]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    draw(btn.dataset.lane);
+  }));
+  document.getElementById('gridToggle').addEventListener('click', (e) => {
+    const on = document.body.classList.toggle('show-grid');
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    e.currentTarget.textContent = on ? 'Hide grid' : 'Show grid';
+  });
+</script>
+</body>
+</html>
