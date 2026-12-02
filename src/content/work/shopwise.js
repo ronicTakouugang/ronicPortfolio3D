@@ -1,0 +1,176 @@
+// ShopWise. Facts from github.com/ronicTakouugang/ShopWise: README.md (features, architecture,
+// stack, tests, deployment).
+
+const repo = 'https://github.com/ronicTakouugang/ShopWise'
+const live = 'https://shopwise-client.onrender.com/'
+
+export default {
+  slug: 'shopwise',
+  year: '2026',
+  stack: ['Angular 19', 'Flask', 'curl_cffi', 'PostgreSQL', 'APScheduler', 'Docker', 'GitHub Actions'],
+  thumb: { file: 'shopwise.webp', width: 960, height: 600 },
+  links: { code: repo, live },
+
+  lineage: {
+    stages: {
+      en: ['Sources', 'Scrape', 'Services', 'Serve'],
+      fr: ['Sources', 'Collecte', 'Services', 'Restitution'],
+    },
+    nodes: [
+      { id: 'amazon', stage: 0, row: 0, label: 'Amazon' },
+      { id: 'leclerc', stage: 0, row: 1, label: 'E.Leclerc' },
+      { id: 'auchan', stage: 0, row: 2, label: 'Auchan' },
+      { id: 'materiel', stage: 0, row: 3, label: 'Materiel.net' },
+      { id: 'glotelho', stage: 0, row: 4, label: 'Glotelho' },
+      { id: 'scrapers', stage: 1, row: 2, label: { en: 'one scraper per site', fr: 'un scraper par site' }, sub: { en: 'parallel, shared timeout', fr: 'en parallèle, délai commun' } },
+      { id: 'search', stage: 2, row: 1, label: 'search_service', sub: { en: 'relevance, dedup', fr: 'pertinence, doublons' } },
+      { id: 'history', stage: 2, row: 2, label: { en: 'price history', fr: 'historique des prix' } },
+      { id: 'alerts', stage: 2, row: 3, label: { en: 'price alerts', fr: 'alertes de prix' }, sub: 'APScheduler' },
+      { id: 'client', stage: 3, row: 0, label: { en: 'Angular client', fr: 'client Angular' } },
+      { id: 'api', stage: 3, row: 1, label: 'Flask API', sub: { en: 'routes → services → SQL', fr: 'routes → services → SQL' } },
+      { id: 'db', stage: 3, row: 2, label: 'PostgreSQL', sub: { en: 'SQLite locally', fr: 'SQLite en local' } },
+      { id: 'notify', stage: 3, row: 3, label: { en: 'email + in-app', fr: 'e-mail + in-app' } },
+    ],
+    edges: [
+      ['amazon', 'scrapers'], ['leclerc', 'scrapers'], ['auchan', 'scrapers'], ['materiel', 'scrapers'], ['glotelho', 'scrapers'],
+      ['scrapers', 'search'], ['search', 'history'], ['search', 'api'], ['api', 'client'], ['history', 'db'],
+      ['history', 'alerts'], ['alerts', 'notify'],
+    ],
+  },
+
+  figures: {
+    results: { file: 'shopwise-results.webp', width: 1440, height: 900 },
+  },
+
+  en: {
+    title: 'ShopWise',
+    kind: 'Scraping · Full-stack',
+    status: 'Live',
+    tagline: 'Find the best price for a product across five retailers, in one search.',
+    cardResult: {
+      figure: '5',
+      text: 'retailers searched in parallel for every query, with a shared timeout so one slow site never holds up the others.',
+    },
+    thumbAlt: 'ShopWise search results: headphone product cards with the retailer, the price and the crossed-out previous price.',
+    lede:
+      'A price comparison app: it searches several e-commerce sites at once, normalises and deduplicates the results, keeps each product’s price history and alerts users when a tracked price drops.',
+    context: [
+      'The same product is priced differently from one retailer to the next, and prices move. Checking five sites by hand, then again the following week, is tedious.',
+    ],
+    problem: [
+      'Return comparable results from sites that each describe products differently, fast enough for a search box, and keep watching prices after the search.',
+    ],
+    sources: [
+      ['Amazon, E.Leclerc, Auchan, Materiel.net, Glotelho', 'Product titles, prices, images, ratings and links', 'Scraped with curl_cffi (browser impersonation) and BeautifulSoup'],
+      ['Firebase', 'Email and password accounts', 'Session kept on the server'],
+    ],
+    architecture: {
+      caption:
+        'Client and server are two separate apps that only talk over HTTP. On the server, routes translate HTTP, services hold the logic, repositories hold the SQL.',
+    },
+    decisions: [
+      {
+        title: 'One job per layer',
+        body: 'Routes only translate HTTP into service calls; services hold the business logic and never import Flask; repositories are the only place where SQL is written. Each layer can be tested on its own.',
+      },
+      {
+        title: 'The same code on SQLite and Postgres',
+        body: '`database.py` hides the engine: SQLite locally, Postgres in production through `DATABASE_URL`, behind one interface that the repositories use.',
+      },
+      {
+        title: 'Never wait for the slowest site',
+        body: 'The five scrapers run in parallel with a common timeout, so a slow or blocked retailer never delays the others.',
+      },
+      {
+        title: 'Alerts per product, not per search',
+        body: 'Users turn on an alert from a product card, with an optional minimum drop. A background APScheduler job checks prices and sends an email and an in-app notification.',
+      },
+      {
+        title: 'CI on both halves',
+        body: 'pytest for the server and Jasmine/Karma for the Angular client run on every push and pull request through GitHub Actions. A Render blueprint deploys a Docker web service, a static client and a Postgres database.',
+      },
+    ],
+    results: {
+      items: [
+        { figure: '5', text: 'retailers per search: Amazon, E.Leclerc, Auchan, Materiel.net and Glotelho.' },
+        { figure: 'Live', text: 'at shopwise-client.onrender.com.' },
+        { figure: '', text: '[TODO(Ronic): a measured result, e.g. median search time, products tracked or alerts sent]' },
+      ],
+      figure: {
+        alt: 'ShopWise search results for headphones: each card shows the retailer, the price and the crossed-out previous price, with buttons to compare, follow the price history and set an alert.',
+        caption: 'Search results sorted by relevance, with filters by retailer and price range. Each card links to the price history and to an alert.',
+      },
+    },
+    improve: ['[TODO(Ronic): what you’d improve]'],
+    links: [
+      { label: 'Live app', href: live },
+      { label: 'Code on GitHub', href: repo },
+    ],
+  },
+
+  fr: {
+    title: 'ShopWise',
+    kind: 'Scraping · Full-stack',
+    status: 'En ligne',
+    tagline: 'Trouver le meilleur prix d’un produit chez cinq enseignes, en une seule recherche.',
+    cardResult: {
+      figure: '5',
+      text: 'enseignes interrogées en parallèle à chaque recherche, avec un délai commun pour qu’un site lent ne retarde jamais les autres.',
+    },
+    thumbAlt: 'Résultats de recherche ShopWise : des cartes de casques audio avec l’enseigne, le prix et l’ancien prix barré.',
+    lede:
+      'Une application de comparaison de prix : elle interroge plusieurs sites e-commerce à la fois, normalise et dédoublonne les résultats, garde l’historique de prix de chaque produit et prévient l’utilisateur quand un prix suivi baisse.',
+    context: [
+      'Le même produit n’a pas le même prix d’une enseigne à l’autre, et les prix bougent. Vérifier cinq sites à la main, puis recommencer la semaine suivante, est fastidieux.',
+    ],
+    problem: [
+      'Renvoyer des résultats comparables depuis des sites qui décrivent chacun les produits à leur façon, assez vite pour un champ de recherche, et continuer à surveiller les prix après la recherche.',
+    ],
+    sources: [
+      ['Amazon, E.Leclerc, Auchan, Materiel.net, Glotelho', 'Titres, prix, images, notes et liens des produits', 'Collectés avec curl_cffi (imitation de navigateur) et BeautifulSoup'],
+      ['Firebase', 'Comptes e-mail et mot de passe', 'Session gérée côté serveur'],
+    ],
+    architecture: {
+      caption:
+        'Le client et le serveur sont deux applications séparées qui ne se parlent qu’en HTTP. Côté serveur, les routes traduisent le HTTP, les services portent la logique, les repositories portent le SQL.',
+    },
+    decisions: [
+      {
+        title: 'Un rôle par couche',
+        body: 'Les routes ne font que traduire le HTTP en appels de services ; les services portent la logique métier et n’importent jamais Flask ; les repositories sont le seul endroit où l’on écrit du SQL. Chaque couche se teste isolément.',
+      },
+      {
+        title: 'Le même code sur SQLite et Postgres',
+        body: '`database.py` masque le moteur : SQLite en local, Postgres en production via `DATABASE_URL`, derrière une seule interface utilisée par les repositories.',
+      },
+      {
+        title: 'Ne jamais attendre le site le plus lent',
+        body: 'Les cinq scrapers tournent en parallèle avec un délai commun : une enseigne lente ou bloquée ne retarde jamais les autres.',
+      },
+      {
+        title: 'Des alertes par produit, pas par recherche',
+        body: 'L’utilisateur active une alerte depuis la carte d’un produit, avec un seuil de baisse minimal optionnel. Une tâche APScheduler vérifie les prix en arrière-plan et envoie un e-mail et une notification in-app.',
+      },
+      {
+        title: 'De l’intégration continue des deux côtés',
+        body: 'pytest pour le serveur et Jasmine/Karma pour le client Angular tournent à chaque push et pull request via GitHub Actions. Un blueprint Render déploie un service web Docker, un client statique et une base Postgres.',
+      },
+    ],
+    results: {
+      items: [
+        { figure: '5', text: 'enseignes par recherche : Amazon, E.Leclerc, Auchan, Materiel.net et Glotelho.' },
+        { figure: 'En ligne', text: 'sur shopwise-client.onrender.com.' },
+        { figure: '', text: '[TODO(Ronic): un résultat mesuré, par ex. le temps de recherche médian, le nombre de produits suivis ou d’alertes envoyées]' },
+      ],
+      figure: {
+        alt: 'Résultats de recherche ShopWise pour des casques audio : chaque carte affiche l’enseigne, le prix et l’ancien prix barré, avec des boutons pour comparer, suivre l’historique de prix et créer une alerte.',
+        caption: 'Les résultats triés par pertinence, avec des filtres par enseigne et par fourchette de prix. Chaque carte mène à l’historique de prix et à une alerte.',
+      },
+    },
+    improve: ['[TODO(Ronic): ce que tu améliorerais]'],
+    links: [
+      { label: 'Application en ligne', href: live },
+      { label: 'Code sur GitHub', href: repo },
+    ],
+  },
+}
