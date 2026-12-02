@@ -1,18 +1,28 @@
-// Site-wide copy in English and French. One source of truth for the build and the review prototype.
+// Site-wide copy in French and English. French is the default language (served at /), English
+// lives under /en/.
 //
 // Inline markup in strings: **strong**, `code`, [text](url), and [TODO(Ronic): note] for content
-// that is still missing. Every TODO(Ronic) marker is listed in docs/redesign/README.md.
+// that is still missing. Preview builds show TODO marks; production builds leave them out
+// (see src/lib/inline.jsx). `npm run todos` lists them with file and line.
 
-export const languages = ['en', 'fr']
+export const languages = ['fr', 'en']
+export const defaultLang = 'fr'
 
 export const profiles = {
   github: 'https://github.com/ronicTakouugang',
-  // TODO(Ronic): confirm the LinkedIn URL (built from the handle takougang-ronic).
+  // TODO(Ronic): open this link once to check it; LinkedIn refuses automated checks (HTTP 999).
   linkedin: 'https://www.linkedin.com/in/takougang-ronic/',
   tableau: 'https://public.tableau.com/app/profile/takougang.kuatse.ronic',
   huggingface: 'https://huggingface.co/RonicTK89',
   source: 'https://github.com/ronicTakouugang/ronicPortfolio3D',
+  email: 'ronictakougang@gmail.com',
 }
+
+// TODO(Ronic): add the four CV PDFs to public/cv/ with exactly these file names.
+const cvFiles = (suffix) => [
+  { label: 'CV — Data Analyst', href: `/cv/CV_Ronic_Takougang_Data_Analyst${suffix}.pdf` },
+  { label: 'CV — Data Engineer', href: `/cv/CV_Ronic_Takougang_Data_Engineer${suffix}.pdf` },
+]
 
 export const site = {
   en: {
@@ -36,10 +46,10 @@ export const site = {
       langSwitchLabel: 'Lire cette page en français',
     },
     nav: { work: 'Work', experience: 'Experience', about: 'About', contact: 'Contact' },
-    cv: { label: 'CV', format: 'PDF', file: '[TODO(Ronic): English CV as PDF, one page]' },
+    cv: { label: 'CV', format: 'PDF', menuLabel: 'Download a CV', files: cvFiles('') },
 
     hero: {
-      status: '[TODO(Ronic): current status, e.g. “M2 student at Université Paris 8, looking for a data engineering role from …”]',
+      status: 'Incoming Data Client Analyst intern at Maison Chaumet, March–August 2027',
       name: 'Ronic Takougang',
       role: 'Data engineer & analyst, Paris',
       value:
@@ -51,14 +61,14 @@ export const site = {
         { value: '8,679', label: 'job ads from 3 APIs' },
       ],
       primaryCta: 'See selected work',
-      secondaryCta: 'Download CV',
+      cvGroup: 'Download my CV (PDF)',
       figure: {
         number: 'Fig. 1',
         headline:
           'My anomaly detector found Christmas and New Year on its own, across 10,000 telecom zones in Milan.',
         detail:
           'Bars: zones whose day broke their usual weekday pattern (z > 3), 1 November 2013 to 1 January 2014. A median day has 4; 25 December has 423; 1 January, 1,140. The calendar was only used afterwards, to check. Column height: mean internet traffic. 11–20 December is missing from the export. Data: Telecom Italia, ODbL.',
-        dayLabel: '{date} · {count} zones flagged',
+        dayLabel: { one: '{date} · {count} zone flagged', other: '{date} · {count} zones flagged' },
         dateFormat: { day: 'numeric', month: 'long', year: 'numeric' },
         replay: 'Replay the 52 days',
         stop: 'Stop',
@@ -72,6 +82,10 @@ export const site = {
         north: 'N',
         mapLabel:
           'Isometric map of Milan made of 10,000 columns. On 1 January 2014, 1,140 zones are flagged in orange, spread across the whole city.',
+        mapLabelDay: {
+          one: 'Isometric map of Milan made of 10,000 columns. On {date}, {count} zone is flagged in orange.',
+          other: 'Isometric map of Milan made of 10,000 columns. On {date}, {count} zones are flagged in orange.',
+        },
         timelineLabel: 'Zones flagged per day, 1 November 2013 to 1 January 2014',
         ticks: { nov: '1 Nov', dec: '1 Dec', christmas: '25 Dec', jan: '1 Jan' },
         missing: 'no export',
@@ -89,18 +103,25 @@ export const site = {
       chapter: 'Includes the chapter on train punctuality',
     },
 
+    others: {
+      title: 'Other projects',
+      intro: 'Smaller or older work, one line each.',
+      confidential: 'Confidential, no public code',
+      linkLabels: { space: 'Hugging Face Space', code: 'Code on GitHub', dashboard: 'Tableau Public' },
+    },
+
     experience: {
       title: 'Experience',
       items: [
         {
           company: 'Financial House S.A.',
-          role: 'Junior data analyst & BI developer [TODO(Ronic): confirm title]',
+          role: 'Data analyst / data engineer',
           dates: 'January 2024 – January 2025',
           place: '[TODO(Ronic): city, country]',
           bullets: [
             'Helped set up a data warehouse on a secure cloud architecture, modelled as a star schema in SQL Server to speed up analytical queries. [TODO(Ronic): outcome, e.g. “monthly reporting went from X days to Y hours”]',
             'Wrote ETL scripts on cloud APIs to automate financial data flows. [TODO(Ronic): language, sources and volume, e.g. “Python, N sources, daily”]',
-            'Built a RAG chatbot in n8n that answers customers automatically on WhatsApp, Telegram and Messenger. [TODO(Ronic): confirm, and add one outcome]',
+            'Built a RAG chatbot in n8n that answered client messages automatically on WhatsApp, Telegram and Facebook Messenger. [TODO(Ronic): one outcome, e.g. “X% of messages answered without a human”]',
           ],
         },
         {
@@ -137,40 +158,18 @@ export const site = {
       ],
       educationTitle: 'Education',
       education: [
-        {
-          degree: 'Master 2, Conduite de projets informatiques (CPI)',
-          school: 'Université Paris 8, through CFA numiA',
-          dates: 'In progress',
-          note: 'First year: M1 Informatique et Big Data. [TODO(Ronic): years]',
-        },
+        { degree: 'Master Informatique', school: 'Université Paris 8, through CFA numiA', dates: '2025–present' },
         { degree: 'Master in Data Science', school: 'Institut Universitaire Saint Jean', dates: '2023–2025' },
-        {
-          degree: 'Licence (bachelor’s degree) in software engineering',
-          school: 'Institut Universitaire Saint Jean',
-          dates: '2022',
-        },
+        { degree: 'Licence Génie Logiciel (bachelor’s in software engineering)', school: 'Institut Universitaire Saint Jean', dates: '2022' },
       ],
       skillsTitle: 'Tools I use',
-      skillsIntro: 'Only what my projects show: every tool below is used in at least one of them.',
       skills: [
-        { group: 'Languages', items: ['Python', 'SQL', 'TypeScript', 'JavaScript', 'Java [TODO(Ronic): keep? last used in 2022]'] },
-        {
-          group: 'Data engineering',
-          items: ['Airflow', 'dbt', 'pandas', 'Polars', 'Parquet', 'medallion layers', 'star schemas', 'REST and OAuth2 APIs', 'scraping (requests, curl_cffi, BeautifulSoup)', 'r5py', 'pytest'],
-        },
-        {
-          group: 'Databases & cloud',
-          items: ['PostgreSQL + PostGIS', 'SQL Server', 'SQLite', 'MongoDB', 'Docker', 'GitHub Actions', 'Vercel', 'Render', '[TODO(Ronic): cloud platforms you can point to, e.g. GCP and BigQuery]'],
-        },
-        {
-          group: 'BI & visualisation',
-          items: ['Tableau', 'Streamlit', 'deck.gl', 'MapLibre', 'Chart.js', 'Recharts', 'Folium', 'matplotlib', '[TODO(Ronic): Power BI or Looker Studio, if a project shows it]'],
-        },
-        {
-          group: 'Machine learning',
-          items: ['scikit-learn', 'PyCaret', 'Prophet', 'FinBERT (Hugging Face Transformers)', 'anomaly detection: edit distance, z-scores'],
-        },
-        { group: 'Apps & APIs', items: ['FastAPI', 'Flask', 'React', 'Next.js', 'Angular', 'n8n'] },
+        { group: 'Languages', items: ['Python', 'SQL'] },
+        { group: 'Data engineering', items: ['pandas', 'Polars', 'dbt', 'Airflow', 'Docker'] },
+        { group: 'Databases & cloud', items: ['PostgreSQL / PostGIS', 'SQL Server', 'SQLite', 'GCP (BigQuery)', 'Terraform'] },
+        { group: 'BI & visualisation', items: ['Power BI', 'Tableau', 'Looker Studio', 'Streamlit'] },
+        { group: 'Machine learning', items: ['scikit-learn', 'NLP / Hugging Face'] },
+        { group: 'APIs & automation', items: ['FastAPI', 'Flask', 'n8n'] },
       ],
     },
 
@@ -178,7 +177,7 @@ export const site = {
       title: 'Contact',
       line: 'Hiring for a data role, or want to dig into one of these pipelines? Write to me.',
       emailLabel: 'Email',
-      email: '[TODO(Ronic): the address to publish]',
+      email: profiles.email,
       copy: 'Copy',
       copied: 'Copied',
       copyFailed: 'Select it and copy it',
@@ -195,6 +194,7 @@ export const site = {
       message: 'Message',
       messageHint: 'A few lines are enough: who you are and what it’s about.',
       honeypot: 'Leave this field empty',
+      noscript: 'This form needs JavaScript. You can write to me directly at the email address on this page.',
       submit: 'Send message',
       sending: 'Sending…',
       success: 'Message sent. I’ll reply by email.',
@@ -267,10 +267,10 @@ export const site = {
       langSwitchLabel: 'Read this page in English',
     },
     nav: { work: 'Projets', experience: 'Expérience', about: 'À propos', contact: 'Contact' },
-    cv: { label: 'CV', format: 'PDF', file: '[TODO(Ronic): CV en français, PDF d’une page]' },
+    cv: { label: 'CV', format: 'PDF', menuLabel: 'Télécharger un CV', files: cvFiles('_FR') },
 
     hero: {
-      status: '[TODO(Ronic): statut actuel, par ex. « En M2 à l’Université Paris 8, je cherche un poste de data engineer à partir de … »]',
+      status: 'Je rejoins Maison Chaumet de mars à août 2027, en stage de Data Client Analyst',
       name: 'Ronic Takougang',
       role: 'Data engineer & data analyst, Paris',
       value:
@@ -282,14 +282,14 @@ export const site = {
         { value: '8 679', label: 'offres d’emploi issues de 3 API' },
       ],
       primaryCta: 'Voir les projets',
-      secondaryCta: 'Télécharger le CV',
+      cvGroup: 'Télécharger mon CV (PDF)',
       figure: {
         number: 'Fig. 1',
         headline:
           'Mon détecteur d’anomalies a trouvé Noël et le Nouvel An tout seul, sur 10 000 zones télécom de Milan.',
         detail:
           'Barres : zones dont la journée sort de leur profil habituel pour ce jour de la semaine (z > 3), du 1er novembre 2013 au 1er janvier 2014. Un jour médian en compte 4 ; le 25 décembre, 423 ; le 1er janvier, 1 140. Le calendrier n’a servi qu’après coup, pour vérifier. Hauteur des colonnes : trafic internet moyen. Du 11 au 20 décembre : absent de l’export. Données : Telecom Italia, licence ODbL.',
-        dayLabel: '{date} · {count} zones signalées',
+        dayLabel: { one: '{date} · {count} zone signalée', other: '{date} · {count} zones signalées' },
         dateFormat: { day: 'numeric', month: 'long', year: 'numeric' },
         replay: 'Rejouer les 52 jours',
         stop: 'Arrêter',
@@ -303,6 +303,10 @@ export const site = {
         north: 'N',
         mapLabel:
           'Carte isométrique de Milan faite de 10 000 colonnes. Le 1er janvier 2014, 1 140 zones sont signalées en orange, dispersées dans toute la ville.',
+        mapLabelDay: {
+          one: 'Carte isométrique de Milan faite de 10 000 colonnes. Le {date}, {count} zone est signalée en orange.',
+          other: 'Carte isométrique de Milan faite de 10 000 colonnes. Le {date}, {count} zones sont signalées en orange.',
+        },
         timelineLabel: 'Zones signalées par jour, du 1er novembre 2013 au 1er janvier 2014',
         ticks: { nov: '1er nov.', dec: '1er déc.', christmas: '25 déc.', jan: '1er janv.' },
         missing: 'pas d’export',
@@ -320,18 +324,25 @@ export const site = {
       chapter: 'Avec le chapitre sur la ponctualité des trains',
     },
 
+    others: {
+      title: 'Autres projets',
+      intro: 'Des travaux plus courts ou plus anciens, en une ligne chacun.',
+      confidential: 'Confidentiel, pas de code public',
+      linkLabels: { space: 'Space Hugging Face', code: 'Code sur GitHub', dashboard: 'Tableau Public' },
+    },
+
     experience: {
       title: 'Expérience',
       items: [
         {
           company: 'Financial House S.A.',
-          role: 'Data analyst et développeur BI junior [TODO(Ronic): confirmer l’intitulé]',
+          role: 'Data analyst / data engineer',
           dates: 'Janvier 2024 – janvier 2025',
           place: '[TODO(Ronic): ville, pays]',
           bullets: [
             'J’ai participé à la mise en place d’un entrepôt de données sur une architecture cloud sécurisée, modélisé en étoile sous SQL Server pour accélérer les requêtes analytiques. [TODO(Ronic): résultat, par ex. « le reporting mensuel est passé de X jours à Y heures »]',
             'J’ai écrit des scripts ETL branchés sur des API cloud pour automatiser les flux de données financières. [TODO(Ronic): langage, sources et volume, par ex. « Python, N sources, chaque jour »]',
-            'J’ai construit avec n8n un chatbot RAG qui répond automatiquement aux clients sur WhatsApp, Telegram et Messenger. [TODO(Ronic): à confirmer, avec un résultat]',
+            'J’ai construit avec n8n un chatbot RAG qui répondait automatiquement aux messages des clients sur WhatsApp, Telegram et Facebook Messenger. [TODO(Ronic): un résultat, par ex. « X % des messages traités sans intervention humaine »]',
           ],
         },
         {
@@ -368,36 +379,18 @@ export const site = {
       ],
       educationTitle: 'Formation',
       education: [
-        {
-          degree: 'Master 2 Conduite de projets informatiques (CPI)',
-          school: 'Université Paris 8, via le CFA numiA',
-          dates: 'En cours',
-          note: 'M1 : Informatique et Big Data. [TODO(Ronic): années]',
-        },
+        { degree: 'Master Informatique', school: 'Université Paris 8, via le CFA numiA', dates: 'depuis 2025' },
         { degree: 'Master en data science', school: 'Institut Universitaire Saint Jean', dates: '2023–2025' },
         { degree: 'Licence Génie logiciel', school: 'Institut Universitaire Saint Jean', dates: '2022' },
       ],
       skillsTitle: 'Les outils que j’utilise',
-      skillsIntro: 'Uniquement ce que mes projets montrent : chaque outil ci-dessous sert dans au moins l’un d’eux.',
       skills: [
-        { group: 'Langages', items: ['Python', 'SQL', 'TypeScript', 'JavaScript', 'Java [TODO(Ronic): à garder ? utilisé pour la dernière fois en 2022]'] },
-        {
-          group: 'Ingénierie de données',
-          items: ['Airflow', 'dbt', 'pandas', 'Polars', 'Parquet', 'couches médaillon', 'schémas en étoile', 'API REST et OAuth2', 'scraping (requests, curl_cffi, BeautifulSoup)', 'r5py', 'pytest'],
-        },
-        {
-          group: 'Bases de données et cloud',
-          items: ['PostgreSQL + PostGIS', 'SQL Server', 'SQLite', 'MongoDB', 'Docker', 'GitHub Actions', 'Vercel', 'Render', '[TODO(Ronic): plateformes cloud que tu peux montrer, par ex. GCP et BigQuery]'],
-        },
-        {
-          group: 'BI et visualisation',
-          items: ['Tableau', 'Streamlit', 'deck.gl', 'MapLibre', 'Chart.js', 'Recharts', 'Folium', 'matplotlib', '[TODO(Ronic): Power BI ou Looker Studio, si un projet le montre]'],
-        },
-        {
-          group: 'Machine learning',
-          items: ['scikit-learn', 'PyCaret', 'Prophet', 'FinBERT (Hugging Face Transformers)', 'détection d’anomalies : distance d’édition, scores z'],
-        },
-        { group: 'Applications et API', items: ['FastAPI', 'Flask', 'React', 'Next.js', 'Angular', 'n8n'] },
+        { group: 'Langages', items: ['Python', 'SQL'] },
+        { group: 'Ingénierie de données', items: ['pandas', 'Polars', 'dbt', 'Airflow', 'Docker'] },
+        { group: 'Bases de données et cloud', items: ['PostgreSQL / PostGIS', 'SQL Server', 'SQLite', 'GCP (BigQuery)', 'Terraform'] },
+        { group: 'BI et visualisation', items: ['Power BI', 'Tableau', 'Looker Studio', 'Streamlit'] },
+        { group: 'Machine learning', items: ['scikit-learn', 'NLP / Hugging Face'] },
+        { group: 'API et automatisation', items: ['FastAPI', 'Flask', 'n8n'] },
       ],
     },
 
@@ -405,7 +398,7 @@ export const site = {
       title: 'Contact',
       line: 'Vous recrutez sur un poste data, ou vous voulez creuser l’un de ces pipelines ? Écrivez-moi.',
       emailLabel: 'E-mail',
-      email: '[TODO(Ronic): l’adresse à publier]',
+      email: profiles.email,
       copy: 'Copier',
       copied: 'Copiée',
       copyFailed: 'Sélectionnez-la pour la copier',
@@ -422,6 +415,7 @@ export const site = {
       message: 'Message',
       messageHint: 'Quelques lignes suffisent : qui vous êtes et de quoi il s’agit.',
       honeypot: 'Laissez ce champ vide',
+      noscript: 'Ce formulaire a besoin de JavaScript. Vous pouvez m’écrire directement à l’adresse e-mail de cette page.',
       submit: 'Envoyer le message',
       sending: 'Envoi…',
       success: 'Message envoyé. Je vous réponds par e-mail.',

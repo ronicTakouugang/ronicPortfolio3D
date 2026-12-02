@@ -1,12 +1,13 @@
 // Milan telecom anomalies. Facts from github.com/ronicTakouugang/4g-5g-anomaly-detection:
 // README.md, Data/Description_data.md, Data/Description_grid.md and the viz/ exports
-// (daily counts recomputed from viz/anomaly.bin).
+// (daily counts recomputed from viz/anomaly.bin), and the outputs of eda.ipynb (cells 51, 57, 62,
+// 65, 66) for the totals and the sliding-window latency.
 
 const repo = 'https://github.com/ronicTakouugang/4g-5g-anomaly-detection'
 
 export default {
   slug: 'milan-telecom-anomalies',
-  year: '2026',
+  year: '2025–2026',
   stack: ['Python', 'pandas', 'NumPy', 'rapidfuzz', 'geopandas', 'deck.gl', 'MapLibre'],
   thumb: { file: 'milan-telecom-anomalies.webp', width: 960, height: 600 },
   links: { code: repo, dataset: 'https://doi.org/10.7910/DVN/EGZHFV', paper: `${repo}/blob/main/dinatrax.pdf` },
@@ -43,17 +44,18 @@ export default {
   en: {
     title: 'Milan telecom anomalies',
     kind: 'Anomaly detection · EDA',
-    status: '[TODO(Ronic): context, e.g. “Master’s project” or “personal project”]',
+    status: 'Academic project, supervised by a professor',
     tagline: 'Can a detector find a city’s unusual days in its mobile traffic, without being told the calendar?',
     cardResult: {
       figure: '99.2%',
-      text: 'of anomalies flagged on two channels or more match a known event, against 87–98% for a single channel.',
+      text: 'of the 2,062 anomalies flagged on two channels or more match a known event, against 86.8–97.6% for a single channel.',
     },
     thumbAlt:
       'The 3D dashboard: Milan’s grid raised in 3D over a map of Lombardy, with anomalies per day and day and hour controls.',
     lede:
       'An unsupervised detector for Milan’s mobile traffic, adapted from the DiNATrAX research framework: each zone’s day becomes a 24-letter signature, compared with that zone’s usual day.',
     context: [
+      'An academic project for my Master Informatique at Université Paris 8 (2025–2026), supervised by a professor.',
       'The Telecom Italia Big Data Challenge splits Milan into 10,000 squares of 235 m and counts the internet, SMS and call activity of each one every ten minutes, from 1 November 2013 to 1 January 2014: 62 daily files of about 4 million rows each.',
     ],
     problem: [
@@ -91,13 +93,19 @@ export default {
         body: 'Public holidays and San Siro matches were added only after detection, to check what the detector had found. Nothing in the pipeline knows the calendar.',
       },
       {
+        title: 'Cut the detection delay with a sliding window',
+        body: 'Comparing whole days means a day is only flagged once it is over: up to 24 hours of delay. A 24-letter window that slides by one hour and is checked every hour flagged New Year’s Day in zone 1421 at noon: 13 hours in, 11 hours sooner. A second, 6-hour window with its own reference catches short spikes, which change only a few letters of a full day.',
+      },
+      {
         title: 'Ship the result as compact binaries',
         body: 'For the browser dashboard, traffic and flags are exported as flat binary arrays (52 days × 24 hours × 10,000 zones; `uint16` for traffic, `uint8` for flags) next to a single GeoJSON grid, and each channel loads on demand.',
       },
     ],
     results: {
       items: [
-        { figure: '99.2%', text: 'calendar match for anomalies confirmed on two channels or more, against 87–98% for a single channel.' },
+        { figure: '2,484', text: 'anomalies on the internet channel, 0.48% of zone-days; 86.8% of them fall on a day in the event calendar.' },
+        { figure: '99.2%', text: 'calendar match for the 2,062 anomalies confirmed on two channels or more, against 86.8–97.6% for a single channel.' },
+        { figure: '13 h', text: 'to flag New Year’s Day in zone 1421 with the sliding window, instead of waiting up to 24 h for the day to end.' },
         { figure: '1,140', text: 'zones flagged on 1 January 2014, against 4 on a median day. Christmas Day: 423. New Year’s Eve: 360.' },
         { figure: '52 · 50', text: 'zones flagged on 1 November (All Saints’ Day) and 7 December (Sant’Ambrogio, Milan’s patron saint): quieter holidays, found the same way.' },
       ],
@@ -123,17 +131,18 @@ export default {
   fr: {
     title: 'Anomalies télécom à Milan',
     kind: 'Détection d’anomalies · EDA',
-    status: '[TODO(Ronic): contexte, par ex. « projet de master » ou « projet personnel »]',
+    status: 'Projet universitaire encadré par une professeure',
     tagline: 'Un détecteur peut-il trouver les jours inhabituels d’une ville dans son trafic mobile, sans connaître le calendrier ?',
     cardResult: {
       figure: '99,2 %',
-      text: 'des anomalies signalées sur au moins deux canaux correspondent à un événement connu, contre 87 à 98 % sur un seul canal.',
+      text: 'des 2 062 anomalies signalées sur au moins deux canaux correspondent à un événement connu, contre 86,8 à 97,6 % sur un seul canal.',
     },
     thumbAlt:
       'Le tableau de bord 3D : la grille de Milan en relief sur une carte de la Lombardie, avec les anomalies par jour et des commandes de jour et d’heure.',
     lede:
       'Un détecteur non supervisé pour le trafic mobile de Milan, adapté du cadre de recherche DiNATrAX : la journée de chaque zone devient une signature de 24 lettres, comparée à la journée habituelle de cette zone.',
     context: [
+      'Un projet universitaire de mon Master Informatique à l’Université Paris 8 (2025–2026), encadré par une professeure.',
       'Le Telecom Italia Big Data Challenge découpe Milan en 10 000 carrés de 235 m et compte l’activité internet, SMS et appels de chacun toutes les dix minutes, du 1er novembre 2013 au 1er janvier 2014 : 62 fichiers quotidiens d’environ 4 millions de lignes chacun.',
     ],
     problem: [
@@ -171,13 +180,19 @@ export default {
         body: 'Les jours fériés et les matchs à San Siro n’ont été ajoutés qu’après la détection, pour vérifier ce que le détecteur avait trouvé. Rien dans le pipeline ne connaît le calendrier.',
       },
       {
+        title: 'Réduire le délai de détection avec une fenêtre glissante',
+        body: 'Comparer des journées entières, c’est ne signaler un jour qu’une fois terminé : jusqu’à 24 heures de retard. Une fenêtre de 24 lettres qui glisse d’une heure et se réévalue chaque heure a signalé le Nouvel An dans la zone 1421 à midi : 13 heures après le début de la journée, 11 heures plus tôt. Une seconde fenêtre de 6 heures, avec sa propre référence, attrape les pics brefs, qui ne changent que quelques lettres d’une journée entière.',
+      },
+      {
         title: 'Livrer le résultat en binaires compacts',
         body: 'Pour le tableau de bord dans le navigateur, trafic et signalements sont exportés en tableaux binaires plats (52 jours × 24 heures × 10 000 zones ; `uint16` pour le trafic, `uint8` pour les signalements), à côté d’une seule grille GeoJSON, et chaque canal se charge à la demande.',
       },
     ],
     results: {
       items: [
-        { figure: '99,2 %', text: 'de correspondance avec le calendrier pour les anomalies confirmées sur au moins deux canaux, contre 87 à 98 % sur un seul canal.' },
+        { figure: '2 484', text: 'anomalies sur le canal internet, soit 0,48 % des journées-zones ; 86,8 % tombent un jour du calendrier d’événements.' },
+        { figure: '99,2 %', text: 'de correspondance avec le calendrier pour les 2 062 anomalies confirmées sur au moins deux canaux, contre 86,8 à 97,6 % sur un seul canal.' },
+        { figure: '13 h', text: 'pour signaler le Nouvel An dans la zone 1421 avec la fenêtre glissante, au lieu d’attendre jusqu’à 24 h la fin de la journée.' },
         { figure: '1 140', text: 'zones signalées le 1er janvier 2014, contre 4 un jour médian. Le 25 décembre : 423. Le 31 décembre : 360.' },
         { figure: '52 · 50', text: 'zones signalées le 1er novembre (Toussaint) et le 7 décembre (Sant’Ambrogio, saint patron de Milan) : des fêtes plus discrètes, trouvées de la même façon.' },
       ],

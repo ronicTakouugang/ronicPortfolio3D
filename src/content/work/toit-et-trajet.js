@@ -53,7 +53,7 @@ export default {
   en: {
     title: 'Toit & Trajet',
     kind: 'Data engineering',
-    status: 'Working prototype [TODO(Ronic): confirm wording]',
+    status: 'Prototype · 2026 — pipeline stages 0–3 complete (commune reference, rents, GTFS/r5py travel-time matrix)',
     tagline: 'Where can an apprentice in Île-de-France afford to live without spending hours a day on transit?',
     cardResult: {
       figure: '48',
@@ -177,14 +177,14 @@ export default {
     links: [
       { label: 'Code on GitHub', href: repo },
       { label: 'Decision log (47 entries, in French)', href: `${repo}/blob/main/docs/decisions.md` },
-      { text: 'No public demo: it runs locally with Docker Compose. [TODO(Ronic): put a demo online?]' },
+      { text: 'No public demo: it runs locally with Docker Compose.' },
     ],
   },
 
   fr: {
     title: 'Toit & Trajet',
     kind: 'Ingénierie de données',
-    status: 'Prototype fonctionnel [TODO(Ronic): confirmer la formulation]',
+    status: 'Prototype · 2026 — étapes 0 à 3 du pipeline terminées (référentiel des communes, loyers, matrice des temps de trajet GTFS/r5py)',
     tagline: 'Où un alternant peut-il se loger en Île-de-France sans passer des heures dans les transports ?',
     cardResult: {
       figure: '48',
@@ -308,7 +308,7 @@ export default {
     links: [
       { label: 'Code sur GitHub', href: repo },
       { label: 'Journal des décisions (47 entrées)', href: `${repo}/blob/main/docs/decisions.md` },
-      { text: 'Pas de démo publique : le projet tourne en local avec Docker Compose. [TODO(Ronic): mettre une démo en ligne ?]' },
+      { text: 'Pas de démo publique : le projet tourne en local avec Docker Compose.' },
     ],
   },
 }

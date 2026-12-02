@@ -97,7 +97,7 @@ export default {
         { figure: '8,679', text: 'ads after deduplication: APEC 2,467, Adzuna 4,813, France Travail 1,399.' },
         { figure: '~45', text: 'technical skills tracked, from Python and SQL to Spark, Power BI and AWS.' },
         { figure: '47%', text: 'of ads give a salary, and 14% an education level. That depends on what each source fills in, not on the pipeline.' },
-        { figure: '', text: '[TODO(Ronic): one finding from the 8,679-ad run, e.g. “SQL appears in X% of data engineer ads”]' },
+        { figure: '~181', text: 'work-study (alternance) offers for data analysts and data engineers in Île-de-France. [TODO(Ronic): the data isn’t in the repository, so I couldn’t recompute this; check it against your warehouse]' },
       ],
       limit:
         'Known limit: the APEC and Adzuna search endpoints return truncated descriptions (about 283 and 500 characters), which lowers skill detection on those two sources.',
@@ -174,7 +174,7 @@ export default {
         { figure: '8 679', text: 'offres après dédoublonnage : APEC 2 467, Adzuna 4 813, France Travail 1 399.' },
         { figure: '~45', text: 'compétences techniques suivies, de Python et SQL à Spark, Power BI et AWS.' },
         { figure: '47 %', text: 'des offres donnent un salaire, et 14 % un niveau d’étude. Cela dépend de ce que chaque source renseigne, pas du pipeline.' },
-        { figure: '', text: '[TODO(Ronic): un résultat tiré des 8 679 offres, par ex. « SQL apparaît dans X % des offres de data engineer »]' },
+        { figure: '~181', text: 'offres en alternance de data analyst et de data engineer en Île-de-France. [TODO(Ronic): les données ne sont pas dans le dépôt, je n’ai pas pu recalculer ce chiffre ; vérifie-le dans ton entrepôt]' },
       ],
       limit:
         'Limite connue : les endpoints de recherche de l’APEC et d’Adzuna renvoient des descriptions tronquées (environ 283 et 500 caractères), ce qui réduit la détection des compétences sur ces deux sources.',
