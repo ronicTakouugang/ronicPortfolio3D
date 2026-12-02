@@ -911,7 +911,7 @@ function markdown(src) {
   const lines = src.replace(/\r\n/g, '\n').split('\n')
   const md = (s) =>
     esc(s)
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/`([^`]+)`/g, (_, c) => `<code>${c.replace(/(.)\//g, '$1/<wbr>')}</code>`) // paths break after a slash, never the first
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, h) => `<a href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`)
   let html = ''

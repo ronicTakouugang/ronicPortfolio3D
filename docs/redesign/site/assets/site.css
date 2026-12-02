@@ -636,6 +636,7 @@ svg .ln-lane { fill: none; stroke: var(--line); stroke-width: 1; }
 .review .md ul, .review .md ol { padding-left: 1.2em; display: grid; gap: var(--s-2); }
 .review .md .table-wrap { max-width: none; }
 .review .md td:last-child { font-family: inherit; font-size: inherit; color: inherit; }
+.review .md .data-table code { overflow-wrap: normal; }
 .open-grid { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); list-style: none; padding: 0; }
 .open-grid a { display: block; padding: var(--s-4); background: var(--surface); border: 1px solid var(--line); text-decoration: none; min-height: 44px; }
 .open-grid a:hover { border-color: var(--text); }
