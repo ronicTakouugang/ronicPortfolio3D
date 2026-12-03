@@ -230,15 +230,6 @@ mark.todo {
   border: var(--hairline) solid var(--ui-border); border-radius: var(--radius); cursor: pointer;
 }
 .menu-btn svg { width: var(--icon); height: var(--icon); flex: none; }
-/* Below 360 px the header cannot hold the word "Menu": the button keeps it as hidden text, which stays
-   its accessible name, and becomes a 44 px square. */
-@media (max-width: 359.98px) {
-  .menu-btn { min-width: var(--tap); justify-content: center; padding: 0; }
-  .menu-label {
-    position: absolute; width: 1px; height: 1px; margin: -1px;
-    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-  }
-}
 
 @media (max-width: 959.98px) {
   .site-header .wrap { gap: var(--s-2); }
@@ -268,8 +259,20 @@ mark.todo {
 @media (max-width: 419.98px) {
   .wordmark { font-size: var(--step-0); }
   .tools { gap: var(--s-1); }
-  .lang a, .lang span[aria-current] { min-width: 40px; }
   .menu-btn { padding: 0 var(--s-2); gap: 6px; }
+}
+/* Below 375 px the header cannot hold the word "Menu": the button keeps it as hidden text, which stays
+   its accessible name, and becomes a 44 px square. Below 360 px the language switch keeps only the
+   link to the other language, so every target stays 44 px wide. */
+@media (max-width: 374.98px) {
+  .menu-btn { min-width: var(--tap); justify-content: center; padding: 0; }
+  .menu-label {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+@media (max-width: 359.98px) {
+  .lang span[aria-current] { display: none; }
 }
 
 /* ---------- Buttons and links ---------- */
@@ -569,7 +572,7 @@ details[open] > summary::before { content: "\2212"; }
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3);
   padding-bottom: var(--s-5); border-bottom: var(--hairline) solid var(--line);
 }
-.email-value { font: 400 var(--step-2)/1.3 var(--font-mono); overflow-wrap: anywhere; }
+.email-value { display: inline-flex; align-items: center; min-height: var(--tap); font: 400 var(--step-2)/1.3 var(--font-mono); overflow-wrap: anywhere; }
 .copy-btn {
   min-height: var(--tap); min-width: var(--tap); padding: 0 var(--s-4); font: 600 var(--step-0)/1 var(--font-text);
   background: var(--surface); color: var(--text); border: var(--hairline) solid var(--ui-border); border-radius: var(--radius); cursor: pointer;
@@ -637,7 +640,7 @@ details[open] > summary::before { content: "\2212"; }
 .case-top { padding-block: var(--s-5) var(--s-7); }
 .breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); color: var(--text-3); }
 .breadcrumb li:not(:last-child)::after { content: "/"; margin-left: var(--s-2); color: var(--ui-border); }
-.breadcrumb a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--text-2); }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); color: var(--text-2); }
 .case-head { margin-top: var(--s-5); row-gap: var(--s-6); }
 .case-intro { grid-column: 1 / -1; }
 .case-meta { color: var(--text-3); }
