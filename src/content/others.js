@@ -1,12 +1,18 @@
-// "Other projects": one line and one link each, no case study. Only work with a public repository,
-// app or dashboard (checkpoint 2); confidential work stays in the experience section.
+// "Other projects": a screenshot, one line and one link each, no case study. Only work with a public
+// repository, app or dashboard (checkpoint 2); confidential work stays in the experience section.
 // Checked on 2 December 2026: the two Hugging Face Spaces exist (they sleep until visited), the
 // diabetes repository has its API, client, Dockerfile and training code, and the Tableau workbook is
 // published.
+// shot: the screenshot's alt text. The pictures are public/images/others/<id>-<width>.(avif|webp),
+// taken from each public page by scripts/assets/make-shots.mjs.
 
 export const others = [
   {
     id: 'credit-fraud',
+    shot: {
+      en: 'Fraud Gard, the Streamlit app: totals for 16,426 transactions, 8,213 of them fraudulent, and a pie chart of transaction types.',
+      fr: 'Fraud Gard, l’application Streamlit : les totaux pour 16 426 transactions, dont 8 213 frauduleuses, et un camembert des types de transaction.',
+    },
     title: 'CreditFraudPrediction',
     href: 'https://huggingface.co/spaces/RonicTK89/CreditFraudPrediction',
     linkKind: 'space',
@@ -15,6 +21,10 @@ export const others = [
   },
   {
     id: 'diagnobot',
+    shot: {
+      en: 'Diagnobot’s home page: a welcome message, a switch between its two bots, DocR and BotR, and a cartoon doctor.',
+      fr: 'L’accueil de Diagnobot : un message de bienvenue, un choix entre ses deux bots, DocR et BotR, et un médecin dessiné.',
+    },
     title: 'Diagnobot',
     href: 'https://huggingface.co/spaces/RonicTK89/Diagnobot',
     linkKind: 'space',
@@ -23,6 +33,10 @@ export const others = [
   },
   {
     id: 'diabetes',
+    shot: {
+      en: 'The project’s README on GitHub: “Diabetes Prediction: End-to-End MLOps Project”, then its summary of the analysis and method.',
+      fr: 'Le README du projet sur GitHub : « Diabetes Prediction: End-to-End MLOps Project », puis le résumé de l’analyse et de la méthode.',
+    },
     title: { en: 'Diabetes prediction', fr: 'Prédiction du diabète' },
     href: 'https://github.com/ronicTakouugang/diabetes_guard_ai',
     linkKind: 'code',
@@ -31,6 +45,10 @@ export const others = [
   },
   {
     id: 'sales-dashboards',
+    shot: {
+      en: 'The 2023 sales dashboard in Tableau: sales, profit and quantity against the previous year, sales and profit by sub-category, and trends over the year.',
+      fr: 'Le tableau de bord des ventes 2023 dans Tableau : ventes, marge et quantités par rapport à l’année précédente, ventes et marge par sous-catégorie, et tendances sur l’année.',
+    },
     title: { en: 'Sales & customer dashboards', fr: 'Tableaux de bord ventes et clients' },
     href: 'https://public.tableau.com/app/profile/takougang.kuatse.ronic/viz/SalesCustomerDashboards_17701527739330/SalesDashboard',
     linkKind: 'dashboard',

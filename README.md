@@ -58,6 +58,7 @@ npm install --no-save playwright sharp
 node scripts/assets/make-poster.mjs   # Fig. 1 poster, drawn by the site's own renderer
 node scripts/assets/make-icons.mjs    # favicon set from public/favicon.svg
 node scripts/assets/make-og.mjs       # Open Graph images, one per page and language
+node scripts/assets/make-shots.mjs    # "Other projects" screenshots, from their public pages
 ```
 
 ## Credits

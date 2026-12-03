@@ -504,18 +504,37 @@ details[open] > summary::before { content: "\2212"; }
   .card--featured .card-result .big { font-size: var(--step-6); }
 }
 
-/* Other projects: one row each. */
+/* Other projects: one row each. The screenshot sits under the title below 600 px, on the left above. */
 .others { border-top: var(--hairline) solid var(--text); }
-.other { padding: var(--s-4) 0; border-bottom: var(--hairline) solid var(--line); row-gap: var(--s-1); align-items: baseline; }
+.other { padding: var(--s-5) 0; border-bottom: var(--hairline) solid var(--line); row-gap: var(--s-2); align-items: start; }
 .other-title { grid-column: 1 / -1; font: 600 var(--step-1)/1.35 var(--font-text); }
+.other-shot { grid-column: 1 / -1; max-width: 30rem; margin: var(--s-1) 0 var(--s-2); }
+.other-shot img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 10;
+  border: var(--hairline) solid var(--line); background: var(--surface);
+}
 .other-desc { grid-column: 1 / -1; color: var(--text-2); max-width: var(--measure); }
 .other-link { grid-column: 1 / -1; }
 .other-link a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--step-0); font-weight: 500; }
 .other-link .mono { color: var(--text-3); display: inline-flex; align-items: center; min-height: var(--tap); }
+/* From 600 px the screenshot sits beside the text. Its last, flexible row takes the screenshot's extra
+   height, so the description stays right under the title. */
+@media (min-width: 600px) {
+  .other { grid-template-rows: auto auto auto 1fr; }
+  .other-shot { grid-column: 1 / span 2; grid-row: 1 / span 4; max-width: none; margin: 0; }
+  .other-title, .other-desc, .other-link { grid-column: 3 / span 2; }
+  .other-title { grid-row: 1; }
+  .other-desc { grid-row: 2; }
+  .other-link { grid-row: 3; }
+}
+/* From 960 px the link moves up beside the title. Its 44 px tap area centres the text about 10 px
+   below the title's first line, hence the negative margin. */
 @media (min-width: 960px) {
-  .other-title { grid-column: 1 / span 3; }
-  .other-desc { grid-column: 4 / span 6; }
-  .other-link { grid-column: 10 / span 3; justify-self: end; text-align: right; }
+  .other { grid-template-rows: auto auto 1fr; }
+  .other-shot { grid-column: 1 / span 3; grid-row: 1 / span 3; }
+  .other-title { grid-column: 4 / span 6; grid-row: 1; }
+  .other-desc { grid-column: 4 / span 6; grid-row: 2; }
+  .other-link { grid-column: 10 / span 3; grid-row: 1; justify-self: end; text-align: right; margin-top: -10px; }
 }
 
 /* ---------- Experience ---------- */
