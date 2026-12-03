@@ -36,5 +36,7 @@ function devRender() {
 export default defineConfig(({ ssrBuild }) => ({
   appType: 'mpa',
   plugins: [react(), devRender()],
+  // The map worker (src/map/worker.js) is created with { type: 'module' }.
+  worker: { format: 'es' },
   build: ssrBuild ? { copyPublicDir: false } : { manifest: true },
 }))

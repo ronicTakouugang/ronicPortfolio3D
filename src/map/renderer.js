@@ -1,13 +1,20 @@
 // Fig. 1 map: loads the data, picks WebGL2 or the 2D fallback, and redraws only when the day or the
-// size changes, at most once per frame. The device pixel ratio is capped at 1.5.
-import { NN, columns } from './layout.js'
+// size changes, at most once per frame. The device pixel ratio is capped at 1.5. Nothing here needs
+// the DOM, so the same code runs in the page or in a worker (see client.js and worker.js).
+import { MAX_DPR, NN, columns } from './layout.js'
 import { loadMapData } from './data.js'
 import { createWebGL } from './webgl.js'
 import { createCanvas2D } from './canvas2d.js'
 
-export const MAX_DPR = 1.5
+export { MAX_DPR }
 
-export async function createMap(canvas, { url, counts, renderer = 'auto', dpr, preserveDrawingBuffer, onLost }) {
+// Workers may lack requestAnimationFrame: fall back to a 16 ms timer.
+const nextFrame = (cb) => (globalThis.requestAnimationFrame ? requestAnimationFrame(cb) : setTimeout(cb, 16))
+const cancelFrame = (id) => (globalThis.cancelAnimationFrame ? cancelAnimationFrame(id) : clearTimeout(id))
+
+// measure() gives the canvas's CSS size and pixel ratio. By default it reads them from the page;
+// in a worker the caller supplies them.
+export async function createMap(canvas, { url, counts, renderer = 'auto', dpr, measure, preserveDrawingBuffer, onLost }) {
   const data = await loadMapData(url, counts)
   const cols = columns(data.traffic)
   const impl =
@@ -19,10 +26,16 @@ export async function createMap(canvas, { url, counts, renderer = 'auto', dpr, p
   let frame = 0
   let sized = false
 
+  const metrics =
+    measure ??
+    (() => {
+      const box = canvas.getBoundingClientRect()
+      return { width: box.width, height: box.height, dpr: dpr ?? Math.min(globalThis.devicePixelRatio || 1, MAX_DPR) }
+    })
   const size = () => {
-    const box = canvas.getBoundingClientRect()
-    if (!box.width || !box.height) return false
-    impl.resize(box.width, box.height, dpr ?? Math.min(window.devicePixelRatio || 1, MAX_DPR))
+    const m = metrics()
+    if (!m.width || !m.height) return false
+    impl.resize(m.width, m.height, m.dpr)
     return true
   }
   const render = () => {
@@ -36,7 +49,7 @@ export async function createMap(canvas, { url, counts, renderer = 'auto', dpr, p
     impl.draw(flagged)
   }
   const schedule = () => {
-    if (!frame) frame = requestAnimationFrame(render)
+    if (!frame) frame = nextFrame(render)
   }
 
   return {
@@ -50,13 +63,13 @@ export async function createMap(canvas, { url, counts, renderer = 'auto', dpr, p
       sized = size()
       schedule()
     },
-    // Draw now, without waiting for the next frame (poster export).
+    // Draw now, without waiting for the next frame (first frame, poster export).
     flush() {
-      if (frame) cancelAnimationFrame(frame)
+      if (frame) cancelFrame(frame)
       render()
     },
     destroy() {
-      if (frame) cancelAnimationFrame(frame)
+      if (frame) cancelFrame(frame)
       impl.destroy()
     },
   }

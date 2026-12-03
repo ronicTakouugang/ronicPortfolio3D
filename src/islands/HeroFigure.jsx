@@ -1,7 +1,8 @@
 // Fig. 1, interactive part: the day readout, the timeline slider, the replay button and the map.
 // The map starts as a poster image (the same render, 1 January 2014). The renderer and its 15 KB of
-// data load once the figure is in view and the browser is idle; when the reader prefers reduced
-// motion, saves data or has little memory, they wait for the first interaction instead.
+// data load once the figure is in view and the browser is idle, and draw in a worker where the
+// browser allows it (see map/client.js); when the reader prefers reduced motion, saves data or has
+// little memory, they wait for the first interaction instead.
 // The replay follows the clock (a slow device skips days rather than stretching the replay) and
 // stops when the figure leaves the screen, the tab is hidden or reduced motion is switched on.
 import { Fragment, useEffect, useRef, useState } from 'react'
@@ -58,13 +59,14 @@ export default function HeroFigure({ labels, days, howHref, poster }) {
     const mount = () => {
       if (started) return
       started = true
-      import('../map/renderer.js')
-        .then(({ createMap }) => createMap(canvas, { url: DATA_URL, counts, onLost: () => setReady(false) }))
+      import('../map/client.js')
+        .then(({ openMap }) =>
+          openMap(canvas, { url: DATA_URL, counts, day: shownRef.current, onLost: () => setReady(false) }),
+        )
         .then((map) => {
           if (cancelled) return map.destroy()
           mapRef.current = map
           map.show(shownRef.current)
-          map.flush()
           setReady(true)
         })
         .catch(() => {
