@@ -59,6 +59,7 @@ node scripts/assets/make-poster.mjs   # Fig. 1 poster, drawn by the site's own r
 node scripts/assets/make-icons.mjs    # favicon set from public/favicon.svg
 node scripts/assets/make-og.mjs       # Open Graph images, one per page and language
 node scripts/assets/make-shots.mjs    # "Other projects" screenshots, from their public pages
+node scripts/assets/make-portrait.mjs <photo>   # the About portrait, from a source photo kept outside the repo
 ```
 
 ## Credits

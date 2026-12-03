@@ -3,7 +3,7 @@ import { site, profiles } from '../content/site.js'
 import { work, findWork } from '../content/work/index.js'
 import { dates, counts } from '../data/milan.js'
 import { POSTER } from '../data/poster.js'
-import { Island, Layout, Section } from '../components/Layout.jsx'
+import { Island, Layout, Picture, Section } from '../components/Layout.jsx'
 import { A } from '../components/Link.jsx'
 import { Button } from '../components/Button.jsx'
 import { MilanTable } from '../components/MilanTable.jsx'
@@ -162,12 +162,17 @@ function About({ lang }) {
   return (
     <Section id="about" title={a.title}>
       <div className="grid about-grid">
-        {visible(a.photo) && (
-          <div className="about-photo">
-            <div className="photo-slot">
-              <Inline text={a.photo} lang={lang} />
-            </div>
-          </div>
+        {a.photo && (
+          <Picture
+            dir="about"
+            name={a.photo.name}
+            width={a.photo.width}
+            height={a.photo.height}
+            widths={[400, 800]}
+            alt={a.photoAlt}
+            sizes="(min-width: 960px) 312px, 45vw"
+            className="about-photo"
+          />
         )}
         {hasContent(a.bio) && (
           <div className="about-bio">

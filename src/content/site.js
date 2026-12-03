@@ -10,13 +10,16 @@ export const defaultLang = 'fr'
 
 export const profiles = {
   github: 'https://github.com/ronicTakouugang',
-  // TODO(Ronic): open this link once to check it; LinkedIn refuses automated checks (HTTP 999).
+  // LinkedIn answers automated checks with HTTP 999, so this link can't be tested by a script.
   linkedin: 'https://www.linkedin.com/in/takougang-ronic/',
   tableau: 'https://public.tableau.com/app/profile/takougang.kuatse.ronic',
   huggingface: 'https://huggingface.co/RonicTK89',
   source: 'https://github.com/ronicTakouugang/ronicPortfolio3D',
   email: 'ronictakougang@gmail.com',
 }
+
+// The About portrait: /images/about/<name>-<width>.(avif|webp), 4:5.
+const photo = { name: 'ronic-takougang', width: 800, height: 1000 }
 
 // TODO(Ronic): add the four CV PDFs to public/cv/ with exactly these file names.
 const cvFiles = (suffix) => [
@@ -116,7 +119,7 @@ export const site = {
           company: 'Financial House S.A.',
           role: 'Data analyst / data engineer',
           dates: 'January 2024 – January 2025',
-          place: '[TODO(Ronic): city, country]',
+          place: 'Yaoundé, Cameroon',
           bullets: [
             'Helped set up a data warehouse on a secure cloud architecture, modelled as a star schema in SQL Server to speed up analytical queries. [TODO(Ronic): outcome, e.g. “monthly reporting went from X days to Y hours”]',
             'Wrote ETL scripts on cloud APIs to automate financial data flows. [TODO(Ronic): language, sources and volume, e.g. “Python, N sources, daily”]',
@@ -127,7 +130,7 @@ export const site = {
           company: 'Win Technology',
           role: 'Data analyst intern',
           dates: 'April 2023 – September 2023',
-          place: '[TODO(Ronic): city, country]',
+          place: 'Yaoundé, Cameroon',
           bullets: [
             'Collected data with Python scrapers and archived it in cloud storage. [TODO(Ronic): sources and volume]',
             'Cleaned and structured raw datasets before loading them into a remote PostgreSQL database.',
@@ -136,9 +139,9 @@ export const site = {
         },
         {
           company: 'Source du Pays S.A.',
-          role: 'Software engineer [TODO(Ronic): confirm title]',
-          dates: 'February 2022 – June 2022 [TODO(Ronic): confirm dates]',
-          place: '[TODO(Ronic): city, country]',
+          role: 'Software engineer',
+          dates: 'February 2022 – June 2022',
+          place: 'Yaoundé, Cameroon',
           bullets: [
             'Fixed bugs and added features to the company’s inventory management application, in Java.',
             'Rewrote slow SQL queries behind the inventory reports. [TODO(Ronic): how much faster, e.g. “from X s to Y s”]',
@@ -150,10 +153,12 @@ export const site = {
 
     about: {
       title: 'About',
-      photo: '[TODO(Ronic): photo, 4:5, natural light, plain background]',
-      photoAlt: 'Ronic Takougang',
+      photo,
+      photoAlt: 'Portrait of Ronic Takougang',
       bio: [
-        '[TODO(Ronic): 3–4 sentences, first person. 1. Where you’re from and how you came to data. 2. What you like building, and why. 3. What you’re looking for next. Shape: “I came to data through … . What I enjoy most is … . I’m looking for … .”]',
+        'I grew up in Cameroon, where I studied software engineering, then data science, and worked in Yaoundé as a software engineer, then as a data analyst, before moving to Paris for a master’s in computer science at Université Paris 8.',
+        'What I enjoy most is the plumbing behind a number: getting data out of sources that were never meant to work together, testing it, and shaping it into something people can trust.',
+        'After my internship at Maison Chaumet, from March to August 2027, I’m looking for a role in data engineering or analytics.',
       ],
       educationTitle: 'Education',
       education: [
@@ -336,7 +341,7 @@ export const site = {
           company: 'Financial House S.A.',
           role: 'Data analyst / data engineer',
           dates: 'Janvier 2024 – janvier 2025',
-          place: '[TODO(Ronic): ville, pays]',
+          place: 'Yaoundé, Cameroun',
           bullets: [
             'J’ai participé à la mise en place d’un entrepôt de données sur une architecture cloud sécurisée, modélisé en étoile sous SQL Server pour accélérer les requêtes analytiques. [TODO(Ronic): résultat, par ex. « le reporting mensuel est passé de X jours à Y heures »]',
             'J’ai écrit des scripts ETL branchés sur des API cloud pour automatiser les flux de données financières. [TODO(Ronic): langage, sources et volume, par ex. « Python, N sources, chaque jour »]',
@@ -347,7 +352,7 @@ export const site = {
           company: 'Win Technology',
           role: 'Stagiaire data analyst',
           dates: 'Avril 2023 – septembre 2023',
-          place: '[TODO(Ronic): ville, pays]',
+          place: 'Yaoundé, Cameroun',
           bullets: [
             'J’ai collecté des données avec des scrapers Python et les ai archivées dans un stockage cloud. [TODO(Ronic): sources et volume]',
             'J’ai nettoyé et structuré des jeux de données bruts avant de les charger dans une base PostgreSQL distante.',
@@ -356,9 +361,9 @@ export const site = {
         },
         {
           company: 'Source du Pays S.A.',
-          role: 'Ingénieur logiciel [TODO(Ronic): confirmer l’intitulé]',
-          dates: 'Février 2022 – juin 2022 [TODO(Ronic): confirmer les dates]',
-          place: '[TODO(Ronic): ville, pays]',
+          role: 'Ingénieur logiciel',
+          dates: 'Février 2022 – juin 2022',
+          place: 'Yaoundé, Cameroun',
           bullets: [
             'J’ai corrigé des bugs et ajouté des fonctionnalités à l’application de gestion de stock de l’entreprise, en Java.',
             'J’ai réécrit les requêtes SQL lentes derrière les rapports d’inventaire. [TODO(Ronic): gain, par ex. « de X s à Y s »]',
@@ -370,10 +375,12 @@ export const site = {
 
     about: {
       title: 'À propos',
-      photo: '[TODO(Ronic): photo, format 4:5, lumière naturelle, fond uni]',
-      photoAlt: 'Ronic Takougang',
+      photo,
+      photoAlt: 'Portrait de Ronic Takougang',
       bio: [
-        '[TODO(Ronic): 3 ou 4 phrases, à la première personne. 1. D’où tu viens et ton chemin vers la data. 2. Ce que tu aimes construire, et pourquoi. 3. Ce que tu cherches maintenant. Forme : « Mon chemin vers la data a commencé par … . Ce que je préfère, c’est … . Je cherche … . »]',
+        'J’ai grandi au Cameroun, où j’ai étudié le génie logiciel puis la data science, et travaillé à Yaoundé comme ingénieur logiciel, puis comme data analyst, avant de venir à Paris pour un master informatique à l’Université Paris 8.',
+        'Ce que je préfère, c’est la tuyauterie derrière un chiffre : sortir les données de sources qui n’ont jamais été pensées pour aller ensemble, les tester, et en faire quelque chose de fiable.',
+        'Après mon stage chez Maison Chaumet, de mars à août 2027, je cherche un poste en data engineering ou en analyse de données.',
       ],
       educationTitle: 'Formation',
       education: [
