@@ -816,6 +816,15 @@ svg .ln-lane { fill: none; stroke: var(--line); stroke-width: 1; }
 }
 .nf-query .c { color: var(--text-3); }
 
+/* ---------- Rendering ---------- */
+/* Sections below the first screen skip layout and paint until they come near the viewport: the
+   first layout of a case study costs half as much. "auto" keeps each section's real height once it
+   has been drawn, so the page does not jump when scrolling back. */
+.section, .case-section ~ .case-section, section.chapter {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 /* ---------- Preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
