@@ -106,7 +106,6 @@ export const site = {
     others: {
       title: 'Other projects',
       intro: 'Smaller or older work, one line each.',
-      confidential: 'Confidential, no public code',
       linkLabels: { space: 'Hugging Face Space', code: 'Code on GitHub', dashboard: 'Tableau Public' },
     },
 
@@ -327,7 +326,6 @@ export const site = {
     others: {
       title: 'Autres projets',
       intro: 'Des travaux plus courts ou plus anciens, en une ligne chacun.',
-      confidential: 'Confidentiel, pas de code public',
       linkLabels: { space: 'Space Hugging Face', code: 'Code sur GitHub', dashboard: 'Tableau Public' },
     },
 

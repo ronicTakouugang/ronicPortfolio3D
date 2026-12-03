@@ -1,5 +1,5 @@
 // "Other projects": one line and one link each, no case study. Only work with a public repository,
-// app or dashboard, except the Financial House warehouse, which is confidential (description only).
+// app or dashboard (checkpoint 2); confidential work stays in the experience section.
 // Checked on 2 December 2026: the two Hugging Face Spaces exist (they sleep until visited), the
 // diabetes repository has its API, client, Dockerfile and training code, and the Tableau workbook is
 // published.
@@ -36,12 +36,5 @@ export const others = [
     linkKind: 'dashboard',
     en: 'Two Tableau dashboards: sales KPIs with year-over-year change, profit by sub-category, and customer views.',
     fr: 'Deux tableaux de bord Tableau : indicateurs de ventes avec évolution sur un an, marge par sous-catégorie et vues clients.',
-  },
-  {
-    id: 'sql-server-warehouse',
-    title: { en: 'SQL Server data warehouse', fr: 'Entrepôt de données SQL Server' },
-    confidential: true,
-    en: 'A data warehouse modelled as a star schema in SQL Server, built at Financial House.',
-    fr: 'Un entrepôt de données modélisé en étoile sous SQL Server, construit chez Financial House.',
   },
 ]

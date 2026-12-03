@@ -18,13 +18,9 @@ export function OtherProjects({ lang }) {
               <Inline text={p[lang]} lang={lang} />
             </p>
             <p className="other-link">
-              {p.confidential ? (
-                <span className="mono">{o.confidential}</span>
-              ) : (
-                <A href={p.href} lang={lang}>
-                  {o.linkLabels[p.linkKind]}
-                </A>
-              )}
+              <A href={p.href} lang={lang}>
+                {o.linkLabels[p.linkKind]}
+              </A>
             </p>
           </li>
         ))}
