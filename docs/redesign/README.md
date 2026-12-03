@@ -1,7 +1,169 @@
-# Portfolio redesign: working notes
+# Portfolio redesign
 
-Phase 0 (audit), Phase 1 (art directions) and Phase 2 (structure and copy), 2 December 2026.
-Open `directions/index.html` to compare the three mockups, and `/redesign/` on a preview deployment for the Phase 2 prototype.
+Report, 3 December 2026. Branch `refonte`: built, tested and pushed, and its preview deployment builds. Merging it into `main` puts it in production.
+
+The old site was a client-rendered React app: eight WebGL canvases and 4 MB of 3D models on the home page, an empty HTML shell for search engines, five placeholder projects. The new one is a set of static pages in French and English, generated from the content in `src/content/`, with one canvas that draws real data: Milan's 10,000 telecom zones and the days your anomaly detector flagged.
+
+## Before and after
+
+Lighthouse 13.6 with its default throttling, in headless Chrome, as in Phase 0. Before: the live site. After: the production build (`VERCEL_ENV=production npm run build`) served locally with gzip, because `refonte` is not in production yet and preview deployments sit behind Vercel's login. Medians of three runs per page and form factor (78 runs in all).
+
+| | Before: live site | After: home page, `/en/` | After: worst of the 13 pages |
+|---|---|---|---|
+| Lighthouse mobile: performance / accessibility / best practices / SEO | 35 / 92 / 100 / 91 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 63 ¹ |
+| Lighthouse desktop | 47 / 92 / 100 / 91 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 63 ¹ |
+| Largest contentful paint, mobile | 25.6 s | 0.8 s | 0.9 s |
+| Cumulative layout shift, mobile | 0.005 | 0.000 | 0.000 |
+| Total blocking time, mobile | 10,310 ms | 74 ms | 85 ms |
+| First load, mobile | 5,144 KB, 60 requests | 348 KB, 16 requests | 349 KB, 16 requests |
+| JavaScript, gzip | 414 KB in one bundle | 47 KB at load (React, the page entry, the header); 58 KB once every island has loaded | |
+| WebGL canvases | 8 on the home page | 1 on the home page, none elsewhere | |
+| 3D assets | 9.3 MB of models, 4,090 KB of them loaded by the home page | none: the map's data is a 15 KB binary file | |
+| Project images | PNG and JPG, 92 to 149 KB each | AVIF 5 to 58 KB, WebP 5 to 66 KB, two widths each | |
+| Fig. 1 still image | none (the 3D scene was the hero) | AVIF 21 to 90 KB, WebP 25 to 100 KB, 640 to 1720 px wide | |
+| Fonts | Mona Sans and Orbitron through the Google Fonts CSS API, render-blocking | Archivo 88 KB, IBM Plex Sans 45 KB, IBM Plex Mono 14 KB: self-hosted latin subsets, the first two preloaded | |
+| `public/` folder | 12.5 MB | 2.1 MB | |
+| axe, WCAG 2.2 A and AA | 3 kinds of violation | 0, on 13 pages × 5 widths and in every opened state | |
+| `<h1>` on the home page | 6 | 1 | |
+| Build warnings | 5 | 0 | |
+
+¹ The SEO score of 63 is the 404 page's, and it fails a single audit: the page is marked `noindex`, on purpose. Every other page scores 100 in all four categories.
+
+Against the brief's targets: performance, accessibility, best practices and SEO at 100 on mobile (target 95) and on desktop (target 98), apart from that 404 score. Largest contentful paint 0.8 to 0.9 s on mobile (target under 2.0 s), layout shift 0.000 (under 0.05), blocking time 85 ms at most (under 200 ms), 47 KB of JavaScript at load (200 KB allowed), and 349 KB for the heaviest first load, the French home page (1.5 MB allowed).
+
+Medians for every page:
+
+| Page | Mobile: perf / a11y / BP / SEO | LCP | TBT | CLS | Transfer | Desktop: perf / a11y / BP / SEO | LCP | TBT |
+|---|---|---|---|---|---|---|---|---|
+| `/` | 100 / 100 / 100 / 100 | 0.8 s | 56 ms | 0.000 | 349 KB | 100 / 100 / 100 / 100 | 0.6 s | 0 ms |
+| `/en/` | 100 / 100 / 100 / 100 | 0.8 s | 74 ms | 0.000 | 348 KB | 100 / 100 / 100 / 100 | 0.6 s | 4 ms |
+| `/work/toit-et-trajet/` | 100 / 100 / 100 / 100 | 0.8 s | 36 ms | 0.000 | 218 KB | 100 / 100 / 100 / 100 | 0.4 s | 0 ms |
+| `/en/work/toit-et-trajet/` | 100 / 100 / 100 / 100 | 0.8 s | 85 ms | 0.000 | 217 KB | 100 / 100 / 100 / 100 | 0.4 s | 0 ms |
+| `/work/milan-telecom-anomalies/` | 100 / 100 / 100 / 100 | 0.8 s | 62 ms | 0.000 | 216 KB | 100 / 100 / 100 / 100 | 0.4 s | 0 ms |
+| `/en/work/milan-telecom-anomalies/` | 100 / 100 / 100 / 100 | 0.8 s | 7 ms | 0.000 | 215 KB | 100 / 100 / 100 / 100 | 0.4 s | 0 ms |
+| `/work/data-job-market/` | 100 / 100 / 100 / 100 | 0.8 s | 0 ms | 0.000 | 214 KB | 100 / 100 / 100 / 100 | 0.4 s | 0 ms |
+| `/en/work/data-job-market/` | 100 / 100 / 100 / 100 | 0.8 s | 0 ms | 0.000 | 214 KB | 100 / 100 / 100 / 100 | 0.4 s | 0 ms |
+| `/work/stockz/` | 100 / 100 / 100 / 100 | 0.8 s | 0 ms | 0.000 | 214 KB | 100 / 100 / 100 / 100 | 0.3 s | 0 ms |
+| `/en/work/stockz/` | 100 / 100 / 100 / 100 | 0.8 s | 11 ms | 0.000 | 214 KB | 100 / 100 / 100 / 100 | 0.4 s | 0 ms |
+| `/work/shopwise/` | 100 / 100 / 100 / 100 | 0.8 s | 14 ms | 0.000 | 214 KB | 100 / 100 / 100 / 100 | 0.4 s | 0 ms |
+| `/en/work/shopwise/` | 100 / 100 / 100 / 100 | 0.8 s | 40 ms | 0.000 | 213 KB | 100 / 100 / 100 / 100 | 0.3 s | 0 ms |
+| `/404.html` | 100 / 100 / 100 / 63 | 0.9 s | 0 ms | 0.000 | 211 KB | 100 / 100 / 100 / 63 | 0.3 s | 0 ms |
+
+The 404 page is measured at `/404.html`, because Lighthouse refuses a page that answers 404. One earlier batch ran while something else loaded the machine: Lighthouse's CPU benchmark fell from about 2,000 to about 200 and blocking times rose eightfold, so it was thrown away. Over the runs above the benchmark ranged 2028–2974.
+
+## What changed, by phase
+
+**Phase 0, audit.** Measured the live site, and read the code and every project repository (notes below).
+
+**Phase 1, art direction.** Three mockups in `directions/`. You chose A, Signal, with ten changes at checkpoint 1.
+
+**Phase 2, structure and copy.** The information architecture and all the copy in both languages, in `src/content/`. Your checkpoint 2 answers are in it.
+
+**Phase 3, build.**
+
+- *Rendering.* Every page is HTML generated at build time: `vite build` for the browser, a second Vite build of `src/entry-server.jsx` for Node, then `scripts/prerender.mjs`, which writes each route to `dist/`. Five islands hydrate in the browser: the header menus, Fig. 1, the copy-email button, the contact form and the path shown on the 404 page. All but the header wait until they near the screen. The rest is HTML and CSS, so the site reads without JavaScript.
+- *Design tokens.* One stylesheet, `src/styles/site.css`, built on custom properties: the Phase 2 daylight colours (contrast computed), a type scale from −2 to 7, spacing, text measure, tap sizes (44 and 48 px), radius, layers and durations.
+- *Components.* `Button` (primary, secondary, ghost; a link or a button), `A` (external links say they open a new tab), `Tags`, `ProjectCard`, `Section`, the case study page, `TimelineItem`, `Field` (label, hint, error, `aria-invalid`, `aria-describedby`), plus the lineage diagram (SVG, a list of steps on phones, a text version), the Fig. 1 timeline and its data table.
+- *Responsive.* From 320 px, the WCAG reflow width (the brief asked for 360). Tap targets are 44 px or more.
+- *Motion.* 150, 200 and 300 ms, on hover, press and menus only. With `prefers-reduced-motion`, every transition drops to zero and the replay button goes. No custom cursor, nothing on scroll.
+- *Fig. 1.* The only canvas on the site. A still image of the same render, in the HTML as AVIF or WebP, shows first, so the map can never hold up the largest paint. The renderer and its 15 KB of data load once the figure is in view and the browser is idle. With reduced motion, Save-Data or 2 GB of memory or less, they wait for a first interaction. Where the browser can hand the canvas to a worker (`transferControlToOffscreen`), the map draws there: one WebGL2 instanced draw call, a 2D canvas fallback, a pixel ratio of 1.5 at most. The replay stops when the figure leaves the screen, when the tab is hidden, or when reduced motion is switched on.
+- *Images.* AVIF and WebP in `<picture>`, with `srcset`, `sizes`, `width` and `height`. All are lazy-loaded except the Fig. 1 still.
+- *Code splitting.* React and the page entry load first. Each island, the map client, the worker and the map data are separate files, fetched when needed.
+- *Form.* See "How the contact form sends" below.
+
+**Phase 4, SEO, sharing and robustness.**
+
+- *Pre-rendering, and why.* The pages change only when you edit the content, so HTML generated at build time is the simplest fit. Vercel serves it from its CDN with no server to run, crawlers and link previews get the full text, and the site works without JavaScript. A client-only app would have kept the empty shell. Rendering on each request would add a server for no benefit.
+- *Routes.* French at `/`, English at `/en/`, case studies at `/work/<slug>/` and `/en/work/<slug>/`. Every route is a file, so a refresh never 404s. `vercel.json` adds trailing slashes, redirects the old `/all-projects` to `/en/#work`, and sets cache headers: a year for hashed files and fonts, a week for images and data. Unknown paths get the bilingual 404 page with a real 404 status. A catch-all rewrite would have answered them with 200.
+- *Markup.* One `<h1>` per page; header, nav, main and footer landmarks; a skip link; the page's `lang` on `<html>`, and on each language switch link.
+- *Head tags, per page and language.* Title, description, canonical, `hreflang` (fr, en, x-default), Open Graph (title, description, URL, locale, and a 1200 × 630 image drawn for that page), Twitter card. JSON-LD `Person` on the home pages, `TechArticle` on the case studies. The 404 page and every build other than production are `noindex`.
+- *Files.* `robots.txt`; `sitemap.xml` with language alternates; a favicon set (SVG, ICO at 16 and 32 px, Apple touch icon, 192 and 512 px icons, web manifest).
+
+**Phase 5, quality.** The measurements above, the checks below, and a review pass that changed these:
+
+- *Map.* The first WebGL context took about 300 ms on the main thread in a fresh browser, which is what Lighthouse and PageSpeed Insights always use. It moved to a worker.
+- *Long pages.* Their first layout took about 100 ms on this machine, four times that on a mid-range phone. Sections below the first screen now use `content-visibility: auto`, which halves it.
+- *Header at 320 px.* It overflowed by 17 px. Below 375 px the menu button shows its icon only and keeps "Menu" as its accessible name. Below 360 px the header also drops the marker for the current language and keeps the link to the other one.
+- *Tap targets.* A script measured every control outside running text. Three were under 44 px: the language links (40 px wide), the email address (25 to 29 px tall) and the "Work" link in the case study breadcrumb (40 px wide). All three reach 44 px now.
+- *Submit button.* It lost keyboard focus while sending, because a disabled button drops focus. It now uses `aria-disabled`.
+- *Other projects.* The list included the SQL Server warehouse without a link, against the checkpoint 2 rule. It's gone from the list and stays in the Financial House experience.
+- *Home sharing image.* The name ran under the map. It's redrawn, and the generator now fails on any element that overflows.
+- *Deployment.* A Vercel build without `VERCEL_ENV` would have shipped a `noindex` production site. The build now stops instead.
+- *Install.* npm 11 warned about esbuild's install script on every install. It's approved in `package.json`.
+
+Checks, all passing on the final build:
+
+- axe-core with the WCAG 2.0 to 2.2 A and AA rules: no violations on the 13 pages at 320, 375, 768, 1280 and 1920 px, nor in any opened state (mobile menu, CV menu, form errors, failed send).
+- Keyboard. The skip link moves focus to the content. The menu and the CV menu open, close with Escape and give focus back. The timeline slider follows the ARIA slider keys (arrows, Page Up and Page Down for a week, Home and End). The replay button toggles. On a failed submit, an error summary takes focus and its links move to each field. Tabbing through all 13 pages at 375 and 1280 px, each stop shows a focus ring and none hides under the sticky header (WCAG 2.4.11).
+- Tap targets: every control outside running text is at least 44 × 44 px, on all 13 pages at 320, 375, 768 and 1280 px.
+- Console: no errors, except on the 404 page, where Chrome logs the document's own 404 status.
+- `npm run lint` and `npm run build`: no warnings.
+
+## Screenshots
+
+`after/<width>/<page>.webp`: every page, full length, at 375, 768, 1280 and 1920 px. `compare/`: the old site and the new one side by side, in the same viewport.
+
+![Home at 1280 px, before and after](compare/hero-1280.webp)
+
+![Home at 375 px, before and after](compare/hero-375.webp)
+
+![Work at 1280 px, before and after](compare/work-1280.webp)
+
+Also in `compare/`: the home page at [768](compare/hero-768.webp) and [1920 px](compare/hero-1920.webp), the work section at [375 px](compare/work-375.webp), experience at [1280 px](compare/experience-1280.webp), contact at [375](compare/contact-375.webp) and [1280 px](compare/contact-1280.webp), and the 404 page at [1280 px](compare/not-found-1280.webp).
+
+## Still to write: every TODO(Ronic), by priority
+
+Preview builds show these as marks in the page. Production builds leave them out, along with anything that would be empty without them. `npm run todos` prints them with current line numbers. French lines are in brackets.
+
+**1. Before you share the site**
+
+| What | Where |
+|---|---|
+| Add the four CV PDFs to `public/cv/`: `CV_Ronic_Takougang_Data_Analyst.pdf`, `CV_Ronic_Takougang_Data_Engineer.pdf` and the same two names ending in `_FR`. Until then, production shows no CV link. | `src/content/site.js:21` |
+| Source du Pays: confirm the title, "Software engineer", and the dates, February to June 2022. Production shows them. | `src/content/site.js:139`, `:140` (`:359`, `:360`) |
+| Job market: "~181" work-study offers can't be recomputed from the repository. Check it against your warehouse. Production shows it. | `src/content/work/job-market.js:100` (`:177`) |
+| Job market: the Tableau Public dashboard still shows the 3,097-ad run. Republish it from the 8,679-ad warehouse. | `src/content/work/job-market.js:107` (`:184`) |
+| Open the LinkedIn link once: LinkedIn refuses automated checks. | `src/content/site.js:13` |
+| Confirm each project's year, taken from its repository's dates. | `src/content/work/index.js:2` |
+
+**2. Proof that makes the site stronger**
+
+| What | Where |
+|---|---|
+| A measured result for Stockz and for ShopWise: forecast error, response time, products tracked… | `src/content/work/stockz.js:48`, `:90` (`:115`, `:157`); `src/content/work/shopwise.js:97` (`:163`) |
+| Outcomes for the experience bullets: Financial House (warehouse, ETL, chatbot), Win Technology (scrapers, migration), Source du Pays (faster SQL) | `src/content/site.js:121` to `:123`, `:132`, `:134`, `:144` (`:341` to `:343`, `:352`, `:354`, `:364`) |
+| About: a photo (4:5) and three or four sentences in the first person | `src/content/site.js:153`, `:156` (`:373`, `:376`) |
+| Toit & Trajet: how long the punctuality collection ran and what it showed | `src/content/work/toit-et-trajet.js:168` (`:299`) |
+
+**3. Finishing touches**
+
+| What | Where |
+|---|---|
+| City and country for each job | `src/content/site.js:119`, `:130`, `:141` (`:339`, `:350`, `:361`) |
+| "What I'd improve" for Milan, the job market, Stockz and ShopWise | `src/content/work/milan.js:122` (`:209`); `job-market.js:111` (`:188`); `stockz.js:100` (`:167`); `shopwise.js:104` (`:170`) |
+
+## Not done, and why
+
+- **Lighthouse on the deployed site.** Preview deployments need a Vercel login and `refonte` isn't in production, so the "after" numbers come from the production build served locally. Run PageSpeed Insights on the real URL after merging. Vercel serves Brotli, so transfers will be a little smaller than measured here.
+- **The CV PDFs.** Yours to supply, as agreed.
+- **A real message through the form.** None was sent, as you asked: every test intercepted the EmailJS call and used dummy keys. Send yourself one test message after the production deploy.
+- **Merging into `main`.** Your decision.
+- **A live train punctuality chart.** The data sits in a local Postgres with no public endpoint (Phase 0), so the chapter shows the design and the decisions, without live numbers.
+- **Other projects left out.** Météo Analytics and the IARD data-quality pipeline have no public repository. Edu Chat's repository wasn't found; if its Streamlit app is still online, it counts as a live demo and can be added. The Real-time Transaction Scoring Engine is probably the CreditFraudPrediction work, which is listed. A public `SQL_data_warehouse` repository exists on your GitHub: add it to `src/content/others.js` if you want it listed.
+- **The Job_Scrappers author line.** Fixed on branch `corriger-nom-readme` of that repository, not merged.
+- **Preact instead of React.** It would save about 35 KB of JavaScript, but at 47 KB the site is far below the 200 KB budget, so React stays.
+
+## How the contact form sends
+
+The form posts from the browser to the EmailJS REST API, `POST https://api.emailjs.com/api/v1.0/email/send`, with the service ID, template ID and public key the old site already used (`VITE_APP_EMAILJS_SERVICE_ID`, `VITE_APP_EMAILJS_TEMPLATE_ID`, `VITE_APP_EMAILJS_PUBLIC_KEY`, set in Vercel). It sends the same three fields as the old form, `name`, `email` and `message`, so the existing EmailJS template works as it is.
+
+Before sending, it checks the fields and shows errors under each one, with a summary that takes focus. While sending, the button reads "Sending…". Then it shows either a success message or a failure message with your email address as a link. A hidden `website` field catches bots: when it's filled, the form shows success and sends nothing. Requests time out after 15 seconds. Without JavaScript, a note points to the email address on the page.
+
+If the EmailJS variables are set for Production only in Vercel, preview deployments show the failure message, with the email link.
+
+---
+
+The notes below were written during Phases 0 to 2. They stay as they were, except the Phase 2 "where to look" table and the checkpoint answers, updated for the final build.
 
 ## Phase 0 · Audit
 
@@ -124,19 +286,18 @@ Open questions for checkpoint 1: which direction, and whether you are happy for 
 
 ## Phase 2 · Structure and copy
 
-Checkpoint 2, 2 December 2026. All the copy, in English and French, lives in `src/content/`: the modules the Phase 3 build will import. `docs/redesign/site/build.mjs` renders them into a static review prototype, and preview deployments publish it under `/redesign/` (plugin in `vite.config.js`, skipped when `VERCEL_ENV` is `production`). Every page is `noindex`.
+Checkpoint 2, 2 December 2026. All the copy, in English and French, lives in `src/content/`. In Phase 2 a script rendered it into a static review prototype published under `/redesign/` on preview deployments; Phase 3 removed the prototype, since the site itself now renders the same modules.
 
 ### Where to look
 
-| What | Path on a preview deployment |
+| What | Path |
 |---|---|
-| Review hub: links, before/after, TODO list, these notes | `/redesign/` |
-| Home | `/redesign/site/` and `/redesign/site/fr/` |
-| Case studies | `/redesign/site/work/<slug>/` and `/redesign/site/fr/work/<slug>/` |
+| Home | `/` (French) and `/en/` (English) |
+| Case studies | `/work/<slug>/` and `/en/work/<slug>/` |
 | Slugs | `toit-et-trajet`, `milan-telecom-anomalies`, `data-job-market`, `stockz`, `shopwise` |
-| Train punctuality chapter | `/redesign/site/work/toit-et-trajet/#train-punctuality` |
-| 404 | `/redesign/site/404.html` and `/redesign/site/fr/404.html` |
-| Before and after, side by side | `compare/` (375, 768, 1280 and 1920 px) |
+| Train punctuality chapter | `/work/toit-et-trajet/#train-punctuality` |
+| 404 | any unknown path, one page in both languages |
+| Before and after, side by side | `compare/` and `after/` in this folder |
 
 ### Checkpoint 1: what each point became
 
@@ -153,7 +314,7 @@ Checkpoint 2, 2 December 2026. All the copy, in English and French, lives in `sr
 
 ### Information architecture
 
-**Home** (`/` in English, `/fr/` in French), one page:
+**Home** (`/` in French, `/en/` in English, as decided at checkpoint 2), one page:
 
 1. Header: name, then Work, Experience, About, Contact, a CV button and the EN/FR switch. Below 960 px the links fold into a menu button.
 2. Hero: status line, name, role, one sentence on what I build, three volumes as proof (240 M+ telecom records, 3.29 M energy certificates, 8,679 job ads), "See selected work" and "Download CV", GitHub and LinkedIn.
@@ -163,11 +324,11 @@ Checkpoint 2, 2 December 2026. All the copy, in English and French, lives in `sr
 6. About: photo, three or four sentences, education, skills by group.
 7. Contact: email with a copy button, a short form, other places to find me.
 
-**Case study** (`/work/<slug>/`, `/fr/work/<slug>/`): breadcrumb, title, one-line question, facts (type, status, year, stack, links), key result, contents, then Context, Problem, Data sources (table), Architecture (lineage figure), Decisions and trade-offs, Results (figures with captions), What I'd improve, Links, next project. Toit & Trajet adds its train punctuality chapter after the results.
+**Case study** (`/work/<slug>/`, `/en/work/<slug>/`): breadcrumb, title, one-line question, facts (type, status, year, stack, links), key result, contents, then Context, Problem, Data sources (table), Architecture (lineage figure), Decisions and trade-offs, Results (figures with captions), What I'd improve, Links, next project. Toit & Trajet adds its train punctuality chapter after the results.
 
 **404**: a "0 rows" query result with the path that was asked for, and links home and to the work.
 
-**Languages**: English at `/`, French at `/fr/`, same slugs; the switch keeps you on the same page. French copy follows French typography: narrow no-break spaces in numbers and before ; ? ! %, no-break spaces before : and inside « », "1er janvier".
+**Languages**: French at `/`, English at `/en/`, same slugs; the switch keeps you on the same page. French copy follows French typography: narrow no-break spaces in numbers and before ; ? ! %, no-break spaces before : and inside « », "1er janvier".
 
 ### Design v2: daylight
 
@@ -198,88 +359,13 @@ Charts sit on white so the orange marks reach 3:1. Type: Archivo for the name an
 
 The hero map redraws 10,000 columns in a 2D canvas: median 14 ms on a desktop, 117 ms on a 390 px phone emulated with a 4× CPU slowdown. That is fine for the still frame and for scrubbing; during a replay, slow phones show fewer days. Phase 3 keeps the Phase 1 plan: one WebGL2 instanced draw call, with the still frame shown first as an image.
 
-### Open questions
+### Checkpoint 2: your answers
 
-1. Which email address should the site publish?
-2. CV: one PDF per language. Which profile, Data Engineer or Data Analyst?
-3. Languages: English at `/` and French at `/fr/` as built, or French first?
-4. Should a short "Other projects" list follow the five case studies (for example the four left out above, the SQL Server data warehouse, Hugging Face Spaces), or should the site keep five projects only?
-5. Milan: Master's project or personal project?
-6. Contact form: Phase 3 can keep EmailJS, already set up on the current site, and add validation, a honeypot and clear states. Nothing real is sent without your go-ahead.
+1. **Email:** ronictakougang@gmail.com, published with a copy button.
+2. **CV:** two PDFs per language, "CV — Data Analyst" and "CV — Data Engineer", supplied by you in `public/cv/`.
+3. **Languages:** French first, at `/`; English at `/en/`.
+4. **Other projects:** a short list after the case studies, only work with a public repository or a live demo.
+5. **Content:** education, status line, Milan and job market results, the Financial House n8n chatbot, Win Technology, the Toit & Trajet status and the skills list (without R) went into `src/content/`.
+6. **Contact form:** keep EmailJS, add a visible email to copy as a fallback, send nothing real.
 
-### Everything marked TODO(Ronic)
-
-Generated with `node docs/redesign/site/build.mjs --todo-md`; most notes appear twice, once per language.
-
-<!-- todo-list:start -->
-- `src/content/site.js:10` confirm the LinkedIn URL (built from the handle takougang-ronic).
-- `src/content/site.js:39` English CV as PDF, one page
-- `src/content/site.js:42` current status, e.g. “M2 student at Université Paris 8, looking for a data engineering role from …”
-- `src/content/site.js:97` confirm title
-- `src/content/site.js:99` city, country
-- `src/content/site.js:101` outcome, e.g. “monthly reporting went from X days to Y hours”
-- `src/content/site.js:102` language, sources and volume, e.g. “Python, N sources, daily”
-- `src/content/site.js:103` confirm, and add one outcome
-- `src/content/site.js:110` city, country
-- `src/content/site.js:112` sources and volume
-- `src/content/site.js:114` scale or outcome
-- `src/content/site.js:119` confirm title
-- `src/content/site.js:120` confirm dates
-- `src/content/site.js:121` city, country
-- `src/content/site.js:124` how much faster, e.g. “from X s to Y s”
-- `src/content/site.js:133` photo, 4:5, natural light, plain background
-- `src/content/site.js:136` 3–4 sentences, first person. 1. Where you’re from and how you came to data. 2. What you like building, and why. 3. What you’re looking for next. Shape: “I came to data through … . What I enjoy most is … . I’m looking for … .”
-- `src/content/site.js:144` years
-- `src/content/site.js:156` keep? last used in 2022
-- `src/content/site.js:163` cloud platforms you can point to, e.g. GCP and BigQuery
-- `src/content/site.js:167` Power BI or Looker Studio, if a project shows it
-- `src/content/site.js:181` the address to publish
-- `src/content/site.js:270` CV en français, PDF d’une page
-- `src/content/site.js:273` statut actuel, par ex. « En M2 à l’Université Paris 8, je cherche un poste de data engineer à partir de … »
-- `src/content/site.js:328` confirmer l’intitulé
-- `src/content/site.js:330` ville, pays
-- `src/content/site.js:332` résultat, par ex. « le reporting mensuel est passé de X jours à Y heures »
-- `src/content/site.js:333` langage, sources et volume, par ex. « Python, N sources, chaque jour »
-- `src/content/site.js:334` à confirmer, avec un résultat
-- `src/content/site.js:341` ville, pays
-- `src/content/site.js:343` sources et volume
-- `src/content/site.js:345` échelle ou résultat
-- `src/content/site.js:350` confirmer l’intitulé
-- `src/content/site.js:351` confirmer les dates
-- `src/content/site.js:352` ville, pays
-- `src/content/site.js:355` gain, par ex. « de X s à Y s »
-- `src/content/site.js:364` photo, format 4:5, lumière naturelle, fond uni
-- `src/content/site.js:367` 3 ou 4 phrases, à la première personne. 1. D’où tu viens et ton chemin vers la data. 2. Ce que tu aimes construire, et pourquoi. 3. Ce que tu cherches maintenant. Forme : « Mon chemin vers la data a commencé par … . Ce que je préfère, c’est … . Je cherche … . »
-- `src/content/site.js:375` années
-- `src/content/site.js:383` à garder ? utilisé pour la dernière fois en 2022
-- `src/content/site.js:390` plateformes cloud que tu peux montrer, par ex. GCP et BigQuery
-- `src/content/site.js:394` Power BI ou Looker Studio, si un projet le montre
-- `src/content/site.js:408` l’adresse à publier
-- `src/content/work/index.js:2` the years come from each repository's dates; confirm them.
-- `src/content/work/job-market.js:100` one finding from the 8,679-ad run, e.g. “SQL appears in X% of data engineer ads”
-- `src/content/work/job-market.js:107` it still shows the earlier 3,097-ad run; republish it from the 8,679-ad warehouse
-- `src/content/work/job-market.js:111` what you’d improve, e.g. “fetch full descriptions where the APIs allow it”, “schedule a weekly run to follow trends over time”
-- `src/content/work/job-market.js:177` un résultat tiré des 8 679 offres, par ex. « SQL apparaît dans X % des offres de data engineer »
-- `src/content/work/job-market.js:184` il affiche encore l’ancien passage à 3 097 offres ; le republier depuis l’entrepôt à 8 679 offres
-- `src/content/work/job-market.js:188` ce que tu améliorerais, par ex. « récupérer les descriptions complètes quand les API le permettent », « planifier un passage par semaine pour suivre les tendances »
-- `src/content/work/milan.js:46` context, e.g. “Master’s project” or “personal project”
-- `src/content/work/milan.js:114` what you’d improve, e.g. “move the pipeline out of the notebook into a tested package”, “export the missing days, 11 to 20 December”, “look at San Siro match nights on their own”
-- `src/content/work/milan.js:126` contexte, par ex. « projet de master » ou « projet personnel »
-- `src/content/work/milan.js:194` ce que tu améliorerais, par ex. « sortir le pipeline du notebook dans un package testé », « exporter les jours manquants, du 11 au 20 décembre », « étudier à part les soirs de match à San Siro »
-- `src/content/work/shopwise.js:97` a measured result, e.g. median search time, products tracked or alerts sent
-- `src/content/work/shopwise.js:104` what you’d improve
-- `src/content/work/shopwise.js:163` un résultat mesuré, par ex. le temps de recherche médian, le nombre de produits suivis ou d’alertes envoyées
-- `src/content/work/shopwise.js:170` ce que tu améliorerais
-- `src/content/work/stockz.js:48` a measured result, e.g. forecast error on a back-test or response time with the cache
-- `src/content/work/stockz.js:90` a measured result, e.g. forecast error on a back-test, cache hit rate or response time
-- `src/content/work/stockz.js:100` anything else you’d change
-- `src/content/work/stockz.js:115` un résultat mesuré, par ex. l’erreur de prévision sur un backtest ou le temps de réponse avec le cache
-- `src/content/work/stockz.js:157` un résultat mesuré, par ex. l’erreur de prévision sur un backtest, le taux de succès du cache ou le temps de réponse
-- `src/content/work/stockz.js:167` autre chose que tu changerais
-- `src/content/work/toit-et-trajet.js:56` confirm wording
-- `src/content/work/toit-et-trajet.js:168` how long the collection ran and what it showed, or say the results are still to come
-- `src/content/work/toit-et-trajet.js:180` put a demo online?
-- `src/content/work/toit-et-trajet.js:187` confirmer la formulation
-- `src/content/work/toit-et-trajet.js:299` combien de temps la collecte a tourné et ce qu’elle a montré, ou dire que les résultats sont à venir
-- `src/content/work/toit-et-trajet.js:311` mettre une démo en ligne ?
-<!-- todo-list:end -->
+The list of what is still missing is in the report at the top of this file (`npm run todos` prints it with current line numbers).
