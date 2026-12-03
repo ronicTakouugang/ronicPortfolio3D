@@ -165,7 +165,7 @@ export default {
         },
       ],
       status:
-        'Collection started on 22 August 2026; the scores need several weeks of history before they mean anything. [TODO(Ronic): how long the collection ran and what it showed, or say the results are still to come]',
+        'Collection started on 22 August 2026; the scores need several weeks of history before they mean anything, so the results are still to come.',
     },
     improve: [
       'Weight each commune’s starting point by population (INSEE grid) instead of using its geometric centre: spread-out communes like Cergy, which has three RER stations, currently come out 15 to 40 minutes too far.',
@@ -296,7 +296,7 @@ export default {
         },
       ],
       status:
-        'Collecte lancée le 22 août 2026 ; les scores demandent plusieurs semaines d’historique avant de vouloir dire quelque chose. [TODO(Ronic): combien de temps la collecte a tourné et ce qu’elle a montré, ou dire que les résultats sont à venir]',
+        'Collecte lancée le 22 août 2026 ; les scores demandent plusieurs semaines d’historique avant de vouloir dire quelque chose : les résultats sont donc à venir.',
     },
     improve: [
       'Pondérer le point de départ de chaque commune par la population (carroyage INSEE) plutôt que d’utiliser son centre géométrique : les communes étalées comme Cergy, qui a trois gares de RER, ressortent aujourd’hui trop loin de 15 à 40 minutes.',

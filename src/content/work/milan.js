@@ -119,7 +119,9 @@ export default {
       },
     },
     improve: [
-      '[TODO(Ronic): what you’d improve, e.g. “move the pipeline out of the notebook into a tested package”, “export the missing days, 11 to 20 December”, “look at San Siro match nights on their own”]',
+      'Move the pipeline out of the notebook into a tested Python package, so each step can be rerun and checked on its own.',
+      'Export the missing days, 11 to 20 December, so the timeline has no gap before Christmas.',
+      'Study San Siro match nights on their own: a few hours in a handful of zones, the case the 6-hour window was built for.',
     ],
     links: [
       { label: 'Code on GitHub', href: repo },
@@ -206,7 +208,9 @@ export default {
       },
     },
     improve: [
-      '[TODO(Ronic): ce que tu améliorerais, par ex. « sortir le pipeline du notebook dans un package testé », « exporter les jours manquants, du 11 au 20 décembre », « étudier à part les soirs de match à San Siro »]',
+      'Sortir le pipeline du notebook pour en faire un package Python testé, où chaque étape se relance et se vérifie seule.',
+      'Exporter les jours manquants, du 11 au 20 décembre, pour que la frise n’ait plus de trou avant Noël.',
+      'Étudier à part les soirs de match à San Siro : quelques heures sur une poignée de zones, le cas pour lequel la fenêtre de 6 heures a été construite.',
     ],
     links: [
       { label: 'Code sur GitHub', href: repo },

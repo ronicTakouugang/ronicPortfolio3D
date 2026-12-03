@@ -97,7 +97,7 @@ export default {
     improve: [
       'Wire price alerts to a scheduled check, so they actually send.',
       'Pin `transformers` and `torch`, so sentiment runs on a fresh install.',
-      '[TODO(Ronic): anything else you’d change]',
+      'Measure the forecasts: back-test Prophet against a naive “tomorrow equals today” forecast, and show the error next to each prediction.',
     ],
     links: [
       { label: 'Live app', href: live },
@@ -164,7 +164,7 @@ export default {
     improve: [
       'Brancher les alertes de prix sur une vérification planifiée, pour qu’elles partent vraiment.',
       'Épingler `transformers` et `torch`, pour que le sentiment tourne sur une installation neuve.',
-      '[TODO(Ronic): autre chose que tu changerais]',
+      'Mesurer les prévisions : comparer Prophet à une prévision naïve (« demain comme aujourd’hui ») sur un backtest, et afficher l’erreur à côté de chaque prédiction.',
     ],
     links: [
       { label: 'Application en ligne', href: live },

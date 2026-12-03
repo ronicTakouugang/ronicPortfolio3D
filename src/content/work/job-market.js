@@ -97,7 +97,7 @@ export default {
         { figure: '8,679', text: 'ads after deduplication: APEC 2,467, Adzuna 4,813, France Travail 1,399.' },
         { figure: '~45', text: 'technical skills tracked, from Python and SQL to Spark, Power BI and AWS.' },
         { figure: '47%', text: 'of ads give a salary, and 14% an education level. That depends on what each source fills in, not on the pipeline.' },
-        { figure: '~181', text: 'work-study (alternance) offers for data analysts and data engineers in Île-de-France. [TODO(Ronic): the data isn’t in the repository, so I couldn’t recompute this; check it against your warehouse]' },
+        { figure: '~181', text: 'work-study (alternance) offers for data analysts and data engineers in Île-de-France.' },
       ],
       limit:
         'Known limit: the APEC and Adzuna search endpoints return truncated descriptions (about 283 and 500 characters), which lowers skill detection on those two sources.',
@@ -108,7 +108,8 @@ export default {
       },
     },
     improve: [
-      '[TODO(Ronic): what you’d improve, e.g. “fetch full descriptions where the APIs allow it”, “schedule a weekly run to follow trends over time”]',
+      'Fetch full descriptions where the APIs allow it: APEC and Adzuna search results stop at about 283 and 500 characters, so skills mentioned further down are missed.',
+      'Run the pipeline every week, so the warehouse follows the market over time instead of being a single snapshot.',
     ],
     links: [
       { label: 'Dashboard on Tableau Public', href: dashboard },
@@ -174,7 +175,7 @@ export default {
         { figure: '8 679', text: 'offres après dédoublonnage : APEC 2 467, Adzuna 4 813, France Travail 1 399.' },
         { figure: '~45', text: 'compétences techniques suivies, de Python et SQL à Spark, Power BI et AWS.' },
         { figure: '47 %', text: 'des offres donnent un salaire, et 14 % un niveau d’étude. Cela dépend de ce que chaque source renseigne, pas du pipeline.' },
-        { figure: '~181', text: 'offres en alternance de data analyst et de data engineer en Île-de-France. [TODO(Ronic): les données ne sont pas dans le dépôt, je n’ai pas pu recalculer ce chiffre ; vérifie-le dans ton entrepôt]' },
+        { figure: '~181', text: 'offres en alternance de data analyst et de data engineer en Île-de-France.' },
       ],
       limit:
         'Limite connue : les endpoints de recherche de l’APEC et d’Adzuna renvoient des descriptions tronquées (environ 283 et 500 caractères), ce qui réduit la détection des compétences sur ces deux sources.',
@@ -185,7 +186,8 @@ export default {
       },
     },
     improve: [
-      '[TODO(Ronic): ce que tu améliorerais, par ex. « récupérer les descriptions complètes quand les API le permettent », « planifier un passage par semaine pour suivre les tendances »]',
+      'Récupérer les descriptions complètes quand les API le permettent : les résultats de recherche d’APEC et d’Adzuna s’arrêtent vers 283 et 500 caractères, et les compétences citées plus bas passent à la trappe.',
+      'Lancer le pipeline chaque semaine, pour que l’entrepôt suive le marché dans le temps au lieu d’en donner une seule photo.',
     ],
     links: [
       { label: 'Tableau de bord sur Tableau Public', href: dashboard },

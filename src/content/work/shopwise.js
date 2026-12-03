@@ -101,7 +101,10 @@ export default {
         caption: 'Search results sorted by relevance, with filters by retailer and price range. Each card links to the price history and to an alert.',
       },
     },
-    improve: ['[TODO(Ronic): what you’d improve]'],
+    improve: [
+      'Watch the scrapers: one test search per retailer each day, which fails loudly when a site changes its layout instead of quietly returning fewer results.',
+      'Move the price checks out of the web process into a separate worker, so alerts keep running when the web service restarts.',
+    ],
     links: [
       { label: 'Live app', href: live },
       { label: 'Code on GitHub', href: repo },
@@ -167,7 +170,10 @@ export default {
         caption: 'Les résultats triés par pertinence, avec des filtres par enseigne et par fourchette de prix. Chaque carte mène à l’historique de prix et à une alerte.',
       },
     },
-    improve: ['[TODO(Ronic): ce que tu améliorerais]'],
+    improve: [
+      'Surveiller les scrapers : une recherche test par enseigne chaque jour, qui échoue franchement quand un site change sa mise en page au lieu de renvoyer en silence moins de résultats.',
+      'Sortir la vérification des prix du processus web pour la confier à un worker séparé, afin que les alertes continuent de tourner quand le service web redémarre.',
+    ],
     links: [
       { label: 'Application en ligne', href: live },
       { label: 'Code sur GitHub', href: repo },

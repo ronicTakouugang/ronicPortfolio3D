@@ -1,5 +1,5 @@
 // Selected work, in display order: data engineering first, Toit & Trajet leads.
-// TODO(Ronic): the years come from each repository's dates; confirm them.
+// Each project's year comes from its repository's commit dates.
 
 import toitEtTrajet from './toit-et-trajet.js'
 import milan from './milan.js'
