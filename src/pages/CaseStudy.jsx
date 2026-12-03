@@ -244,7 +244,7 @@ export function CaseStudy({ route }) {
         </CaseSection>
         <CaseSection id="results" title={t.sections.results}>
           <ul className="results" role="list">
-            {c.results.items.map((r) => (
+            {c.results.items.filter((r) => visible(r.text)).map((r) => (
               <li key={r.text} className={r.figure ? undefined : 'no-figure'}>
                 {r.figure && <span className="big">{typo(r.figure, lang)}</span>}
                 <p>
