@@ -1,77 +1,65 @@
-# 3D Developer Portfolio
+# ronic-portfolio3-d
 
-Welcome to the repository for my personal 3D portfolio, a fully interactive and animated website designed to showcase my skills and projects as a Data Analyst and Engineer. This portfolio is built with modern web technologies, focusing on a rich user experience with 3D graphics and fluid animations.
+Source of [ronic-portfolio3-d.vercel.app](https://ronic-portfolio3-d.vercel.app/), the portfolio of Ronic Takougang, data engineer and data analyst. French at `/`, English at `/en/`.
 
-![Portfolio Screenshot](public/images/readme.png)
-*(Note: This is a placeholder for a GIF or a better screenshot)*
+Every page is rendered to HTML at build time with React, so it reads and ranks without JavaScript. Five small parts are then hydrated in the browser: the header menus, the Fig. 1 map of Milan, the email copy button, the contact form and the path shown on the 404 page. The map draws 10,000 columns in one WebGL2 call, in a worker where the browser allows it, and shows a pre-rendered image until then.
 
-## ✨ Key Features
+## Run it
 
-*   **Interactive 3D Hero Section:** A stunning hero section featuring a 3D model of an office room, created with `@react-three/fiber`.
-*   **GSAP Animations:** Smooth, performant animations throughout the site, powered by GSAP (GreenSock Animation Platform).
-*   **3D Project Carousel:** An interactive 3D carousel in the "All Projects" section to browse through projects in a unique way.
-*   **Detailed Project Showcase:** A dedicated section to highlight key projects with descriptions, tech stacks, and live links.
-*   **Animated Experience Timeline:** A visually engaging timeline to present my professional work experience.
-*   **3D Tech Stack Showcase:** My skills are represented by animated 3D models of technology logos.
-*   **Responsive Design:** The entire portfolio is fully responsive and optimized for a seamless experience on all devices, from mobile phones to desktops.
-*   **Loading Screen:** A custom loading screen with a bar chart animation that shows while 3D models are being loaded.
+Node 18 or later.
 
-## 🛠️ Tech Stack
+```bash
+npm install
+npm run dev      # http://localhost:5173, each page rendered on request
+npm run build    # dist/: every page as HTML, plus sitemap.xml and robots.txt
+npm run lint
+npm run todos    # content still missing, with file:line
+```
 
-This project is built with a modern, high-performance tech stack:
+## Where things are
 
-*   **Frontend:** [React](https://reactjs.org/), [Vite](https://vitejs.dev/)
-*   **3D Graphics:** [Three.js](https://threejs.org/), [@react-three/fiber](https://docs.pmnd.rs/react-three-fiber/getting-started/introduction), [@react-three/drei](https://github.com/pmndrs/drei)
-*   **Animation:** [GSAP (GreenSock Animation Platform)](https://greensock.com/gsap/)
-*   **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-*   **Routing:** [React Router](https://reactrouter.com/)
-*   **Email Service:** [@emailjs/browser](https://www.emailjs.com/) for the contact form.
+| Path | What |
+|---|---|
+| `src/content/` | All the text, in English and French. One file per case study in `work/`. |
+| `src/pages/`, `src/components/` | Page templates and building blocks, rendered at build time. |
+| `src/islands/` | The parts hydrated in the browser. |
+| `src/map/` | The Fig. 1 renderer: WebGL2, a 2D canvas fallback, the worker. |
+| `src/styles/site.css` | The one stylesheet, built on design tokens (custom properties). |
+| `src/entry-server.jsx`, `scripts/prerender.mjs` | Static rendering, head tags, sitemap and robots.txt. |
+| `scripts/assets/` | Generators for the map poster, the icons and the Open Graph images. |
+| `docs/redesign/` | The redesign report, the three art directions and before/after screenshots. |
 
-## 🚀 Getting Started
+## Content
 
-To run this project locally, follow these steps:
+Text lives in `src/content/`. Strings accept `**bold**`, `` `code` ``, `[text](url)` and `[TODO(Ronic): note]` for something still missing: preview builds show TODO marks, production builds leave them out, along with any section that would be empty without them.
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/your-username/your-repo-name.git
-    cd your-repo-name
-    ```
+CV files go in `public/cv/`, with the names listed in `src/content/site.js`. Production builds only link the files that exist.
 
-2.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
+## Builds and deployment
 
-3.  **Set up environment variables:**
-    *   Create a `.env` file in the root of the project.
-    *   Add your EmailJS credentials:
-        ```
-        VITE_APP_EMAILJS_SERVICE_ID=your_service_id
-        VITE_APP_EMAILJS_TEMPLATE_ID=your_template_id
-        VITE_APP_EMAILJS_PUBLIC_KEY=your_public_key
-        ```
+Vercel builds every push with the settings in `vercel.json`. A production build (`VERCEL_ENV=production`) is indexable and drops the TODO marks; every other build is `noindex`.
 
-4.  **Run the development server:**
-    ```bash
-    npm run dev
-    ```
-    The application will be available at `http://localhost:5173`.
-
-## 📂 Project Structure
+The contact form sends through EmailJS, configured at build time:
 
 ```
-/
-├── public/
-│   ├── images/       # All static image assets
-│   └── models/       # All 3D model files (.glb)
-├── src/
-│   ├── components/   # Reusable components (Button, Footer, 3D models, etc.)
-│   ├── constants/    # Static data (project details, nav links, etc.)
-│   ├── sections/     # Main page sections (Hero, Showcase, Contact, etc.)
-│   ├── App.jsx       # Main application component with routing
-│   ├── main.jsx      # Entry point of the application
-│   └── index.css     # Global styles and Tailwind CSS configuration
-├── .gitignore
-├── package.json
-└── README.md
+VITE_APP_EMAILJS_SERVICE_ID=
+VITE_APP_EMAILJS_TEMPLATE_ID=
+VITE_APP_EMAILJS_PUBLIC_KEY=
 ```
+
+The template receives `name`, `email` and `message`.
+
+## Regenerating assets
+
+The generators run by hand, in headless Chrome, and need two packages the site itself does not:
+
+```bash
+npm install --no-save playwright sharp
+node scripts/assets/make-poster.mjs   # Fig. 1 poster, drawn by the site's own renderer
+node scripts/assets/make-icons.mjs    # favicon set from public/favicon.svg
+node scripts/assets/make-og.mjs       # Open Graph images, one per page and language
+```
+
+## Credits
+
+Fonts: Archivo and IBM Plex, under the SIL Open Font License (`public/fonts/`). Milan data: Telecom Italia Big Data Challenge, [Harvard Dataverse](https://doi.org/10.7910/DVN/EGZHFV), ODbL.
