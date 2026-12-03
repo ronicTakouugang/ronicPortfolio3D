@@ -54,6 +54,7 @@ export default function ContactForm({ t, email }) {
 
   const onSubmit = async (e) => {
     e.preventDefault()
+    if (status === 'sending') return
     const form = formRef.current
     const data = new FormData(form)
     setTried(true)
@@ -135,7 +136,8 @@ export default function ContactForm({ t, email }) {
           <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
         <div className="form-actions">
-          <button className="btn btn-primary" type="submit" disabled={sending}>
+          {/* aria-disabled rather than disabled: a disabled button drops keyboard focus to the page. */}
+          <button className="btn btn-primary" type="submit" aria-disabled={sending || undefined}>
             {sending ? t.sending : t.submit}
           </button>
           <p className={`form-status${status === 'sent' ? ' is-ok' : status === 'failed' ? ' is-error' : ''}`} role="status">

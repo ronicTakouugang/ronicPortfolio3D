@@ -609,7 +609,7 @@ details[open] > summary::before { content: "\2212"; }
 .form-summary ul { margin-top: var(--s-2); padding-left: 1.1em; }
 .form-summary a { color: var(--error); font-weight: 500; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
-.form-actions .btn[disabled] { opacity: 0.7; cursor: progress; }
+.form-actions .btn[aria-disabled="true"] { opacity: 0.7; cursor: progress; }
 .form-status { font-size: var(--step-0); font-weight: 500; }
 .form-status:empty { display: none; }
 .form-status.is-ok { color: var(--success); }
