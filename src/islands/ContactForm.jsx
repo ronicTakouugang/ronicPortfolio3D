@@ -93,7 +93,10 @@ export default function ContactForm({ t, email }) {
     <>
       <h3 className="form-title">{t.title}</h3>
       <p className="form-note">{t.requiredNote}</p>
-      <form className="form" id="contact-form" noValidate ref={formRef} onSubmit={onSubmit}>
+      {/* method="dialog": outside a <dialog>, browsers drop a native submission. So before this island
+          hydrates, Send does nothing and keeps what was typed, instead of a GET that would put the
+          message in the URL and reload the page. */}
+      <form className="form" id="contact-form" method="dialog" noValidate ref={formRef} onSubmit={onSubmit}>
         <div className="form-summary" ref={summaryRef} tabIndex={-1} hidden={invalid.length === 0}>
           <h4>{t.summary}</h4>
           <ul>
