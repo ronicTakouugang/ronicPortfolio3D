@@ -230,6 +230,15 @@ mark.todo {
   border: var(--hairline) solid var(--ui-border); border-radius: var(--radius); cursor: pointer;
 }
 .menu-btn svg { width: var(--icon); height: var(--icon); flex: none; }
+/* Below 360 px the header cannot hold the word "Menu": the button keeps it as hidden text, which stays
+   its accessible name, and becomes a 44 px square. */
+@media (max-width: 359.98px) {
+  .menu-btn { min-width: var(--tap); justify-content: center; padding: 0; }
+  .menu-label {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
 
 @media (max-width: 959.98px) {
   .site-header .wrap { gap: var(--s-2); }
