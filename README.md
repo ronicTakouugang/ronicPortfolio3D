@@ -26,7 +26,7 @@ npm run todos    # content still missing, with file:line
 | `src/map/` | The Fig. 1 renderer: WebGL2, a 2D canvas fallback, the worker. |
 | `src/styles/site.css` | The one stylesheet, built on design tokens (custom properties). |
 | `src/entry-server.jsx`, `scripts/prerender.mjs` | Static rendering, head tags, sitemap and robots.txt. |
-| `scripts/assets/` | Generators for the map poster, the icons and the Open Graph images. |
+| `scripts/assets/` | Generators for the map poster, the icons, the Open Graph images, the other projects' screenshots and the About portrait. |
 | `docs/redesign/` | The redesign report, the three art directions and before/after screenshots. |
 
 ## Content

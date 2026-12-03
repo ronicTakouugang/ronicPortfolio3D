@@ -1,12 +1,12 @@
 # Portfolio redesign
 
-Report, 3 December 2026. Branch `refonte`: built, tested and pushed, and its preview deployment builds. Merging it into `main` puts it in production.
+Report, 3 December 2026. Updated the same day with your photo, screenshots for the other projects, and the TODOs that could be filled without numbers only you have: see "Content round" below. Branch `refonte`: built, tested and pushed, and its preview deployment builds. Merging it into `main` puts it in production.
 
 The old site was a client-rendered React app: eight WebGL canvases and 4 MB of 3D models on the home page, an empty HTML shell for search engines, five placeholder projects. The new one is a set of static pages in French and English, generated from the content in `src/content/`, with one canvas that draws real data: Milan's 10,000 telecom zones and the days your anomaly detector flagged.
 
 ## Before and after
 
-Lighthouse 13.6 with its default throttling, in headless Chrome, as in Phase 0. Before: the live site. After: the production build (`VERCEL_ENV=production npm run build`) served locally with gzip, because `refonte` is not in production yet and preview deployments sit behind Vercel's login. Medians of three runs per page and form factor (78 runs in all).
+Lighthouse 13.6 with its default throttling, in headless Chrome, as in Phase 0. Before: the live site. After: the production build (`VERCEL_ENV=production npm run build`) served locally with gzip, because `refonte` is not in production yet and preview deployments sit behind Vercel's login. Medians of three runs per page and form factor (78 runs in all). After the content round, the two home pages, which gained the photo and the screenshots, were measured again (12 runs), and their rows come from that run.
 
 | | Before: live site | After: home page, `/en/` | After: worst of the 13 pages |
 |---|---|---|---|
@@ -14,29 +14,29 @@ Lighthouse 13.6 with its default throttling, in headless Chrome, as in Phase 0. 
 | Lighthouse desktop | 47 / 92 / 100 / 91 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 63 ¹ |
 | Largest contentful paint, mobile | 25.6 s | 0.8 s | 0.9 s |
 | Cumulative layout shift, mobile | 0.005 | 0.000 | 0.000 |
-| Total blocking time, mobile | 10,310 ms | 74 ms | 85 ms |
-| First load, mobile | 5,144 KB, 60 requests | 348 KB, 16 requests | 349 KB, 16 requests |
+| Total blocking time, mobile | 10,310 ms | 63 ms | 85 ms |
+| First load, mobile | 5,144 KB, 60 requests | 349 KB, 16 requests | 349 KB, 16 requests |
 | JavaScript, gzip | 414 KB in one bundle | 47 KB at load (React, the page entry, the header); 58 KB once every island has loaded | |
 | WebGL canvases | 8 on the home page | 1 on the home page, none elsewhere | |
 | 3D assets | 9.3 MB of models, 4,090 KB of them loaded by the home page | none: the map's data is a 15 KB binary file | |
-| Project images | PNG and JPG, 92 to 149 KB each | AVIF 5 to 58 KB, WebP 5 to 66 KB, two widths each | |
+| Project images | PNG and JPG, 92 to 149 KB each | AVIF 3 to 58 KB, WebP 3 to 66 KB, two widths each, for the case studies and the other projects | |
 | Fig. 1 still image | none (the 3D scene was the hero) | AVIF 21 to 90 KB, WebP 25 to 100 KB, 640 to 1720 px wide | |
 | Fonts | Mona Sans and Orbitron through the Google Fonts CSS API, render-blocking | Archivo 88 KB, IBM Plex Sans 45 KB, IBM Plex Mono 14 KB: self-hosted latin subsets, the first two preloaded | |
-| `public/` folder | 12.5 MB | 2.1 MB | |
+| `public/` folder | 12.5 MB | 2.2 MB | |
 | axe, WCAG 2.2 A and AA | 3 kinds of violation | 0, on 13 pages × 5 widths and in every opened state | |
 | `<h1>` on the home page | 6 | 1 | |
 | Build warnings | 5 | 0 | |
 
 ¹ The SEO score of 63 is the 404 page's, and it fails a single audit: the page is marked `noindex`, on purpose. Every other page scores 100 in all four categories.
 
-Against the brief's targets: performance, accessibility, best practices and SEO at 100 on mobile (target 95) and on desktop (target 98), apart from that 404 score. Largest contentful paint 0.8 to 0.9 s on mobile (target under 2.0 s), layout shift 0.000 (under 0.05), blocking time 85 ms at most (under 200 ms), 47 KB of JavaScript at load (200 KB allowed), and 349 KB for the heaviest first load, the French home page (1.5 MB allowed).
+Against the brief's targets: performance, accessibility, best practices and SEO at 100 on mobile (target 95) and on desktop (target 98), apart from that 404 score. Largest contentful paint 0.8 to 0.9 s on mobile (target under 2.0 s), layout shift 0.000 (under 0.05), blocking time 85 ms at most (under 200 ms), 47 KB of JavaScript at load (200 KB allowed), and 349 KB for the heaviest first load, either home page (1.5 MB allowed).
 
 Medians for every page:
 
 | Page | Mobile: perf / a11y / BP / SEO | LCP | TBT | CLS | Transfer | Desktop: perf / a11y / BP / SEO | LCP | TBT |
 |---|---|---|---|---|---|---|---|---|
-| `/` | 100 / 100 / 100 / 100 | 0.8 s | 56 ms | 0.000 | 349 KB | 100 / 100 / 100 / 100 | 0.6 s | 0 ms |
-| `/en/` | 100 / 100 / 100 / 100 | 0.8 s | 74 ms | 0.000 | 348 KB | 100 / 100 / 100 / 100 | 0.6 s | 4 ms |
+| `/` | 100 / 100 / 100 / 100 | 0.8 s | 58 ms | 0.000 | 349 KB | 100 / 100 / 100 / 100 | 0.6 s | 0 ms |
+| `/en/` | 100 / 100 / 100 / 100 | 0.8 s | 63 ms | 0.000 | 349 KB | 100 / 100 / 100 / 100 | 0.6 s | 0 ms |
 | `/work/toit-et-trajet/` | 100 / 100 / 100 / 100 | 0.8 s | 36 ms | 0.000 | 218 KB | 100 / 100 / 100 / 100 | 0.4 s | 0 ms |
 | `/en/work/toit-et-trajet/` | 100 / 100 / 100 / 100 | 0.8 s | 85 ms | 0.000 | 217 KB | 100 / 100 / 100 / 100 | 0.4 s | 0 ms |
 | `/work/milan-telecom-anomalies/` | 100 / 100 / 100 / 100 | 0.8 s | 62 ms | 0.000 | 216 KB | 100 / 100 / 100 / 100 | 0.4 s | 0 ms |
@@ -95,9 +95,23 @@ Checks, all passing on the final build:
 
 - axe-core with the WCAG 2.0 to 2.2 A and AA rules: no violations on the 13 pages at 320, 375, 768, 1280 and 1920 px, nor in any opened state (mobile menu, CV menu, form errors, failed send).
 - Keyboard. The skip link moves focus to the content. The menu and the CV menu open, close with Escape and give focus back. The timeline slider follows the ARIA slider keys (arrows, Page Up and Page Down for a week, Home and End). The replay button toggles. On a failed submit, an error summary takes focus and its links move to each field. Tabbing through all 13 pages at 375 and 1280 px, each stop shows a focus ring and none hides under the sticky header (WCAG 2.4.11).
+- Contact form, with the EmailJS call intercepted and dummy keys. A valid message posts `name`, `email` and `message` to EmailJS. Before the form's script loads, Send leaves the URL as it is and keeps what was typed. Without JavaScript, the form is hidden and a note points to the email address. The copy button copies the address and says so, in both languages.
 - Tap targets: every control outside running text is at least 44 × 44 px, on all 13 pages at 320, 375, 768 and 1280 px.
+- No horizontal scrolling on any of the 13 pages at 320, 360 and 375 px.
 - Console: no errors, except on the 404 page, where Chrome logs the document's own 404 status.
 - `npm run lint` and `npm run build`: no warnings.
+
+All of these ran again after the content round below, on the build that includes it.
+
+**Content round, after the report.** It adds your photo, your answer that every job was in Yaoundé, and the TODOs I could fill without numbers only you have.
+
+- *About.* Your photo, cropped to 4:5 by `scripts/assets/make-portrait.mjs` and served as AVIF or WebP at 400 and 800 px (14 to 63 KB). The source photo stays out of the repository. Three paragraphs of bio, written from your background: Cameroon, software engineering then data science, Paris 8, and what you're looking for after Chaumet.
+- *Experience.* Every job is in Yaoundé, Cameroon. Source du Pays keeps "Software engineer" and February to June 2022, now without the TODO.
+- *Other projects.* A screenshot each, taken from its public page by `scripts/assets/make-shots.mjs`: the two Hugging Face Spaces, the Tableau Public dashboard, and the GitHub README for the diabetes project, which has no live demo. AVIF and WebP at 320 and 640 px, 3 to 26 KB.
+- *Case studies.* A "What I'd improve" list for Milan, the job market, Stockz and ShopWise, written from what each repository shows. The train punctuality chapter now says its results are still to come.
+- *Fixed on the way.* In production, the Stockz and ShopWise results lists ended with an empty item, where a TODO had been taken out. Empty results are now dropped, like any other empty content.
+- *Fixed on the way.* Until the contact form's script loaded, Send made the browser submit the form itself: a GET that put the name, email and message in the page's URL and reloaded the page. The form now uses `method="dialog"`, which browsers don't submit outside a dialog, so Send waits for the script and keeps what was typed.
+- *Fixed on the way.* The copy-email test looked for the wrong button, so it had never run. It now fails if the button is missing, and it passes.
 
 ## Screenshots
 
@@ -113,39 +127,42 @@ Also in `compare/`: the home page at [768](compare/hero-768.webp) and [1920 px](
 
 ## Still to write: every TODO(Ronic), by priority
 
-Preview builds show these as marks in the page. Production builds leave them out, along with anything that would be empty without them. `npm run todos` prints them with current line numbers. French lines are in brackets.
+Preview builds show these as marks in the page. Production builds leave them out, along with anything that would be empty without them. `npm run todos` prints them with current line numbers. French lines are in brackets. 21 are left, and each needs a file or a number only you have.
 
 **1. Before you share the site**
 
 | What | Where |
 |---|---|
-| Add the four CV PDFs to `public/cv/`: `CV_Ronic_Takougang_Data_Analyst.pdf`, `CV_Ronic_Takougang_Data_Engineer.pdf` and the same two names ending in `_FR`. Until then, production shows no CV link. | `src/content/site.js:21` |
-| Source du Pays: confirm the title, "Software engineer", and the dates, February to June 2022. Production shows them. | `src/content/site.js:139`, `:140` (`:359`, `:360`) |
-| Job market: "~181" work-study offers can't be recomputed from the repository. Check it against your warehouse. Production shows it. | `src/content/work/job-market.js:100` (`:177`) |
-| Job market: the Tableau Public dashboard still shows the 3,097-ad run. Republish it from the 8,679-ad warehouse. | `src/content/work/job-market.js:107` (`:184`) |
-| Open the LinkedIn link once: LinkedIn refuses automated checks. | `src/content/site.js:13` |
-| Confirm each project's year, taken from its repository's dates. | `src/content/work/index.js:2` |
+| Add the four CV PDFs to `public/cv/`: `CV_Ronic_Takougang_Data_Analyst.pdf`, `CV_Ronic_Takougang_Data_Engineer.pdf` and the same two names ending in `_FR`. Until then, production shows no CV link. | `src/content/site.js:24` |
+| Job market: the Tableau Public dashboard still shows the 3,097-ad run. Republish it from the 8,679-ad warehouse. | `src/content/work/job-market.js:107` (`:185`) |
+| Read through what I filled in by inference, in the table below. | |
 
 **2. Proof that makes the site stronger**
 
 | What | Where |
 |---|---|
-| A measured result for Stockz and for ShopWise: forecast error, response time, products tracked… | `src/content/work/stockz.js:48`, `:90` (`:115`, `:157`); `src/content/work/shopwise.js:97` (`:163`) |
-| Outcomes for the experience bullets: Financial House (warehouse, ETL, chatbot), Win Technology (scrapers, migration), Source du Pays (faster SQL) | `src/content/site.js:121` to `:123`, `:132`, `:134`, `:144` (`:341` to `:343`, `:352`, `:354`, `:364`) |
-| About: a photo (4:5) and three or four sentences in the first person | `src/content/site.js:153`, `:156` (`:373`, `:376`) |
-| Toit & Trajet: how long the punctuality collection ran and what it showed | `src/content/work/toit-et-trajet.js:168` (`:299`) |
+| A measured result for Stockz and for ShopWise: forecast error, response time, products tracked… | `src/content/work/stockz.js:48`, `:90` (`:115`, `:157`); `src/content/work/shopwise.js:97` (`:166`) |
+| Outcomes for the experience bullets: Financial House (warehouse, ETL, chatbot), Win Technology (scrapers, migration), Source du Pays (faster SQL) | `src/content/site.js:124` to `:126`, `:135`, `:137`, `:147` (`:346` to `:348`, `:357`, `:359`, `:369`) |
 
-**3. Finishing touches**
+**Filled in by inference: check these**
+
+You asked me to fill what I could. These no longer carry a TODO, so production shows them as written.
 
 | What | Where |
 |---|---|
-| City and country for each job | `src/content/site.js:119`, `:130`, `:141` (`:339`, `:350`, `:361`) |
-| "What I'd improve" for Milan, the job market, Stockz and ShopWise | `src/content/work/milan.js:122` (`:209`); `job-market.js:111` (`:188`); `stockz.js:100` (`:167`); `shopwise.js:104` (`:170`) |
+| Source du Pays: "Software engineer", February to June 2022, as your current site lists them | `src/content/site.js:142`, `:143` (`:364`, `:365`) |
+| The About bio, three paragraphs in your voice | `src/content/site.js:159` (`:381`) |
+| Job market: "~181" work-study offers, your figure. The repository can't recompute it, so check it against your warehouse. | `src/content/work/job-market.js:100` (`:178`) |
+| "What I'd improve" for Milan, the job market, Stockz (its third item) and ShopWise | `src/content/work/milan.js:121` (`:210`); `job-market.js:110` (`:188`); `stockz.js:97` (`:164`); `shopwise.js:104` (`:173`) |
+| Train punctuality: "the results are still to come" | `src/content/work/toit-et-trajet.js:168` (`:299`) |
+| Each project's year, taken from its repository's commit dates | the `year` of each file in `src/content/work/` |
+| The LinkedIn link: open it once, since LinkedIn refuses automated checks | `src/content/site.js:13` |
 
 ## Not done, and why
 
 - **Lighthouse on the deployed site.** Preview deployments need a Vercel login and `refonte` isn't in production, so the "after" numbers come from the production build served locally. Run PageSpeed Insights on the real URL after merging. Vercel serves Brotli, so transfers will be a little smaller than measured here.
 - **The CV PDFs.** Yours to supply, as agreed.
+- **A screenshot of the diabetes app itself.** The project has no live demo, and running its Streamlit client locally takes about 150 MB of packages, so its GitHub README stands in for now. Once the app runs somewhere, point its entry in `scripts/assets/make-shots.mjs` at it and run `node scripts/assets/make-shots.mjs diabetes`.
 - **A real message through the form.** None was sent, as you asked: every test intercepted the EmailJS call and used dummy keys. Send yourself one test message after the production deploy.
 - **Merging into `main`.** Your decision.
 - **A live train punctuality chart.** The data sits in a local Postgres with no public endpoint (Phase 0), so the chapter shows the design and the decisions, without live numbers.
@@ -157,7 +174,7 @@ Preview builds show these as marks in the page. Production builds leave them out
 
 The form posts from the browser to the EmailJS REST API, `POST https://api.emailjs.com/api/v1.0/email/send`, with the service ID, template ID and public key the old site already used (`VITE_APP_EMAILJS_SERVICE_ID`, `VITE_APP_EMAILJS_TEMPLATE_ID`, `VITE_APP_EMAILJS_PUBLIC_KEY`, set in Vercel). It sends the same three fields as the old form, `name`, `email` and `message`, so the existing EmailJS template works as it is.
 
-Before sending, it checks the fields and shows errors under each one, with a summary that takes focus. While sending, the button reads "Sending…". Then it shows either a success message or a failure message with your email address as a link. A hidden `website` field catches bots: when it's filled, the form shows success and sends nothing. Requests time out after 15 seconds. Without JavaScript, a note points to the email address on the page.
+Before sending, it checks the fields and shows errors under each one, with a summary that takes focus. While sending, the button reads "Sending…". Then it shows either a success message or a failure message with your email address as a link. A hidden `website` field catches bots: when it's filled, the form shows success and sends nothing. Requests time out after 15 seconds. Without JavaScript, the form is hidden and a note points to the email address on the page. Before the form's script has loaded, Send does nothing and keeps what was typed: the form uses `method="dialog"`, which browsers don't submit outside a dialog, so a message can't end up in the page's URL.
 
 If the EmailJS variables are set for Production only in Vercel, preview deployments show the failure message, with the email link.
 
@@ -307,7 +324,7 @@ Checkpoint 2, 2 December 2026. All the copy, in English and French, lives in `sr
 4. **Plain-language caption.** "My anomaly detector found Christmas and New Year on its own, across 10,000 telecom zones in Milan." I wrote Christmas and New Year rather than New Year's Eve because the data says so: 1,140 zones flagged on 1 January, 423 on 25 December, 360 on 31 December, against 4 on a median day. The technical line sits under it (z > 3 against the zone's usual weekday pattern, the calendar used only to check, the missing days, the data licence) with a link to the case study.
 5. **Milan in the hero, Toit & Trajet first in the work list,** as the wide featured card. Order: Toit & Trajet, Milan, job market, Stockz, ShopWise.
 6. **Train punctuality is a chapter of Toit & Trajet,** anchor `#train-punctuality`, listed in the page contents. It keeps the SIRI-Lite vs GTFS-RT decision (tested with a real key on 22 August 2026) and the change-only writes into daily Postgres partitions.
-7. **Status:** "Working prototype · 2026", marked TODO to confirm.
+7. **Status:** "Prototype · 2026", followed by the pipeline stages already complete.
 8. **Placeholders removed:** Coming Soon, Confidential Project, Project Alpha, Project Beta, Project Gamma. Also left out of the five case studies, though real: Real-time Transaction Scoring Engine (linked to `#` on the current site), Population Health Management Platform (repo `diabetes_guard_ai`, a diabetes classifier on the Pima dataset, so the old title claims more than the repo shows), Edu Chat (live Streamlit app) and Sales Dashboard (Tableau Public). They are ML and BI work rather than pipelines; see question 4.
 9. **8,679 job ads** everywhere (the current site says 3,097). The "Takougnag" typo in the Job_Scrappers README is fixed on a branch of that repository, ready to merge.
 10. **Preview:** branch `refonte`, pushed; preview deployments build these pages.
