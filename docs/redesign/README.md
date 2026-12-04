@@ -120,7 +120,7 @@ All of these ran again after the content round below, on the build that includes
 - *ShopWise's live link is hidden.* The demo's Render Postgres expired (Render's free databases expire 30 days after creation and are deleted 14 days later), so favourites, price history and alerts fail; search still works. The demo is moving to Neon's free plan, which doesn't expire. ShopWise's `main` now leaves the database out of the Render blueprint, takes `DATABASE_URL` by hand, and tests a pooled connection that sat idle for over a minute before reusing it, because Neon closes connections when it pauses. On your Neon database, the server code created its 11 tables, and a connection left idle for 8 minutes was found closed and replaced; the next query took 1.7 s. The case study now says the database is on Neon. Once the demo runs on it, set `showLive` to `true` in `src/content/work/shopwise.js` to bring back the link, the "Live" status and that result.
 - *Stockz sentiment.* FinBERT doesn't run on Render, where `transformers` and `torch` aren't installed, and you chose not to pay for an inference API. The case study now says sentiment runs locally only: in the lede, in the `/sentiment` box of the diagram and in "Say what doesn't work yet". "What I'd improve" suggests serving FinBERT from a free Hugging Face Space.
 - *Fixed on the way.* French text had no no-break space between a number and "ms".
-- *CVs.* Your four PDFs are checked: their figures match the site's (Milan, the job market, Toit & Trajet). Once they're committed, every page links them from the header: the French pages to the `_FR` files, the English pages to the others.
+- *CVs.* Your four PDFs are committed, and every page links them from the header: the French pages to the `_FR` files, the English pages to the others. Their figures match the site's (Milan, the job market, Toit & Trajet).
 - *Experience and the last TODOs.* The outcomes you sent are in the experience section, in both languages. The job-market dashboard caption now says the dashboard comes from an earlier run of 3,097 ads. No TODO(Ronic) is left.
 - Checks run again on this build: lint, the production build, the 13 pages at 375 and 1280 px (status, one h1, no horizontal scrolling, console, islands hydrated), and 320 px on both home pages and the Stockz and ShopWise case studies.
 
@@ -144,7 +144,6 @@ No TODO(Ronic) is left: `npm run todos` finds none. If a new one is added, previ
 
 | What | Where |
 |---|---|
-| Commit the four CV PDFs. They're in your working copy and checked, and every page links them once they're in the repository. | `public/cv/` |
 | Read through what I filled in by inference, in the table below. | |
 
 **Filled in by inference: check these**
@@ -153,7 +152,6 @@ You asked me to fill what I could. These no longer carry a TODO, so production s
 
 | What | Where |
 |---|---|
-| The experience outcomes, worded from your notes. Check the ETL sources, the chatbot figure and the scraping volume in particular. | `src/content/site.js:124` to `:126`, `:135`, `:137`, `:147` (`:346` to `:348`, `:357`, `:359`, `:369`) |
 | Job market: the dashboard caption says it comes from an earlier run of 3,097 ads | `src/content/work/job-market.js:107` (`:185`) |
 | Source du Pays: "Software engineer", February to June 2022, as your current site lists them | `src/content/site.js:142`, `:143` (`:364`, `:365`) |
 | The About bio, three paragraphs in your voice | `src/content/site.js:159` (`:381`) |
