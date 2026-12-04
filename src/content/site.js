@@ -59,7 +59,6 @@ export const site = {
         'I build the pipelines between raw data and a decision: ingestion, modelling and tests, then the dashboard someone actually opens.',
       proofLabel: 'Recent volumes',
       proof: [
-        { value: '240 M+', label: 'telecom records analysed' },
         { value: '3.29 M', label: 'energy certificates loaded' },
         { value: '8,679', label: 'job ads from 3 APIs' },
       ],
@@ -280,7 +279,6 @@ export const site = {
         'Je construis les pipelines qui mènent de la donnée brute à une décision : ingestion, modélisation et tests, puis le tableau de bord qu’on ouvre vraiment.',
       proofLabel: 'Volumes récents',
       proof: [
-        { value: '240 M+', label: 'enregistrements télécom analysés' },
         { value: '3,29 M', label: 'diagnostics énergétiques chargés' },
         { value: '8 679', label: 'offres d’emploi issues de 3 API' },
       ],
