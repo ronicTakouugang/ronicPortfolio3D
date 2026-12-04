@@ -2,7 +2,7 @@
 import { site, profiles } from '../content/site.js'
 import { findWork } from '../content/work/index.js'
 import { SITE_URL, absolute, homePath, workPath } from './routes.js'
-import { plain } from './text.js'
+import { plain, stackName } from './text.js'
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const json = (data) => JSON.stringify(data).replace(/</g, '\\u003c')
@@ -60,7 +60,7 @@ export function pageMeta(route) {
         inLanguage: lang,
         url: absolute(workPath(lang, p.slug)),
         image: absolute(ogImagePath(route)),
-        keywords: p.stack.join(', '),
+        keywords: p.stack.map(stackName).join(', '),
         author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: s.hero.name, url: absolute(homePath(lang)) },
       },
     }

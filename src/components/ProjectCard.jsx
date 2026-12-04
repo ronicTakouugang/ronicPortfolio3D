@@ -6,7 +6,7 @@ import { Icon } from './Icon.jsx'
 import { Picture, Tags } from './Layout.jsx'
 import { Inline } from '../lib/inline.jsx'
 import { workPath } from '../lib/routes.js'
-import { typo } from '../lib/text.js'
+import { stackLabel, typo } from '../lib/text.js'
 
 const fileName = (file) => file.replace(/\.\w+$/, '')
 
@@ -46,7 +46,7 @@ export function ProjectCard({ project: p, lang, featured = false }) {
             <Inline text={c.cardResult.text} lang={lang} />
           </p>
         </div>
-        <Tags items={p.stack} label={site[lang].caseStudy.facts.stack} className="card-stack" />
+        <Tags items={p.stack.map((s) => stackLabel(s, lang))} label={site[lang].caseStudy.facts.stack} className="card-stack" />
         {c.chapter && (
           <p className="card-chapter">
             <a href={`${href}#${c.chapter.id}`}>

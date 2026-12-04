@@ -11,7 +11,7 @@ import { MilanTable } from '../components/MilanTable.jsx'
 import { Timeline } from '../components/Timeline.jsx'
 import { Inline } from '../lib/inline.jsx'
 import { homePath, workPath } from '../lib/routes.js'
-import { fmtNum, hasContent, plain, typo, visible } from '../lib/text.js'
+import { fmtNum, hasContent, plain, stackLabel, typo, visible } from '../lib/text.js'
 
 const fileName = (file) => file.replace(/\.\w+$/, '')
 const FIG = 'Fig. '
@@ -150,7 +150,7 @@ export function CaseStudy({ route }) {
             <div>
               <dt className="mono">{t.facts.stack}</dt>
               <dd>
-                {p.stack.map((item, i) => (
+                {p.stack.map((s) => stackLabel(s, lang)).map((item, i) => (
                   <Fragment key={item}>
                     {i > 0 && <span aria-hidden="true"> · </span>}
                     <span>{item}</span>

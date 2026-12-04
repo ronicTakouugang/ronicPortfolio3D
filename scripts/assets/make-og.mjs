@@ -9,7 +9,7 @@ import { withBrowser, root } from './browser.mjs'
 import { site } from '../../src/content/site.js'
 import { work } from '../../src/content/work/index.js'
 import { POSTER } from '../../src/data/poster.js'
-import { plain, typo } from '../../src/lib/text.js'
+import { plain, stackLabel, typo } from '../../src/lib/text.js'
 
 const out = path.join(root, 'public/og')
 fs.mkdirSync(out, { recursive: true })
@@ -77,7 +77,7 @@ function caseCard(p, lang) {
   <p class="kicker">${esc(KICKER[lang])} · ${t(c.kind, lang)} · ${esc(p.year)}</p>
   <h1 class="display title">${t(c.title, lang)}</h1>
   <div class="result"><span class="figure">${t(figure, lang)}</span><p>${t(c.cardResult.text, lang)}</p></div>
-  <div class="foot"><span>${DOMAIN}</span><span>${t(p.stack.slice(0, 4).join(' · '), lang)}</span></div>
+  <div class="foot"><span>${DOMAIN}</span><span>${t(p.stack.slice(0, 4).map((s) => stackLabel(s, lang)).join(' · '), lang)}</span></div>
   </body></html>`
 }
 

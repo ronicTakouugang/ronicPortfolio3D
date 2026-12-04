@@ -25,6 +25,11 @@ export const loc = (v, lang) => (v && typeof v === 'object' && !Array.isArray(v)
 
 export const fmtNum = (n, lang) => new Intl.NumberFormat(locale(lang)).format(n)
 
+// A stack entry: a name, or { name, note: { en, fr } } for one that needs a word of context,
+// shown as "FinBERT (local only)". Keywords use the bare name.
+export const stackName = (item) => (typeof item === 'string' ? item : item.name)
+export const stackLabel = (item, lang) => (typeof item === 'string' ? item : `${item.name} (${loc(item.note, lang)})`)
+
 export const isExternal = (href) => /^https?:/.test(String(href))
 
 // Plural form for a count: 'one' or 'other' (French treats 0 and 1 as singular).

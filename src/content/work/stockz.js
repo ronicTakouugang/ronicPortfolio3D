@@ -8,7 +8,8 @@ const live = 'https://stockz.vercel.app/'
 export default {
   slug: 'stockz',
   year: '2025–2026',
-  stack: ['Next.js', 'TypeScript', 'FastAPI', 'Prophet', 'FinBERT', 'Gemini', 'MongoDB'],
+  // FinBERT only runs on a local install: the Render service answers "Model Offline" (see the README).
+  stack: ['Next.js', 'TypeScript', 'FastAPI', 'Prophet', { name: 'FinBERT', note: { en: 'local only', fr: 'en local' } }, 'Gemini', 'MongoDB'],
   thumb: { file: 'stockz.webp', width: 960, height: 600 },
   links: { code: repo, live },
 
