@@ -4,9 +4,9 @@
 
 const repo = 'https://github.com/ronicTakouugang/ShopWise'
 const live = 'https://shopwise-client.onrender.com/'
-// The live demo lost its database (Render's free Postgres expires), so its link, the "Live" status
-// and the result that points to it stay hidden until it runs on a new one. Set to true to show them.
-const showLive = false
+// The live demo's link, its "Live" status and the result that points to it. The demo runs on a free
+// Neon database since its Render Postgres expired; set this to false to hide them if it goes down.
+const showLive = true
 
 export default {
   slug: 'shopwise',
