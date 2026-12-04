@@ -1,5 +1,6 @@
 // Stockz. Facts from github.com/ronicTakouugang/stockz: README.md (architecture, API reference,
-// known limitations) and DEPLOYMENT.md.
+// known limitations) and DEPLOYMENT.md. The forecast error and the cache timings come from the
+// repo's bench/ folder (scripts and raw results, run on 4 December 2026).
 
 const repo = 'https://github.com/ronicTakouugang/stockz'
 const live = 'https://stockz.vercel.app/'
@@ -44,8 +45,8 @@ export default {
     status: 'Live',
     tagline: 'Research a stock in one place: a price forecast, news sentiment and a backtest, with no account to create.',
     cardResult: {
-      figure: 'Live',
-      text: 'on Vercel, with the Python analysis service on Render. [TODO(Ronic): a measured result, e.g. forecast error on a back-test or response time with the cache]',
+      figure: '22 ms',
+      text: 'for a repeat analysis from the cache, instead of 1.3 s.',
     },
     thumbAlt: 'Stockz backtest view: cumulative returns of a moving-average strategy and of buy-and-hold, as two lines.',
     lede:
@@ -87,8 +88,17 @@ export default {
     results: {
       items: [
         { figure: 'Live', text: 'at stockz.vercel.app, with the analysis service on Render.' },
-        { figure: '', text: '[TODO(Ronic): a measured result, e.g. forecast error on a back-test, cache hit rate or response time]' },
+        {
+          figure: '8.1%',
+          text: 'average error (MAPE) of the 30-day forecast, back-tested on Apple, Microsoft, Alphabet, Amazon and Tesla with a new forecast every 30 days from December 2025 to November 2026. Repeating the last close scored 4.6%, and the 95% intervals held the real price only 52% of the time.',
+        },
+        {
+          figure: '22 ms',
+          text: 'to serve a full analysis from the on-disk cache, against 1.3 s when the service has to download prices and fit the model (medians, measured on my machine).',
+        },
       ],
+      limit:
+        'What the forecast back-test showed: Prophet doesn’t beat a naive baseline on these stocks, so the forecast should be read as a trend indicator, not a price prediction.',
       figure: {
         alt: 'Stockz backtest chart, August 2025 to July 2026: buy-and-hold ends around +50%, the moving-average strategy around +10%.',
         caption: 'The backtest view: cumulative returns of the 20/50-day moving-average crossover (green) against buy-and-hold (blue). On this stock, the strategy trails the market.',
@@ -97,7 +107,9 @@ export default {
     improve: [
       'Wire price alerts to a scheduled check, so they actually send.',
       'Pin `transformers` and `torch`, so sentiment runs on a fresh install.',
-      'Measure the forecasts: back-test Prophet against a naive “tomorrow equals today” forecast, and show the error next to each prediction.',
+      'Compare every forecast against simple baselines (last close, moving average) inside the service, so each model change is scored the same way.',
+      'Try other models, from ARIMA to gradient boosting on returns, and keep one only if it beats the baseline.',
+      'Show the back-test error next to each forecast in the app, and present it as a trend rather than a price target.',
     ],
     links: [
       { label: 'Live app', href: live },
@@ -111,8 +123,8 @@ export default {
     status: 'En ligne',
     tagline: 'Étudier une action en un seul endroit : prévision de cours, sentiment des actualités et backtest, sans compte à créer.',
     cardResult: {
-      figure: 'En ligne',
-      text: 'sur Vercel, avec le service d’analyse Python sur Render. [TODO(Ronic): un résultat mesuré, par ex. l’erreur de prévision sur un backtest ou le temps de réponse avec le cache]',
+      figure: '22 ms',
+      text: 'pour une analyse déjà en cache, au lieu de 1,3 s.',
     },
     thumbAlt: 'Vue backtest de Stockz : rendements cumulés d’une stratégie de moyennes mobiles et du buy-and-hold, en deux courbes.',
     lede:
@@ -154,8 +166,17 @@ export default {
     results: {
       items: [
         { figure: 'En ligne', text: 'sur stockz.vercel.app, avec le service d’analyse sur Render.' },
-        { figure: '', text: '[TODO(Ronic): un résultat mesuré, par ex. l’erreur de prévision sur un backtest, le taux de succès du cache ou le temps de réponse]' },
+        {
+          figure: '8,1 %',
+          text: 'd’erreur moyenne (MAPE) sur la prévision à 30 jours, testée sur l’historique d’Apple, Microsoft, Alphabet, Amazon et Tesla, avec une nouvelle prévision tous les 30 jours de décembre 2025 à novembre 2026. Reprendre simplement le dernier cours fait 4,6 %, et les intervalles à 95 % ne contenaient le vrai cours que 52 % du temps.',
+        },
+        {
+          figure: '22 ms',
+          text: 'pour servir une analyse complète depuis le cache sur disque, contre 1,3 s quand le service doit télécharger les cours et ajuster le modèle (médianes, mesurées sur ma machine).',
+        },
       ],
+      limit:
+        'Ce que montre le test de la prévision : sur ces actions, Prophet ne fait pas mieux qu’une référence naïve. Sa prévision se lit donc comme une indication de tendance, pas comme un prix annoncé.',
       figure: {
         alt: 'Graphique de backtest de Stockz, d’août 2025 à juillet 2026 : le buy-and-hold finit vers +50 %, la stratégie de moyennes mobiles vers +10 %.',
         caption: 'La vue backtest : rendements cumulés du croisement de moyennes mobiles 20/50 jours (en vert) face au buy-and-hold (en bleu). Sur cette action, la stratégie fait moins bien que le marché.',
@@ -164,7 +185,9 @@ export default {
     improve: [
       'Brancher les alertes de prix sur une vérification planifiée, pour qu’elles partent vraiment.',
       'Épingler `transformers` et `torch`, pour que le sentiment tourne sur une installation neuve.',
-      'Mesurer les prévisions : comparer Prophet à une prévision naïve (« demain comme aujourd’hui ») sur un backtest, et afficher l’erreur à côté de chaque prédiction.',
+      'Comparer chaque prévision à des références simples (dernier cours, moyenne mobile) dans le service lui-même, pour évaluer chaque changement de modèle de la même façon.',
+      'Essayer d’autres modèles, d’ARIMA au gradient boosting sur les rendements, et n’en garder un que s’il bat la référence.',
+      'Afficher l’erreur mesurée à côté de chaque prévision dans l’application, et la présenter comme une tendance plutôt qu’un prix cible.',
     ],
     links: [
       { label: 'Application en ligne', href: live },
