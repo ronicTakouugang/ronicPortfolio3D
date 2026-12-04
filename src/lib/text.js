@@ -13,7 +13,7 @@ export function typo(s, lang) {
     t = t.replace(/ ([;?!])/g, `${NNBSP}$1`)
     t = t.replace(/ :/g, `${NBSP}:`)
     t = t.replace(/« /g, `«${NBSP}`).replace(/ »/g, `${NBSP}»`)
-    t = t.replace(/(\d) (?=(?:€|Mo|Go|Ko|km\/h|km|min|h|s|M\+?|m²|ans)(?![\p{L}\d]))/gu, `$1${NBSP}`)
+    t = t.replace(/(\d) (?=(?:€|Mo|Go|Ko|km\/h|km|min|ms|h|s|M\+?|m²|ans)(?![\p{L}\d]))/gu, `$1${NBSP}`)
   } else {
     t = t.replace(/(\d) (?=(?:M\+?|K|MB|GB|KB|km\/h|km|min|h|s|ms|%|m²)(?![\p{L}\d]))/gu, `$1${NBSP}`)
   }
