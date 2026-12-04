@@ -22,7 +22,7 @@ export default {
       { id: 'finnhub', stage: 0, row: 1, label: 'Finnhub', sub: { en: 'quotes, news', fr: 'cotations, actualités' } },
       { id: 'tv', stage: 0, row: 3, label: 'TradingView', sub: { en: 'embedded widgets', fr: 'widgets intégrés' } },
       { id: 'predict', stage: 1, row: 0, label: '/predict', sub: { en: 'Prophet, cache 1 h', fr: 'Prophet, cache 1 h' } },
-      { id: 'sentiment', stage: 1, row: 1, label: '/sentiment', sub: { en: 'FinBERT, cache 6 h', fr: 'FinBERT, cache 6 h' } },
+      { id: 'sentiment', stage: 1, row: 1, label: '/sentiment', sub: { en: 'FinBERT, local only', fr: 'FinBERT, en local' } },
       { id: 'backtest', stage: 1, row: 2, label: '/backtest', sub: { en: 'SMA 20/50, cache 24 h', fr: 'SMA 20/50, cache 24 h' } },
       { id: 'gemini', stage: 2, row: 1, label: { en: 'Gemini signal', fr: 'signal Gemini' }, sub: { en: 'buy, sell or hold', fr: 'acheter, vendre, conserver' } },
       { id: 'next', stage: 3, row: 1, label: 'Next.js', sub: 'Server Actions' },
@@ -50,7 +50,7 @@ export default {
     },
     thumbAlt: 'Stockz backtest view: cumulative returns of a moving-average strategy and of buy-and-hold, as two lines.',
     lede:
-      'A market dashboard: a Next.js front end handles charts and watchlists, and a separate Python service does the numbers (Prophet forecasts, FinBERT news sentiment, moving-average backtests). Gemini turns them into a plain-English read.',
+      'A market dashboard: a Next.js front end handles charts and watchlists, and a separate Python service does the numbers (Prophet forecasts, moving-average backtests and FinBERT news sentiment, which runs locally only). Gemini turns them into a plain-English read.',
     context: [
       'Stockz is a full-stack market dashboard. TradingView widgets cover charts, heatmaps and financials; the project’s own work is the analysis service behind them, and the way the app handles users without accounts.',
     ],
@@ -82,7 +82,7 @@ export default {
       },
       {
         title: 'Say what doesn’t work yet',
-        body: 'The README lists the gaps: price alerts are stored but nothing sends them yet, and FinBERT falls back to a neutral “Model Offline” result when `transformers` and `torch` aren’t installed.',
+        body: 'The README lists the gaps: price alerts are stored but nothing sends them yet, and FinBERT falls back to a neutral “Model Offline” result when `transformers` and `torch` aren’t installed. The Render deployment doesn’t include them, so sentiment only runs locally.',
       },
     ],
     results: {
@@ -106,7 +106,7 @@ export default {
     },
     improve: [
       'Wire price alerts to a scheduled check, so they actually send.',
-      'Pin `transformers` and `torch`, so sentiment runs on a fresh install.',
+      'Serve FinBERT from a free Hugging Face Space that the Render service calls, so sentiment runs online too.',
       'Compare every forecast against simple baselines (last close, moving average) inside the service, so each model change is scored the same way.',
       'Try other models, from ARIMA to gradient boosting on returns, and keep one only if it beats the baseline.',
       'Show the back-test error next to each forecast in the app, and present it as a trend rather than a price target.',
@@ -128,7 +128,7 @@ export default {
     },
     thumbAlt: 'Vue backtest de Stockz : rendements cumulés d’une stratégie de moyennes mobiles et du buy-and-hold, en deux courbes.',
     lede:
-      'Un tableau de bord boursier : un front Next.js gère les graphiques et les listes de suivi, et un service Python séparé fait les calculs (prévisions Prophet, sentiment des actualités avec FinBERT, backtests sur moyennes mobiles). Gemini en tire une lecture en langage clair.',
+      'Un tableau de bord boursier : un front Next.js gère les graphiques et les listes de suivi, et un service Python séparé fait les calculs (prévisions Prophet, backtests sur moyennes mobiles et sentiment des actualités avec FinBERT, qui ne tourne qu’en local). Gemini en tire une lecture en langage clair.',
     context: [
       'Stockz est un tableau de bord boursier full-stack. Les widgets TradingView couvrent graphiques, heatmaps et données financières ; le travail propre au projet, c’est le service d’analyse derrière, et la gestion des utilisateurs sans compte.',
     ],
@@ -160,7 +160,7 @@ export default {
       },
       {
         title: 'Dire ce qui ne marche pas encore',
-        body: 'Le README liste les manques : les alertes de prix sont enregistrées mais rien ne les envoie encore, et FinBERT renvoie un résultat neutre « Model Offline » quand `transformers` et `torch` ne sont pas installés.',
+        body: 'Le README liste les manques : les alertes de prix sont enregistrées mais rien ne les envoie encore, et FinBERT renvoie un résultat neutre « Model Offline » quand `transformers` et `torch` ne sont pas installés. Le déploiement sur Render ne les inclut pas : le sentiment ne tourne donc qu’en local.',
       },
     ],
     results: {
@@ -184,7 +184,7 @@ export default {
     },
     improve: [
       'Brancher les alertes de prix sur une vérification planifiée, pour qu’elles partent vraiment.',
-      'Épingler `transformers` et `torch`, pour que le sentiment tourne sur une installation neuve.',
+      'Servir FinBERT depuis un Space Hugging Face gratuit, appelé par le service sur Render, pour que le sentiment tourne aussi en ligne.',
       'Comparer chaque prévision à des références simples (dernier cours, moyenne mobile) dans le service lui-même, pour évaluer chaque changement de modèle de la même façon.',
       'Essayer d’autres modèles, d’ARIMA au gradient boosting sur les rendements, et n’en garder un que s’il bat la référence.',
       'Afficher l’erreur mesurée à côté de chaque prévision dans l’application, et la présenter comme une tendance plutôt qu’un prix cible.',

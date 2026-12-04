@@ -1,6 +1,6 @@
 # Portfolio redesign
 
-Report, 3 December 2026. Updated the same day with your photo, screenshots for the other projects, and the TODOs that could be filled without numbers only you have: see "Content round" below. Updated on 4 December with measured results for Stockz and ShopWise: see "Measurement round". Branch `refonte`: built, tested and pushed, and its preview deployment builds. Merging it into `main` puts it in production.
+Report, 3 December 2026. Updated the same day with your photo, screenshots for the other projects, and the TODOs that could be filled without numbers only you have: see "Content round" below. Updated on 4 December with measured results for Stockz and ShopWise, then with the Stockz sentiment copy and ShopWise's new database: see "Measurement round". Branch `refonte`: built, tested and pushed, and its preview deployment builds. Merging it into `main` puts it in production.
 
 The old site was a client-rendered React app: eight WebGL canvases and 4 MB of 3D models on the home page, an empty HTML shell for search engines, five placeholder projects. The new one is a set of static pages in French and English, generated from the content in `src/content/`, with one canvas that draws real data: Milan's 10,000 telecom zones and the days your anomaly detector flagged.
 
@@ -118,6 +118,7 @@ All of these ran again after the content round below, on the build that includes
 - *Stockz.* Prophet's 30-day forecast, back-tested with `cross_validation` on Apple, Microsoft, Alphabet, Amazon and Tesla (12 cutoffs each, December 2025 to November 2026): 8.1% MAPE, against 4.6% for repeating the last close. Its 95% intervals held the real close 52% of the time. The case study reports this as a finding: the forecast reads as a trend indicator, not a price prediction. The card shows the cache: 22 ms for a cached analysis, against 1.3 s uncached (medians, with the service running locally). "What I'd improve" now follows from the back-test: baselines inside the service, other models, the error shown in the app.
 - *ShopWise.* A 3.6 s median over ten uncached searches run locally (all five retailers answered eight of them), and 12.5 s on Render's free tier. The product count was dropped: a local run only counts what its own test searches stored.
 - *ShopWise's live link is hidden.* The demo's Render Postgres expired (Render deletes free databases 30 days after creation, after a 14-day grace period), so favourites, price history and alerts fail. Search still works. Setting `showLive` to `true` in `src/content/work/shopwise.js` brings back the link, the "Live" status and that result once the demo runs on a new database.
+- *Stockz sentiment.* FinBERT doesn't run on Render, where `transformers` and `torch` aren't installed, and you chose not to pay for an inference API. The case study now says sentiment runs locally only: in the lede, in the `/sentiment` box of the diagram and in "Say what doesn't work yet". "What I'd improve" suggests serving FinBERT from a free Hugging Face Space.
 - *Fixed on the way.* French text had no no-break space between a number and "ms".
 - Checks run again on this build: lint, the production build, the 13 pages at 375 and 1280 px (status, one h1, no horizontal scrolling, console, islands hydrated), and 320 px on both home pages and the Stockz and ShopWise case studies.
 
@@ -161,6 +162,7 @@ You asked me to fill what I could. These no longer carry a TODO, so production s
 | The About bio, three paragraphs in your voice | `src/content/site.js:159` (`:381`) |
 | Job market: "~181" work-study offers, your figure. The repository can't recompute it, so check it against your warehouse. | `src/content/work/job-market.js:100` (`:178`) |
 | "What I'd improve" for Milan, the job market and ShopWise | `src/content/work/milan.js:121` (`:210`); `job-market.js:110` (`:188`); `shopwise.js:111` (`:180`) |
+| Stockz: the "What I'd improve" item about a free Hugging Face Space for FinBERT | `src/content/work/stockz.js:109` (`:187`) |
 | Train punctuality: "the results are still to come" | `src/content/work/toit-et-trajet.js:168` (`:299`) |
 | Each project's year, taken from its repository's commit dates | the `year` of each file in `src/content/work/` |
 | The LinkedIn link: open it once, since LinkedIn refuses automated checks | `src/content/site.js:13` |
@@ -170,7 +172,7 @@ You asked me to fill what I could. These no longer carry a TODO, so production s
 - **Lighthouse on the deployed site.** Preview deployments need a Vercel login and `refonte` isn't in production, so the "after" numbers come from the production build served locally. Run PageSpeed Insights on the real URL after merging. Vercel serves Brotli, so transfers will be a little smaller than measured here.
 - **The CV PDFs.** Yours to supply, as agreed. They're in your working copy, left out of my commits.
 - **The ShopWise demo's database.** It needs a new free Postgres that doesn't expire, and an account only you can create. Until then, its live link stays hidden.
-- **FinBERT on Render.** The Stockz service on Render doesn't install `transformers` or `torch`, so its sentiment always answers "Model Offline", while the case study lists FinBERT. Waiting on your choice: say so in the copy, or call FinBERT through the Hugging Face API.
+- **FinBERT online.** The case study now says sentiment runs locally only. A free Hugging Face Space could serve it online; not started.
 - **The `bench` branches.** Stockz and ShopWise each have their measurement scripts on a branch named `bench`, not merged.
 - **A screenshot of the diabetes app itself.** The project has no live demo, and running its Streamlit client locally takes about 150 MB of packages, so its GitHub README stands in for now. Once the app runs somewhere, point its entry in `scripts/assets/make-shots.mjs` at it and run `node scripts/assets/make-shots.mjs diabetes`.
 - **A real message through the form.** None was sent, as you asked: every test intercepted the EmailJS call and used dummy keys. Send yourself one test message after the production deploy.
