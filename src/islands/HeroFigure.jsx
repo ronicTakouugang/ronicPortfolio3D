@@ -9,6 +9,7 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import { Icon } from '../components/Icon.jsx'
 import { Timeline } from '../components/Timeline.jsx'
 import { counts } from '../data/milan.js'
+import { ordinals } from '../lib/ordinals.jsx'
 
 const LAST = counts.length - 1
 const STEP = 110 // ms per day: 52 days in under six seconds
@@ -19,16 +20,16 @@ const clamp = (d) => Math.max(0, Math.min(LAST, d))
 const fill = (template, day) => template.replace('{date}', day.date).replace('{count}', day.count)
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function Readout({ template, day }) {
+function Readout({ template, day, lang }) {
   return template.split(/(\{date\}|\{count\})/).map((part, i) => {
-    if (part === '{date}') return <span key={i}>{day.date}</span>
+    if (part === '{date}') return <span key={i}>{ordinals(day.date, lang)}</span>
     if (part === '{count}') return <b key={i}>{day.count}</b>
     return <Fragment key={i}>{part}</Fragment>
   })
 }
 
 // days: [{ date, count, form }] with date and count formatted on the server, form 'one' or 'other'.
-export default function HeroFigure({ labels, days, howHref, poster }) {
+export default function HeroFigure({ labels, days, howHref, poster, lang }) {
   const [shown, setShown] = useState(LAST)
   const [committed, setCommitted] = useState(LAST)
   const [hovered, setHovered] = useState(-1)
@@ -276,10 +277,11 @@ export default function HeroFigure({ labels, days, howHref, poster }) {
       </div>
       <div className="fig-text">
         <p className="fig-readout">
-          <Readout template={labels.dayLabel[days[shown].form]} day={days[shown]} />
+          <Readout template={labels.dayLabel[days[shown].form]} day={days[shown]} lang={lang} />
         </p>
         <Timeline
           labels={labels}
+          lang={lang}
           interactive
           selected={shown}
           hovered={hovered}

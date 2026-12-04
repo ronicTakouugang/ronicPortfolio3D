@@ -85,6 +85,7 @@ function figureProps(lang) {
   const last = dates.length - 1
   const xmas = dates.indexOf('2013-12-25')
   return {
+    lang,
     howHref: workPath(lang, findWork('milan-telecom-anomalies').slug),
     poster: POSTER,
     days: dates.map((iso, i) => ({
@@ -129,7 +130,7 @@ function Figure1({ lang }) {
         <HeroFigure {...props} />
       </Island>
       <figcaption className="fig-foot">
-        <p className="fig-detail mono">
+        <p className="fig-detail">
           <Inline text={f.detail} lang={lang} />
         </p>
         <MilanTable

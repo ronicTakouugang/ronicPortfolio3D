@@ -428,7 +428,9 @@ mark.todo {
 .swatch--flag { background: var(--accent); }
 .swatch--col { background: linear-gradient(90deg, #8F9196 50%, #C4C5C3 50%); }
 .fig-legend .north { margin-left: auto; color: var(--text-3); }
-.fig-detail { color: var(--text-2); max-width: 75ch; }
+.fig-detail { font-size: var(--step-0); line-height: 1.55; color: var(--text-2); max-width: 75ch; }
+/* French ordinals (1er, 2e): raised without opening up the line. */
+sup.ord { position: relative; top: -0.42em; vertical-align: baseline; font-size: 0.72em; line-height: 0; margin-left: 0.03em; }
 
 /* Disclosures: the data behind a chart, the diagram as text. */
 .data-toggle summary, .diagram-text summary {

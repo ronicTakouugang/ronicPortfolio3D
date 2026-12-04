@@ -2,6 +2,7 @@
 // gap for 11 to 20 December, which is missing from the export. Static in the Milan case study; in
 // Fig. 1 the strip is a slider (the HeroFigure island passes sliderProps and the selected day).
 import { dates, counts } from '../data/milan.js'
+import { ordinals } from '../lib/ordinals.jsx'
 
 const DAY = 86400000
 const slots = []
@@ -19,7 +20,7 @@ const pct = (n, digits) => `${n.toFixed(digits)}%`
 const LAST = dates.length - 1
 
 // labels: ticks { nov, dec, jan }, missing, janNote and xmasNote (preformatted on the server).
-export function Timeline({ labels, interactive = false, selected = LAST, hovered = -1, sliderProps, domRef }) {
+export function Timeline({ labels, lang, interactive = false, selected = LAST, hovered = -1, sliderProps, domRef }) {
   const bars = []
   let gapDone = false
   for (const s of slots) {
@@ -58,7 +59,7 @@ export function Timeline({ labels, interactive = false, selected = LAST, hovered
       {...(interactive ? sliderProps : { 'aria-hidden': true })}
     >
       <span className="tl-note tl-note--jan" aria-hidden="true">
-        {labels.janNote}
+        {ordinals(labels.janNote, lang)}
       </span>
       <div className="tl-plot" aria-hidden="true">
         {bars}
@@ -66,13 +67,13 @@ export function Timeline({ labels, interactive = false, selected = LAST, hovered
           className="tl-note tl-note--xmas"
           style={{ left: pct(((xmasSlot + 1) / slots.length) * 100, 2), top: pct((1 - xmas / max) * 100, 1) }}
         >
-          {labels.xmasNote}
+          {ordinals(labels.xmasNote, lang)}
         </span>
       </div>
       <div className="tl-axis mono" aria-hidden="true">
         {ticks.map(([i, label], n) => (
           <span key={label} style={{ left: n === ticks.length - 1 ? '100%' : pct(slotLeft(i) - 0.8, 2) }}>
-            {label}
+            {ordinals(label, lang)}
           </span>
         ))}
       </div>

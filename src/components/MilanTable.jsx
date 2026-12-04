@@ -1,6 +1,7 @@
 // The numbers behind the Fig. 1 timeline: one row per exported day.
 import { dates, counts } from '../data/milan.js'
 import { fmtDate, fmtNum } from '../lib/text.js'
+import { ordinals } from '../lib/ordinals.jsx'
 
 export function MilanTable({ lang, toggle, caption, head, className = '' }) {
   return (
@@ -20,7 +21,7 @@ export function MilanTable({ lang, toggle, caption, head, className = '' }) {
           <tbody>
             {dates.map((iso, i) => (
               <tr key={iso}>
-                <th scope="row">{fmtDate(iso, lang, { day: 'numeric', month: 'short', year: 'numeric' })}</th>
+                <th scope="row">{ordinals(fmtDate(iso, lang, { day: 'numeric', month: 'short', year: 'numeric' }), lang)}</th>
                 <td className="num">{fmtNum(counts[i], lang)}</td>
               </tr>
             ))}

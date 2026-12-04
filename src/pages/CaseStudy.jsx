@@ -67,7 +67,7 @@ function MilanChart({ lang, caption, figNo }) {
   return (
     <figure className="fig">
       <div className="fig-frame fig-frame--chart">
-        <Timeline labels={labels} />
+        <Timeline labels={labels} lang={lang} />
       </div>
       <figcaption>
         <span className="fig-n">
