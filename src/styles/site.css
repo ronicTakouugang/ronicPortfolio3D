@@ -312,12 +312,8 @@ mark.todo {
 .hero-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin-left: var(--s-3); }
 .hero-links a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--text-2); font-size: var(--step-0); font-weight: 500; }
 .hero-links a:hover { color: var(--text); }
-.hero-cv { margin-top: var(--s-5); }
-.hero-cv-label { color: var(--text-3); margin-bottom: var(--s-2); }
-.cv-buttons { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 @media (max-width: 599.98px) {
-  .hero-ctas .btn, .cv-buttons li { flex: 1 1 100%; }
-  .cv-buttons .btn { width: 100%; }
+  .hero-ctas .btn { flex: 1 1 100%; }
   .hero-links { margin-left: 0; }
 }
 .proof { grid-column: 1 / -1; border-top: var(--hairline) solid var(--text); }

@@ -64,7 +64,6 @@ export const site = {
         { value: '8,679', label: 'job ads from 3 APIs' },
       ],
       primaryCta: 'See selected work',
-      cvGroup: 'Download my CV (PDF)',
       figure: {
         number: 'Fig. 1',
         headline:
@@ -286,7 +285,6 @@ export const site = {
         { value: '8 679', label: 'offres d’emploi issues de 3 API' },
       ],
       primaryCta: 'Voir les projets',
-      cvGroup: 'Télécharger mon CV (PDF)',
       figure: {
         number: 'Fig. 1',
         headline:

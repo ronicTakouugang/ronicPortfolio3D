@@ -21,7 +21,6 @@ import { fmtDate, fmtNum, hasContent, plural, typo, visible } from '../lib/text.
 function Hero({ lang }) {
   const s = site[lang]
   const h = s.hero
-  const cv = cvFiles(lang)
   return (
     <section className="hero" aria-labelledby="hero-name">
       <div className="wrap">
@@ -57,22 +56,6 @@ function Hero({ lang }) {
                 </li>
               </ul>
             </div>
-            {cv.length > 0 && (
-              <div className="hero-cv">
-                <p className="hero-cv-label mono" id="hero-cv-label">
-                  {h.cvGroup}
-                </p>
-                <ul className="cv-buttons" role="list" aria-labelledby="hero-cv-label">
-                  {cv.map((file) => (
-                    <li key={file.href}>
-                      <Button href={file.href} variant="secondary" icon="down" iconFirst type="application/pdf">
-                        {file.label}
-                      </Button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
           <div className="proof">
             <p className="proof-title mono" id="proof-title">
