@@ -1,6 +1,6 @@
 # Portfolio redesign
 
-Report, 3 December 2026. Updated the same day with your photo, screenshots for the other projects, and the TODOs that could be filled without numbers only you have: see "Content round" below. Updated on 4 December with measured results for Stockz and ShopWise, then with the Stockz sentiment copy, ShopWise's new database, your CVs and your experience outcomes: see "Measurement round". Branch `refonte` was merged into `main` on 4 December: this is now the site in production.
+Report, 3 December 2026. Updated the same day with your photo, screenshots for the other projects, and the TODOs that could be filled without numbers only you have: see "Content round" below. Updated on 4 December with measured results for Stockz and ShopWise, then with the Stockz sentiment copy, ShopWise's new database, your CVs and your experience outcomes: see "Measurement round". Branch `refonte` was merged into `main` on 4 December: this is now the site in production. A review round followed on `refonte`, not merged yet: see "Review round".
 
 The old site was a client-rendered React app: eight WebGL canvases and 4 MB of 3D models on the home page, an empty HTML shell for search engines, five placeholder projects. The new one is a set of static pages in French and English, generated from the content in `src/content/`, with one canvas that draws real data: Milan's 10,000 telecom zones and the days your anomaly detector flagged.
 
@@ -138,9 +138,38 @@ All of these ran again after the content round below, on the build that includes
 - *LinkedIn.* The profile link led nowhere. It now uses the address you sent, everywhere the site links your profile: under your name on the home page, in the contact section, and in the `sameAs` of the structured data. Your four CVs still link the old address: fix it in their LaTeX source, then replace the PDFs in `public/cv/`.
 - Checks run again on this build: lint, the production build, the 13 pages at 375 and 1280 px (status, one h1, no horizontal scrolling, console, islands hydrated), and 320 px on both home pages and the Stockz and ShopWise case studies.
 
+**Review round, 4 December.** Your review list, point by point. It's on `refonte` and not merged: production shows the version above until you say so.
+
+- *Fig. 1 in the hero.* The map left the band under the hero for the hero's right column, on a white panel: the still image is flattened on white, and the live canvas clears to transparent. The figure's title stays before the map in the code, for screen readers, and shows under it. The map now sits at 267–524 px at 1280 × 700 and at 267–564 px at 1536 × 700, all of it above the fold. Before, it started at 743 px at both sizes, below the fold. On a 375 × 812 phone it now starts at 807 px instead of 1,605 px, right under the first screen. "Recent volumes" became a small block under the buttons, with its two figures. On phones the panel runs edge to edge, like the old band.
+- *"240 M+ telecom records".* It came from the repository's README, 62 files of about 4 M rows each: an estimate, not a count, and the raw files aren't in the repository. The 52 daily files on this machine hold 267,107,637 rows. The figure can't be traced to the repository, so it's gone from the hero. The case study's "~4 M rows each" is low too (4.1 to 5.9 M per file). I left it as it is: tell me if you want it changed.
+- *Result figures.* The current ones are 22 ms against 1.3 s for Stockz's cache, and 3.6 s for a ShopWise search. They come from the scripts on the `bench` branches: for Stockz, 5 tickers with 10 cached calls each; for ShopWise, 10 uncached searches, eight of which all five retailers answered. The 15 ms, 1.2 s and 2.7 s were first, smaller runs: one run on 3 tickers, and searches where Amazon was blocked 4 times out of 5, so there was less to wait for. Cards and case studies show the current figures, in both languages.
+- *Live links, checked on 4 December.* Both work, so both stay. Stockz: the first backtest hung for over 2 minutes while Render's free service woke up; the retry answered in 3 s, and a forecast in 21 s. ShopWise: the server woke in 19 s, then a search took 11.6 s and returned 301 results. The stack now reads "FinBERT (local only)" on the card and in the case study. The structured data keeps the bare name.
+- *Project images.* One rule for all nine, written in `scripts/assets/make-thumbs.mjs` for the cards and in `make-shots.mjs` for the other projects: 16:10, a 1 px frame, held from the top left corner. An app is a 1280 × 800 capture of its main view, scaled down. A chart or a dashboard wider than 16:10 shows whole, fitted to the width on its own background. Milan's card now shows the New Year's Day profile of zone 1421, from the repository's report, instead of the 3D dashboard: the hero already shows the map. Stockz shows its whole backtest view instead of a zoom. The job-market dashboard shows whole, cut below its header, which still says 3,097. The diabetes project shows the dashboard of its Streamlit client, run locally from the repository, instead of the README. The featured card lost its 960 × 614 shape. The figures inside the case studies keep their own shapes: they're charts with captions, and cutting them to 16:10 would lose data.
+- *CV buttons.* Gone from the hero. The header and the contact section keep them.
+- *French typography.* "1er", "1re" and "2e" now raise their suffix wherever they show: running text, Fig. 1's readout, the timeline's labels, the data table. Attributes (`aria-label`, `aria-valuetext`) keep the plain form, which screen readers read as an ordinal. Fig. 1's caption is in the text font.
+- *Status line.* The text font at 15 px, darker, on a white chip with a border, instead of grey mono at 13 px. It stays on one line: below 720 px a short version takes over ("Stage chez Chaumet, mars–août 2027", "Intern at Chaumet, March–August 2027"), and below 360 px it drops to 13 px. Measured from 320 to 1536 px in both languages.
+- Checks on this build: lint and the production build, without warnings; the 13 pages at 375 and 1280 px (status, one h1, no horizontal scrolling, console, islands hydrated); no horizontal scrolling at 320 px; axe, with no violations on the 13 pages at 320, 375, 768, 1280 and 1920 px; the keyboard and form tests, with EmailJS intercepted and dummy keys; every tap target at least 44 × 44 px.
+
+Lighthouse on both home pages, before (`main`, the version in production) and after (`refonte`), both built and served locally, one right after the other for each page and form factor, medians of three runs:
+
+| Page | Mobile: perf / a11y / BP / SEO | LCP | TBT | Transfer | Desktop: perf / a11y / BP / SEO | LCP | TBT | Transfer |
+|---|---|---|---|---|---|---|---|---|
+| `/`, before | 100 / 100 / 100 / 100 | 0.8 s | 51 ms | 312 KB | 100 / 100 / 100 / 100 | 0.6 s | 0 ms | 402 KB |
+| `/`, after | 100 / 100 / 100 / 100 | 0.8 s | 54 ms | 348 KB | 100 / 100 / 100 / 100 | 0.6 s | 0 ms | 381 KB |
+| `/en/`, before | 100 / 100 / 100 / 100 | 0.8 s | 57 ms | 345 KB | 100 / 100 / 100 / 100 | 0.6 s | 0 ms | 402 KB |
+| `/en/`, after | 100 / 100 / 100 / 100 | 0.8 s | 60 ms | 347 KB | 100 / 100 / 100 / 100 | 0.6 s | 0 ms | 380 KB |
+
+Layout shift is 0.000 in every run, and Lighthouse's CPU benchmark stayed between 2,644 and 2,951 (plugged in). On a phone the French page now loads 348 KB instead of 312 KB, like the English one. After the first paint it also fetches the job-market card (27 KB), which now falls within the distance at which Chrome loads lazy images, and the map's renderer and data (19 KB), because the figure sits higher. The Milan card went from 23 to 13 KB. On desktop the narrower column takes the 640 px still image instead of the 960 px one, so both home pages load about 21 KB less.
+
 ## Screenshots
 
-`after/<width>/<page>.webp`: every page, full length, at 375, 768, 1280 and 1920 px. `compare/`: the old site and the new one side by side, in the same viewport.
+`review/`: the hero before and after the review round, at 1280 × 700 and 375 × 812 px, as the first screen shows it, and at 375 px from the top of the page [down to the end of Fig. 1](review/hero-375-to-fig1.webp). That last one uses a viewport as tall as the capture, not a full-page screenshot: Chrome's full-page captures sometimes catch the map as a blurred low-resolution tile, on both versions. Screenshots of the screen itself show it sharp, checked over 20 seconds and after scrolling away and back.
+
+![Hero at 1280 × 700 px, before and after the review round](review/hero-1280.webp)
+
+![Hero at 375 × 812 px, before and after the review round](review/hero-375.webp)
+
+`after/<width>/<page>.webp`: every page, full length, at 375, 768, 1280 and 1920 px. `compare/`: the old site and the new one side by side, in the same viewport. Both show the site as merged on 4 December, before the review round.
 
 ![Home at 1280 px, before and after](compare/hero-1280.webp)
 
@@ -167,11 +196,11 @@ You asked me to fill what I could. These no longer carry a TODO, so production s
 | What | Where |
 |---|---|
 | Job market: the dashboard caption says it comes from an earlier run of 3,097 ads | `src/content/work/job-market.js:107` (`:185`) |
-| Source du Pays: "Software engineer", February to June 2022, as your current site lists them | `src/content/site.js:142`, `:143` (`:364`, `:365`) |
-| The About bio, three paragraphs in your voice | `src/content/site.js:159` (`:381`) |
+| Source du Pays: "Software engineer", February to June 2022, as your current site lists them | `src/content/site.js:142`, `:143` (`:363`, `:364`) |
+| The About bio, three paragraphs in your voice | `src/content/site.js:159` (`:380`) |
 | Job market: "~181" work-study offers, your figure. The repository can't recompute it, so check it against your warehouse. | `src/content/work/job-market.js:100` (`:178`) |
 | "What I'd improve" for Milan, the job market and ShopWise | `src/content/work/milan.js:121` (`:210`); `job-market.js:110` (`:188`); `shopwise.js:111` (`:180`) |
-| Stockz: the "What I'd improve" item about a free Hugging Face Space for FinBERT | `src/content/work/stockz.js:109` (`:187`) |
+| Stockz: the "What I'd improve" item about a free Hugging Face Space for FinBERT | `src/content/work/stockz.js:110` (`:188`) |
 | Train punctuality: "the results are still to come" | `src/content/work/toit-et-trajet.js:168` (`:299`) |
 | Each project's year, taken from its repository's commit dates | the `year` of each file in `src/content/work/` |
 
@@ -181,7 +210,6 @@ You asked me to fill what I could. These no longer carry a TODO, so production s
 - **The Tableau dashboard.** It still shows an earlier run of 3,097 ads, and its caption now says so. Republish it from the 8,679-ad warehouse, then shorten the caption.
 - **FinBERT online.** The case study now says sentiment runs locally only. A free Hugging Face Space could serve it online; not started.
 - **The `bench` branches.** Stockz and ShopWise each have their measurement scripts on a branch named `bench`, not merged.
-- **A screenshot of the diabetes app itself.** The project has no live demo, and running its Streamlit client locally takes about 150 MB of packages, so its GitHub README stands in for now. Once the app runs somewhere, point its entry in `scripts/assets/make-shots.mjs` at it and run `node scripts/assets/make-shots.mjs diabetes`.
 - **A real message through the form.** None was sent, as you asked: every test intercepted the EmailJS call and used dummy keys. Send yourself one test message now that the site is in production.
 - **A live train punctuality chart.** The data sits in a local Postgres with no public endpoint (Phase 0), so the chapter shows the design and the decisions, without live numbers.
 - **Other projects left out.** Météo Analytics and the IARD data-quality pipeline have no public repository. Edu Chat's repository wasn't found; if its Streamlit app is still online, it counts as a live demo and can be added. The Real-time Transaction Scoring Engine is probably the CreditFraudPrediction work, which is listed. A public `SQL_data_warehouse` repository exists on your GitHub: add it to `src/content/others.js` if you want it listed.
