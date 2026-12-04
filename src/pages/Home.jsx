@@ -24,10 +24,13 @@ function Hero({ lang }) {
   return (
     <section className="hero" aria-labelledby="hero-name">
       <div className="wrap">
-        <p className="status mono">
+        <p className="status">
           <span className="dot" aria-hidden="true" />
-          <span>
+          <span className="status-text status-text--long">
             <Inline text={h.status} lang={lang} />
+          </span>
+          <span className="status-text status-text--short">
+            <Inline text={h.statusShort} lang={lang} />
           </span>
         </p>
         <h1 className="hero-name" id="hero-name">

@@ -53,6 +53,8 @@ export const site = {
 
     hero: {
       status: 'Incoming Data Client Analyst intern at Maison Chaumet, March–August 2027',
+      // Below 720 px, where the line above would wrap.
+      statusShort: 'Intern at Chaumet, March–August 2027',
       name: 'Ronic Takougang',
       role: 'Data engineer & analyst, Paris',
       value:
@@ -273,6 +275,7 @@ export const site = {
 
     hero: {
       status: 'Je rejoins Maison Chaumet de mars à août 2027, en stage de Data Client Analyst',
+      statusShort: 'Stage chez Chaumet, mars–août 2027',
       name: 'Ronic Takougang',
       role: 'Data engineer & data analyst, Paris',
       value:

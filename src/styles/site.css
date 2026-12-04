@@ -298,8 +298,22 @@ mark.todo {
 /* ---------- Hero ---------- */
 .hero { padding: var(--s-6) 0; }
 @media (min-width: 960px) { .hero { padding-bottom: 40px; } }
-.status { display: flex; align-items: baseline; gap: var(--s-3); color: var(--text-2); margin-bottom: var(--s-4); }
-.status .dot { width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--success); flex: none; transform: translateY(-1px); }
+/* The status: one line at every width. Below 720 px the short wording takes over (the French long
+   one needs 593 px), and below 360 px it drops to 13 px. */
+.status {
+  display: flex; width: fit-content; max-width: 100%; align-items: center; gap: var(--s-2);
+  margin-bottom: var(--s-4); padding: 5px var(--s-3); white-space: nowrap;
+  font: 500 var(--step-0)/1.35 var(--font-text); color: var(--text);
+  background: var(--surface); border: var(--hairline) solid var(--line); border-radius: var(--radius);
+}
+.status .dot { width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--success); flex: none; }
+.status-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.status-text--short { display: none; }
+@media (max-width: 719.98px) {
+  .status-text--long { display: none; }
+  .status-text--short { display: block; }
+}
+@media (max-width: 359.98px) { .status { padding-inline: 10px; font-size: var(--step--1); } }
 .hero-name {
   font-family: var(--font-display); font-variation-settings: "wdth" var(--wdth-display); font-weight: 760;
   font-size: min(var(--step-7), max(11.5vh, 3rem)); line-height: 0.9; letter-spacing: -0.035em; margin-left: -0.04em;
