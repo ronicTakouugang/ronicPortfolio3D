@@ -1,6 +1,6 @@
 # Portfolio redesign
 
-Report, 3 December 2026. Updated the same day with your photo, screenshots for the other projects, and the TODOs that could be filled without numbers only you have: see "Content round" below. Updated on 4 December with measured results for Stockz and ShopWise, then with the Stockz sentiment copy and ShopWise's new database: see "Measurement round". Branch `refonte`: built, tested and pushed, and its preview deployment builds. Merging it into `main` puts it in production.
+Report, 3 December 2026. Updated the same day with your photo, screenshots for the other projects, and the TODOs that could be filled without numbers only you have: see "Content round" below. Updated on 4 December with measured results for Stockz and ShopWise, then with the Stockz sentiment copy, ShopWise's new database, your CVs and your experience outcomes: see "Measurement round". Branch `refonte`: built, tested and pushed, and its preview deployment builds. Merging it into `main` puts it in production.
 
 The old site was a client-rendered React app: eight WebGL canvases and 4 MB of 3D models on the home page, an empty HTML shell for search engines, five placeholder projects. The new one is a set of static pages in French and English, generated from the content in `src/content/`, with one canvas that draws real data: Milan's 10,000 telecom zones and the days your anomaly detector flagged.
 
@@ -120,6 +120,8 @@ All of these ran again after the content round below, on the build that includes
 - *ShopWise's live link is hidden.* The demo's Render Postgres expired (Render's free databases expire 30 days after creation and are deleted 14 days later), so favourites, price history and alerts fail; search still works. The demo is moving to Neon's free plan, which doesn't expire. ShopWise's `main` now leaves the database out of the Render blueprint, takes `DATABASE_URL` by hand, and tests a pooled connection that sat idle for over a minute before reusing it, because Neon closes connections when it pauses. On your Neon database, the server code created its 11 tables, and a connection left idle for 8 minutes was found closed and replaced; the next query took 1.7 s. The case study now says the database is on Neon. Once the demo runs on it, set `showLive` to `true` in `src/content/work/shopwise.js` to bring back the link, the "Live" status and that result.
 - *Stockz sentiment.* FinBERT doesn't run on Render, where `transformers` and `torch` aren't installed, and you chose not to pay for an inference API. The case study now says sentiment runs locally only: in the lede, in the `/sentiment` box of the diagram and in "Say what doesn't work yet". "What I'd improve" suggests serving FinBERT from a free Hugging Face Space.
 - *Fixed on the way.* French text had no no-break space between a number and "ms".
+- *CVs.* Your four PDFs are checked: their figures match the site's (Milan, the job market, Toit & Trajet). Once they're committed, every page links them from the header: the French pages to the `_FR` files, the English pages to the others.
+- *Experience and the last TODOs.* The outcomes you sent are in the experience section, in both languages. The job-market dashboard caption now says the dashboard comes from an earlier run of 3,097 ads. No TODO(Ronic) is left.
 - Checks run again on this build: lint, the production build, the 13 pages at 375 and 1280 px (status, one h1, no horizontal scrolling, console, islands hydrated), and 320 px on both home pages and the Stockz and ShopWise case studies.
 
 ## Screenshots
@@ -134,23 +136,16 @@ All of these ran again after the content round below, on the build that includes
 
 Also in `compare/`: the home page at [768](compare/hero-768.webp) and [1920 px](compare/hero-1920.webp), the work section at [375 px](compare/work-375.webp), experience at [1280 px](compare/experience-1280.webp), contact at [375](compare/contact-375.webp) and [1280 px](compare/contact-1280.webp), and the 404 page at [1280 px](compare/not-found-1280.webp).
 
-## Still to write: every TODO(Ronic), by priority
+## Still to write
 
-Preview builds show these as marks in the page. Production builds leave them out, along with anything that would be empty without them. `npm run todos` prints them with current line numbers. French lines are in brackets. 15 are left, and each needs a file or a number only you have.
+No TODO(Ronic) is left: `npm run todos` finds none. If a new one is added, preview builds show it as a mark in the page and production builds leave it out. French lines are in brackets below.
 
-**1. Before you share the site**
+**Before you share the site**
 
 | What | Where |
 |---|---|
-| Add the four CV PDFs to `public/cv/`: `CV_Ronic_Takougang_Data_Analyst.pdf`, `CV_Ronic_Takougang_Data_Engineer.pdf` and the same two names ending in `_FR`. They're in your working copy with these names; they ship once you commit them. Then remove the TODO. | `src/content/site.js:24` |
-| Job market: the Tableau Public dashboard still shows the 3,097-ad run. Republish it from the 8,679-ad warehouse. | `src/content/work/job-market.js:107` (`:185`) |
+| Commit the four CV PDFs. They're in your working copy and checked, and every page links them once they're in the repository. | `public/cv/` |
 | Read through what I filled in by inference, in the table below. | |
-
-**2. Proof that makes the site stronger**
-
-| What | Where |
-|---|---|
-| Outcomes for the experience bullets: Financial House (warehouse, ETL, chatbot), Win Technology (scrapers, migration), Source du Pays (faster SQL) | `src/content/site.js:124` to `:126`, `:135`, `:137`, `:147` (`:346` to `:348`, `:357`, `:359`, `:369`) |
 
 **Filled in by inference: check these**
 
@@ -158,6 +153,8 @@ You asked me to fill what I could. These no longer carry a TODO, so production s
 
 | What | Where |
 |---|---|
+| The experience outcomes, worded from your notes. Check the ETL sources, the chatbot figure and the scraping volume in particular. | `src/content/site.js:124` to `:126`, `:135`, `:137`, `:147` (`:346` to `:348`, `:357`, `:359`, `:369`) |
+| Job market: the dashboard caption says it comes from an earlier run of 3,097 ads | `src/content/work/job-market.js:107` (`:185`) |
 | Source du Pays: "Software engineer", February to June 2022, as your current site lists them | `src/content/site.js:142`, `:143` (`:364`, `:365`) |
 | The About bio, three paragraphs in your voice | `src/content/site.js:159` (`:381`) |
 | Job market: "~181" work-study offers, your figure. The repository can't recompute it, so check it against your warehouse. | `src/content/work/job-market.js:100` (`:178`) |
@@ -170,8 +167,8 @@ You asked me to fill what I could. These no longer carry a TODO, so production s
 ## Not done, and why
 
 - **Lighthouse on the deployed site.** Preview deployments need a Vercel login and `refonte` isn't in production, so the "after" numbers come from the production build served locally. Run PageSpeed Insights on the real URL after merging. Vercel serves Brotli, so transfers will be a little smaller than measured here.
-- **The CV PDFs.** Yours to supply, as agreed. They're in your working copy, left out of my commits.
-- **The ShopWise demo's database.** Two steps, on accounts only you can open. Put the Neon project in the Render service's region: Render's default is Oregon, and the project you created is in N. Virginia, so every query would cross the US. Then paste its connection string into `DATABASE_URL` on Render's `shopwise-server`; the server creates its tables when it starts. Until then, the live link stays hidden.
+- **The ShopWise demo's database.** The Neon project is now in Oregon, next to the Render service, and its tables are created. One step is left, on an account only you can open: paste its connection string into `DATABASE_URL` on Render's `shopwise-server`. Until then, the live link stays hidden.
+- **The Tableau dashboard.** It still shows an earlier run of 3,097 ads, and its caption now says so. Republish it from the 8,679-ad warehouse, then shorten the caption.
 - **FinBERT online.** The case study now says sentiment runs locally only. A free Hugging Face Space could serve it online; not started.
 - **The `bench` branches.** Stockz and ShopWise each have their measurement scripts on a branch named `bench`, not merged.
 - **A screenshot of the diabetes app itself.** The project has no live demo, and running its Streamlit client locally takes about 150 MB of packages, so its GitHub README stands in for now. Once the app runs somewhere, point its entry in `scripts/assets/make-shots.mjs` at it and run `node scripts/assets/make-shots.mjs diabetes`.

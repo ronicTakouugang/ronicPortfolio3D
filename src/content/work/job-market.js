@@ -104,7 +104,7 @@ export default {
       figure: {
         alt: 'Tableau dashboard: the ten most requested technical skills, a heatmap of skills by job category and a map of job ads across France.',
         caption:
-          'The Tableau Public dashboard. [TODO(Ronic): it still shows the earlier 3,097-ad run; republish it from the 8,679-ad warehouse]',
+          'The Tableau Public dashboard, from an earlier run of the pipeline (3,097 ads).',
       },
     },
     improve: [
@@ -182,7 +182,7 @@ export default {
       figure: {
         alt: 'Tableau de bord Tableau : les dix compétences techniques les plus demandées, une heatmap des compétences par catégorie de poste et une carte des offres en France.',
         caption:
-          'Le tableau de bord sur Tableau Public. [TODO(Ronic): il affiche encore l’ancien passage à 3 097 offres ; le republier depuis l’entrepôt à 8 679 offres]',
+          'Le tableau de bord sur Tableau Public, issu d’un passage précédent du pipeline (3 097 offres).',
       },
     },
     improve: [
