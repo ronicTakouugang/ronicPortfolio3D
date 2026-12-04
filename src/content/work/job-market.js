@@ -48,7 +48,7 @@ export default {
       text: 'job ads after deduplication, from APEC, Adzuna and France Travail, checked for about 45 technical skills.',
     },
     thumbAlt:
-      'Tableau dashboard: the soft skills and experience levels asked for, the ten most requested technical skills, a heatmap of skills by job category and a map of job ads across France.',
+      'Tableau dashboard: the ten most requested technical skills, a heatmap of skills by job category and a map of job ads across France.',
     lede:
       'A medallion ETL (bronze, silver, gold) that collects data job ads from three official APIs, cleans and enriches them, and loads a star schema that Tableau reads directly.',
     context: [
@@ -126,7 +126,7 @@ export default {
       text: 'offres après dédoublonnage, issues de l’APEC, d’Adzuna et de France Travail, passées au crible d’environ 45 compétences techniques.',
     },
     thumbAlt:
-      'Tableau de bord Tableau : les soft skills et niveaux d’expérience demandés, les dix compétences techniques les plus demandées, une heatmap des compétences par catégorie de poste et une carte des offres en France.',
+      'Tableau de bord Tableau : les dix compétences techniques les plus demandées, une heatmap des compétences par catégorie de poste et une carte des offres en France.',
     lede:
       'Un ETL médaillon (bronze, silver, gold) qui collecte des offres d’emploi data via trois API officielles, les nettoie, les enrichit et charge un schéma en étoile que Tableau lit directement.',
     context: [

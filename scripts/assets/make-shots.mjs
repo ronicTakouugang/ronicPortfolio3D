@@ -1,7 +1,8 @@
 // Screenshots of the "other projects": the two Hugging Face Spaces, the diabetes project's Streamlit
 // client and the static image Tableau Public publishes for the sales dashboard. Each becomes a 16:10
 // picture at 320 and 640 px, in AVIF and WebP (public/images/others/<id>-<width>.<ext>), cut from the
-// top of a 1280 × 800 capture: the same rule as the project cards (make-thumbs.mjs).
+// top of a 1280 × 800 capture. They are small, so they show the whole view, without the mat of the
+// project cards (make-thumbs.mjs).
 // Run by hand: node scripts/assets/make-shots.mjs [id ...]   (see browser.mjs for the extra packages)
 // Spaces sleep when nobody visits them: the script wakes them and waits until they answer.
 // The diabetes project has no public deployment: start its client from a clone of the repository

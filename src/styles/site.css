@@ -465,8 +465,9 @@ details[open] > summary::before { content: "\2212"; }
 .work-list { display: grid; gap: var(--s-8) var(--gutter); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 720px) { .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .card { position: relative; display: flex; flex-direction: column; }
-/* Project pictures, the cards' and the other projects' alike: 16:10, a 1 px rule, held from the top
-   left corner (scripts/assets/make-thumbs.mjs and make-shots.mjs make them to that shape). */
+/* Project pictures, the cards' and the other projects' alike: 16:10 in a 1 px rule, held from the top
+   left corner. scripts/assets/make-thumbs.mjs sets each card's crop on a mat; make-shots.mjs cuts the
+   other projects' from the top of the page. */
 .card-thumb, .other-shot { display: block; margin: 0; border: var(--hairline) solid var(--line); background: var(--surface); overflow: hidden; }
 .card-thumb img, .other-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
 .card-thumb { transition: border-color var(--dur-2) var(--ease); }
