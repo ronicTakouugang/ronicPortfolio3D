@@ -6,7 +6,7 @@ import { Icon } from './Icon.jsx'
 import { Picture, Tags } from './Layout.jsx'
 import { Inline } from '../lib/inline.jsx'
 import { workPath } from '../lib/routes.js'
-import { stackLabel, typo } from '../lib/text.js'
+import { loc, stackLabel, typo } from '../lib/text.js'
 
 const fileName = (file) => file.replace(/\.\w+$/, '')
 
@@ -16,7 +16,8 @@ export function ProjectCard({ project: p, lang, featured = false }) {
   const href = workPath(lang, p.slug)
   const links = [
     p.links.code && [p.links.code, w.code],
-    p.links.live && [p.links.live, w.live],
+    // liveNote: a warning next to the app link, such as a slow first search on a free host.
+    p.links.live && [p.links.live, p.links.liveNote ? `${w.live} (${loc(p.links.liveNote, lang)})` : w.live],
     p.links.dashboard && [p.links.dashboard, w.dashboard],
   ].filter(Boolean)
   return (
@@ -63,7 +64,7 @@ export function ProjectCard({ project: p, lang, featured = false }) {
               {links.map(([url, label]) => (
                 <li key={url}>
                   <A href={url} lang={lang}>
-                    {label}
+                    {typo(label, lang)}
                   </A>
                 </li>
               ))}

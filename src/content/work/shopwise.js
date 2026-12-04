@@ -7,13 +7,17 @@ const live = 'https://shopwise-client.onrender.com/'
 // The live demo's link, its "Live" status and the result that points to it. The demo runs on a free
 // Neon database since its Render Postgres expired; set this to false to hide them if it goes down.
 const showLive = true
+// Render’s free tier puts the server to sleep after 15 minutes without traffic. Measured on 4 December
+// 2026: waking it took 19 s and 15.5 s, then the first search 11.6 s and 13.2 s. The page itself opens at
+// once, so the warning is about the first search.
+const liveNote = { en: 'first search ~30 s', fr: 'première recherche ~30 s' }
 
 export default {
   slug: 'shopwise',
   year: '2026',
   stack: ['Angular 19', 'Flask', 'curl_cffi', 'PostgreSQL', 'APScheduler', 'Docker', 'GitHub Actions'],
   thumb: { file: 'shopwise.webp', width: 960, height: 600 },
-  links: showLive ? { code: repo, live } : { code: repo },
+  links: showLive ? { code: repo, live, liveNote } : { code: repo },
 
   lineage: {
     stages: {
@@ -97,7 +101,7 @@ export default {
     results: {
       items: [
         { figure: '5', text: 'retailers per search: Amazon, E.Leclerc, Auchan, Materiel.net and Glotelho.' },
-        ...(showLive ? [{ figure: 'Live', text: 'at shopwise-client.onrender.com.' }] : []),
+        ...(showLive ? [{ figure: 'Live', text: 'at shopwise-client.onrender.com. On Render’s free tier the server sleeps after 15 minutes without a visit, so the first search then takes about 30 s while it wakes up.' }] : []),
         {
           figure: '3.6 s',
           text: 'median time over ten uncached searches on my machine, each sent to the five retailers in parallel (all five answered eight of them). Repeated within 10 minutes, a search comes back from the cache in 0.04 s. On Render’s free tier, the same ten searches took 12.5 s (median).',
@@ -112,7 +116,7 @@ export default {
       'Watch the scrapers: one test search per retailer each day, which fails loudly when a site changes its layout instead of quietly returning fewer results.',
       'Move the price checks out of the web process into a separate worker, so alerts keep running when the web service restarts.',
     ],
-    links: [...(showLive ? [{ label: 'Live app', href: live }] : []), { label: 'Code on GitHub', href: repo }],
+    links: [...(showLive ? [{ label: `Live app (${liveNote.en})`, href: live }] : []), { label: 'Code on GitHub', href: repo }],
   },
 
   fr: {
@@ -166,7 +170,7 @@ export default {
     results: {
       items: [
         { figure: '5', text: 'enseignes par recherche : Amazon, E.Leclerc, Auchan, Materiel.net et Glotelho.' },
-        ...(showLive ? [{ figure: 'En ligne', text: 'sur shopwise-client.onrender.com.' }] : []),
+        ...(showLive ? [{ figure: 'En ligne', text: 'sur shopwise-client.onrender.com. Sur l’offre gratuite de Render, le serveur s’endort après 15 minutes sans visite : la première recherche prend alors environ 30 s, le temps qu’il se réveille.' }] : []),
         {
           figure: '3,6 s',
           text: 'en médiane sur dix recherches hors cache lancées depuis ma machine, chacune envoyée aux cinq enseignes en parallèle (les cinq ont répondu à huit d’entre elles). Relancée dans les 10 minutes, une recherche revient du cache en 0,04 s. Sur l’offre gratuite de Render, les mêmes dix recherches ont pris 12,5 s en médiane.',
@@ -181,6 +185,6 @@ export default {
       'Surveiller les scrapers : une recherche test par enseigne chaque jour, qui échoue franchement quand un site change sa mise en page au lieu de renvoyer en silence moins de résultats.',
       'Sortir la vérification des prix du processus web pour la confier à un worker séparé, afin que les alertes continuent de tourner quand le service web redémarre.',
     ],
-    links: [...(showLive ? [{ label: 'Application en ligne', href: live }] : []), { label: 'Code sur GitHub', href: repo }],
+    links: [...(showLive ? [{ label: `Application en ligne (${liveNote.fr})`, href: live }] : []), { label: 'Code sur GitHub', href: repo }],
   },
 }
