@@ -91,7 +91,7 @@ export default {
       },
       {
         title: 'CI on both halves',
-        body: 'pytest for the server and Jasmine/Karma for the Angular client run on every push and pull request through GitHub Actions. A Render blueprint deploys a Docker web service, a static client and a Postgres database.',
+        body: 'pytest for the server and Jasmine/Karma for the Angular client run on every push and pull request through GitHub Actions. A Render blueprint deploys a Docker web service and a static client; the Postgres database is on Neon’s free tier, since Render’s free Postgres expires after 30 days.',
       },
     ],
     results: {
@@ -160,7 +160,7 @@ export default {
       },
       {
         title: 'De l’intégration continue des deux côtés',
-        body: 'pytest pour le serveur et Jasmine/Karma pour le client Angular tournent à chaque push et pull request via GitHub Actions. Un blueprint Render déploie un service web Docker, un client statique et une base Postgres.',
+        body: 'pytest pour le serveur et Jasmine/Karma pour le client Angular tournent à chaque push et pull request via GitHub Actions. Un blueprint Render déploie un service web Docker et un client statique ; la base Postgres est sur l’offre gratuite de Neon, car celle de Render expire au bout de 30 jours.',
       },
     ],
     results: {
