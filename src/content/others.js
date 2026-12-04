@@ -4,7 +4,8 @@
 // diabetes repository has its API, client, Dockerfile and training code, and the Tableau workbook is
 // published.
 // shot: the screenshot's alt text. The pictures are public/images/others/<id>-<width>.(avif|webp),
-// taken from each public page by scripts/assets/make-shots.mjs.
+// taken by scripts/assets/make-shots.mjs from each public page, and for the diabetes project from its
+// Streamlit client run locally (it has no public deployment).
 
 export const others = [
   {
@@ -34,8 +35,8 @@ export const others = [
   {
     id: 'diabetes',
     shot: {
-      en: 'The project’s README on GitHub: “Diabetes Prediction: End-to-End MLOps Project”, then its summary of the analysis and method.',
-      fr: 'Le README du projet sur GitHub : « Diabetes Prediction: End-to-End MLOps Project », puis le résumé de l’analyse et de la méthode.',
+      en: 'Diabetes Guard, the Streamlit client: 768 patients, 268 of them diabetic (34.9%), mean glucose 121.7 mg/dL and mean age 33, above the glucose distribution by diagnosis.',
+      fr: 'Diabetes Guard, le client Streamlit : 768 patientes, dont 268 diabétiques (34,9 %), une glycémie moyenne de 121,7 mg/dL et un âge moyen de 33 ans, au-dessus de la distribution de la glycémie selon le diagnostic.',
     },
     title: { en: 'Diabetes prediction', fr: 'Prédiction du diabète' },
     href: 'https://github.com/ronicTakouugang/diabetes_guard_ai',

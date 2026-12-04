@@ -1,9 +1,11 @@
-// Screenshots of the "other projects", taken from their public pages: the two Hugging Face Spaces,
-// the diabetes repository's README on GitHub, and the static image Tableau Public publishes for the
-// sales dashboard. Each becomes a 16:10 picture at 320 and 640 px, in AVIF and WebP
-// (public/images/others/<id>-<width>.<ext>).
+// Screenshots of the "other projects": the two Hugging Face Spaces, the diabetes project's Streamlit
+// client and the static image Tableau Public publishes for the sales dashboard. Each becomes a 16:10
+// picture at 320 and 640 px, in AVIF and WebP (public/images/others/<id>-<width>.<ext>), cut from the
+// top of a 1280 × 800 capture: the same rule as the project cards (make-thumbs.mjs).
 // Run by hand: node scripts/assets/make-shots.mjs [id ...]   (see browser.mjs for the extra packages)
 // Spaces sleep when nobody visits them: the script wakes them and waits until they answer.
+// The diabetes project has no public deployment: start its client from a clone of the repository
+// first (cd client && streamlit run app.py --server.port 8599), or set DIABETES_URL.
 import fs from 'node:fs'
 import path from 'node:path'
 import sharp from 'sharp'
@@ -45,23 +47,6 @@ async function streamlit(page, url, { menu } = {}) {
   return page.screenshot()
 }
 
-// The README's title and first lines. Below 768 px GitHub lays the page out in one column, so the
-// README fills the frame.
-async function githubReadme(page, url) {
-  await page.setViewportSize({ width: 760, height: 475 })
-  await page.goto(url, { waitUntil: 'networkidle', timeout: 60_000 })
-  // GitHub may scroll inside a container rather than the window: scrollIntoView handles both. The
-  // README's tab bar is sticky, so scroll back up a little to clear the title from under it.
-  const title = page.locator('article.markdown-body h1').first()
-  await title.evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }))
-  await page.mouse.move(380, 240)
-  await page.mouse.wheel(0, -90)
-  await page.waitForTimeout(1500)
-  const top = await title.evaluate((el) => el.getBoundingClientRect().top)
-  if (top < 40 || top > 200) throw new Error(`${url}: could not scroll to the README title (top at ${Math.round(top)} px)`)
-  return page.screenshot()
-}
-
 async function staticImage(url) {
   const res = await fetch(url)
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`)
@@ -71,7 +56,7 @@ async function staticImage(url) {
 const shots = {
   'credit-fraud': (page) => streamlit(page, 'https://ronictk89-creditfraudprediction.hf.space/', { menu: 'Visualisation' }),
   diagnobot: (page) => streamlit(page, 'https://ronictk89-diagnobot.hf.space/'),
-  diabetes: (page) => githubReadme(page, 'https://github.com/ronicTakouugang/diabetes_guard_ai'),
+  diabetes: (page) => streamlit(page, process.env.DIABETES_URL ?? 'http://localhost:8599/'),
   'sales-dashboards': () =>
     staticImage('https://public.tableau.com/static/images/Sa/SalesCustomerDashboards_17701527739330/SalesDashboard/1.png'),
 }
