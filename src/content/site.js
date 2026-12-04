@@ -11,7 +11,7 @@ export const defaultLang = 'fr'
 export const profiles = {
   github: 'https://github.com/ronicTakouugang',
   // LinkedIn answers automated checks with HTTP 999, so this link can't be tested by a script.
-  linkedin: 'https://www.linkedin.com/in/takougang-ronic/',
+  linkedin: 'https://www.linkedin.com/in/takougang-ronic-4912b7248/',
   tableau: 'https://public.tableau.com/app/profile/takougang.kuatse.ronic',
   huggingface: 'https://huggingface.co/RonicTK89',
   source: 'https://github.com/ronicTakouugang/ronicPortfolio3D',

@@ -135,6 +135,7 @@ All of these ran again after the content round below, on the build that includes
 - *Experience and the last TODOs.* The outcomes you sent are in the experience section, in both languages. The job-market dashboard caption now says the dashboard comes from an earlier run of 3,097 ads. No TODO(Ronic) is left.
 - *ShopWise's Glotelho label.* The demo labelled Glotelho "Glotehlo". It's fixed in the ShopWise repository (commit `34a7730` on `main`): the label, the scraper's file name and the tests, plus a step at startup that relabels the rows already saved. A live search after the deploy showed "Glotelho" everywhere.
 - *In production.* `refonte` was fast-forwarded into `main` on 4 December. On the live site, the 13 pages pass the same checks at 375 and 1280 px, and the four CVs, the sitemap, `robots.txt` and the 404 page answer as they should. Lighthouse scores the live home pages like the local build: see "On the live site" under "Before and after".
+- *LinkedIn.* The profile link led nowhere. It now uses the address you sent, everywhere the site links your profile: under your name on the home page, in the contact section, and in the `sameAs` of the structured data. Your four CVs still link the old address: fix it in their LaTeX source, then replace the PDFs in `public/cv/`.
 - Checks run again on this build: lint, the production build, the 13 pages at 375 and 1280 px (status, one h1, no horizontal scrolling, console, islands hydrated), and 320 px on both home pages and the Stockz and ShopWise case studies.
 
 ## Screenshots
@@ -173,7 +174,6 @@ You asked me to fill what I could. These no longer carry a TODO, so production s
 | Stockz: the "What I'd improve" item about a free Hugging Face Space for FinBERT | `src/content/work/stockz.js:109` (`:187`) |
 | Train punctuality: "the results are still to come" | `src/content/work/toit-et-trajet.js:168` (`:299`) |
 | Each project's year, taken from its repository's commit dates | the `year` of each file in `src/content/work/` |
-| The LinkedIn link: open it once, since LinkedIn refuses automated checks | `src/content/site.js:13` |
 
 ## Not done, and why
 
