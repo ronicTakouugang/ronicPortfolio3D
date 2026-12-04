@@ -1,12 +1,12 @@
 # Portfolio redesign
 
-Report, 3 December 2026. Updated the same day with your photo, screenshots for the other projects, and the TODOs that could be filled without numbers only you have: see "Content round" below. Updated on 4 December with measured results for Stockz and ShopWise, then with the Stockz sentiment copy, ShopWise's new database, your CVs and your experience outcomes: see "Measurement round". Branch `refonte`: built, tested and pushed, and its preview deployment builds. Merging it into `main` puts it in production.
+Report, 3 December 2026. Updated the same day with your photo, screenshots for the other projects, and the TODOs that could be filled without numbers only you have: see "Content round" below. Updated on 4 December with measured results for Stockz and ShopWise, then with the Stockz sentiment copy, ShopWise's new database, your CVs and your experience outcomes: see "Measurement round". Branch `refonte` was merged into `main` on 4 December: this is now the site in production.
 
 The old site was a client-rendered React app: eight WebGL canvases and 4 MB of 3D models on the home page, an empty HTML shell for search engines, five placeholder projects. The new one is a set of static pages in French and English, generated from the content in `src/content/`, with one canvas that draws real data: Milan's 10,000 telecom zones and the days your anomaly detector flagged.
 
 ## Before and after
 
-Lighthouse 13.6 with its default throttling, in headless Chrome, as in Phase 0. Before: the live site. After: the production build (`VERCEL_ENV=production npm run build`) served locally with gzip, because `refonte` is not in production yet and preview deployments sit behind Vercel's login. Medians of three runs per page and form factor (78 runs in all). After the content round, the two home pages, which gained the photo and the screenshots, were measured again (12 runs), and their rows come from that run.
+Lighthouse 13.6 with its default throttling, in headless Chrome, as in Phase 0. Before: the live site. After: the production build (`VERCEL_ENV=production npm run build`) served locally with gzip, because `refonte` was not in production yet and preview deployments sit behind Vercel's login. Medians of three runs per page and form factor (78 runs in all). After the content round, the two home pages, which gained the photo and the screenshots, were measured again (12 runs), and their rows come from that run.
 
 | | Before: live site | After: home page, `/en/` | After: worst of the 13 pages |
 |---|---|---|---|
@@ -30,6 +30,17 @@ Lighthouse 13.6 with its default throttling, in headless Chrome, as in Phase 0. 
 ¹ The SEO score of 63 is the 404 page's, and it fails a single audit: the page is marked `noindex`, on purpose. Every other page scores 100 in all four categories.
 
 Against the brief's targets: performance, accessibility, best practices and SEO at 100 on mobile (target 95) and on desktop (target 98), apart from that 404 score. Largest contentful paint 0.8 to 0.9 s on mobile (target under 2.0 s), layout shift 0.000 (under 0.05), blocking time 85 ms at most (under 200 ms), 47 KB of JavaScript at load (200 KB allowed), and 349 KB for the heaviest first load, either home page (1.5 MB allowed).
+
+**On the live site, 4 December.** After the merge, Lighthouse ran on both home pages of ronic-portfolio3-d.vercel.app, three times per form factor. Each live run came right before or after a run on the local production build, so both saw the same machine.
+
+| Page | Mobile: perf / a11y / BP / SEO | LCP | TBT | Transfer | Desktop: perf / a11y / BP / SEO | LCP | TBT |
+|---|---|---|---|---|---|---|---|
+| `/`, live | 99 / 100 / 100 / 100 | 0.9 s | 115 ms | 313 KB | 100 / 100 / 100 / 100 | 0.5 s | 0 ms |
+| `/`, local build | 100 / 100 / 100 / 100 | 0.8 s | 51 ms | 312 KB | 100 / 100 / 100 / 100 | 0.6 s | 0 ms |
+| `/en/`, live | 100 / 100 / 100 / 100 | 0.9 s | 9 ms | 346 KB | 100 / 100 / 100 / 100 | 0.5 s | 0 ms |
+| `/en/`, local build | 100 / 100 / 100 / 100 | 0.8 s | 51 ms | 345 KB | 100 / 100 / 100 / 100 | 0.6 s | 0 ms |
+
+Blocking time varies by about 100 ms from one run to the next (6, 115 and 122 ms for `/` live), so the live site and the local build score the same. A first round, run while the laptop was on battery, gave 80 to 85 on mobile and 85 for `/en/` on desktop: Lighthouse's CPU benchmark was about 1,100 then, against about 2,800 plugged in, and blocking time grows on a slower processor. The French home page now loads 313 KB, not the 349 KB above: in French the job-market screenshot, which loads lazily, sits about 120 px lower, past the distance at which Chrome fetches it during the first load.
 
 Medians for every page:
 
@@ -122,6 +133,8 @@ All of these ran again after the content round below, on the build that includes
 - *Fixed on the way.* French text had no no-break space between a number and "ms".
 - *CVs.* Your four PDFs are committed, and every page links them from the header: the French pages to the `_FR` files, the English pages to the others. Their figures match the site's (Milan, the job market, Toit & Trajet).
 - *Experience and the last TODOs.* The outcomes you sent are in the experience section, in both languages. The job-market dashboard caption now says the dashboard comes from an earlier run of 3,097 ads. No TODO(Ronic) is left.
+- *ShopWise's Glotelho label.* The demo labelled Glotelho "Glotehlo". It's fixed in the ShopWise repository (commit `34a7730` on `main`): the label, the scraper's file name and the tests, plus a step at startup that relabels the rows already saved. A live search after the deploy showed "Glotelho" everywhere.
+- *In production.* `refonte` was fast-forwarded into `main` on 4 December. On the live site, the 13 pages pass the same checks at 375 and 1280 px, and the four CVs, the sitemap, `robots.txt` and the 404 page answer as they should. Lighthouse scores the live home pages like the local build: see "On the live site" under "Before and after".
 - Checks run again on this build: lint, the production build, the 13 pages at 375 and 1280 px (status, one h1, no horizontal scrolling, console, islands hydrated), and 320 px on both home pages and the Stockz and ShopWise case studies.
 
 ## Screenshots
@@ -164,13 +177,12 @@ You asked me to fill what I could. These no longer carry a TODO, so production s
 
 ## Not done, and why
 
-- **Lighthouse on the deployed site.** Preview deployments need a Vercel login and `refonte` isn't in production, so the "after" numbers come from the production build served locally. Run PageSpeed Insights on the real URL after merging. Vercel serves Brotli, so transfers will be a little smaller than measured here.
+- **PageSpeed Insights.** The live numbers come from Lighthouse on this laptop, and they move with its power state. PageSpeed Insights runs the same test on Google's machines: run it on the live URL at pagespeed.web.dev.
 - **The Tableau dashboard.** It still shows an earlier run of 3,097 ads, and its caption now says so. Republish it from the 8,679-ad warehouse, then shorten the caption.
 - **FinBERT online.** The case study now says sentiment runs locally only. A free Hugging Face Space could serve it online; not started.
 - **The `bench` branches.** Stockz and ShopWise each have their measurement scripts on a branch named `bench`, not merged.
 - **A screenshot of the diabetes app itself.** The project has no live demo, and running its Streamlit client locally takes about 150 MB of packages, so its GitHub README stands in for now. Once the app runs somewhere, point its entry in `scripts/assets/make-shots.mjs` at it and run `node scripts/assets/make-shots.mjs diabetes`.
-- **A real message through the form.** None was sent, as you asked: every test intercepted the EmailJS call and used dummy keys. Send yourself one test message after the production deploy.
-- **Merging into `main`.** Your decision.
+- **A real message through the form.** None was sent, as you asked: every test intercepted the EmailJS call and used dummy keys. Send yourself one test message now that the site is in production.
 - **A live train punctuality chart.** The data sits in a local Postgres with no public endpoint (Phase 0), so the chapter shows the design and the decisions, without live numbers.
 - **Other projects left out.** Météo Analytics and the IARD data-quality pipeline have no public repository. Edu Chat's repository wasn't found; if its Streamlit app is still online, it counts as a live demo and can be added. The Real-time Transaction Scoring Engine is probably the CreditFraudPrediction work, which is listed. A public `SQL_data_warehouse` repository exists on your GitHub: add it to `src/content/others.js` if you want it listed.
 - **The Job_Scrappers author line.** Fixed on branch `corriger-nom-readme` of that repository, not merged.
