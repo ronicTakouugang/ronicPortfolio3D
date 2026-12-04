@@ -122,8 +122,8 @@ export const site = {
           place: 'Yaoundé, Cameroon',
           bullets: [
             'Helped set up a data warehouse on a secure cloud architecture, modelled as a star schema in SQL Server to speed up analytical queries. Monthly reporting went from 6 days to 2 hours.',
-            'Wrote Python ETL scripts on cloud APIs to automate financial data flows, loading several CSV files and the legacy database every day.',
-            'Built a RAG chatbot in n8n that answered client messages automatically on WhatsApp, Telegram and Facebook Messenger. It answered 43 messages without a human.',
+            'Wrote Python ETL scripts on cloud APIs to automate financial data flows, loading data every day from several CSV files and through OLE DB.',
+            'Built a RAG chatbot in n8n that answered client messages automatically on WhatsApp, Telegram and Facebook Messenger. It answered 43% of messages without a human.',
           ],
         },
         {
@@ -132,7 +132,7 @@ export const site = {
           dates: 'April 2023 – September 2023',
           place: 'Yaoundé, Cameroon',
           bullets: [
-            'Collected data from Glotelho, Amazon and Facebook with Python scrapers and archived it in cloud storage: more than 100,000 items saved.',
+            'Collected product data from Glotelho, Amazon and Facebook with Python scrapers and archived it in cloud storage: more than 100,000 rows saved.',
             'Cleaned and structured raw datasets before loading them into a remote PostgreSQL database.',
             'Took part in migrating on-premises data to the cloud: the company’s data moved to a new Google Cloud Storage environment.',
           ],
@@ -344,8 +344,8 @@ export const site = {
           place: 'Yaoundé, Cameroun',
           bullets: [
             'J’ai participé à la mise en place d’un entrepôt de données sur une architecture cloud sécurisée, modélisé en étoile sous SQL Server pour accélérer les requêtes analytiques. Le reporting mensuel est passé de 6 jours à 2 heures.',
-            'J’ai écrit en Python des scripts ETL branchés sur des API cloud pour automatiser les flux de données financières, en chargeant chaque jour plusieurs fichiers CSV et l’ancienne base de données.',
-            'J’ai construit avec n8n un chatbot RAG qui répondait automatiquement aux messages des clients sur WhatsApp, Telegram et Facebook Messenger. Il a répondu à 43 messages sans intervention humaine.',
+            'J’ai écrit en Python des scripts ETL branchés sur des API cloud pour automatiser les flux de données financières, en chargeant chaque jour des données issues de plusieurs fichiers CSV et via OLE DB.',
+            'J’ai construit avec n8n un chatbot RAG qui répondait automatiquement aux messages des clients sur WhatsApp, Telegram et Facebook Messenger. Il a répondu à 43 % des messages sans intervention humaine.',
           ],
         },
         {
@@ -354,7 +354,7 @@ export const site = {
           dates: 'Avril 2023 – septembre 2023',
           place: 'Yaoundé, Cameroun',
           bullets: [
-            'J’ai collecté des données sur Glotelho, Amazon et Facebook avec des scrapers Python et les ai archivées dans un stockage cloud : plus de 100 000 éléments sauvegardés.',
+            'J’ai collecté des données produits sur Glotelho, Amazon et Facebook avec des scrapers Python et les ai archivées dans un stockage cloud : plus de 100 000 lignes sauvegardées.',
             'J’ai nettoyé et structuré des jeux de données bruts avant de les charger dans une base PostgreSQL distante.',
             'J’ai participé à la migration vers le cloud de données hébergées en interne : les données de l’entreprise sont passées sur un nouvel espace Google Cloud Storage.',
           ],
