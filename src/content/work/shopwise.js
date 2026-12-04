@@ -1,15 +1,19 @@
 // ShopWise. Facts from github.com/ronicTakouugang/ShopWise: README.md (features, architecture,
-// stack, tests, deployment).
+// stack, tests, deployment). The search times come from the repo's bench/ folder (scripts and raw
+// results, run on 4 December 2026).
 
 const repo = 'https://github.com/ronicTakouugang/ShopWise'
 const live = 'https://shopwise-client.onrender.com/'
+// The live demo lost its database (Render's free Postgres expires), so its link, the "Live" status
+// and the result that points to it stay hidden until it runs on a new one. Set to true to show them.
+const showLive = false
 
 export default {
   slug: 'shopwise',
   year: '2026',
   stack: ['Angular 19', 'Flask', 'curl_cffi', 'PostgreSQL', 'APScheduler', 'Docker', 'GitHub Actions'],
   thumb: { file: 'shopwise.webp', width: 960, height: 600 },
-  links: { code: repo, live },
+  links: showLive ? { code: repo, live } : { code: repo },
 
   lineage: {
     stages: {
@@ -45,11 +49,11 @@ export default {
   en: {
     title: 'ShopWise',
     kind: 'Scraping · Full-stack',
-    status: 'Live',
+    status: showLive ? 'Live' : undefined,
     tagline: 'Find the best price for a product across five retailers, in one search.',
     cardResult: {
-      figure: '5',
-      text: 'retailers searched in parallel for every query, with a shared timeout so one slow site never holds up the others.',
+      figure: '3.6 s',
+      text: 'median search across five retailers.',
     },
     thumbAlt: 'ShopWise search results: headphone product cards with the retailer, the price and the crossed-out previous price.',
     lede:
@@ -93,8 +97,11 @@ export default {
     results: {
       items: [
         { figure: '5', text: 'retailers per search: Amazon, E.Leclerc, Auchan, Materiel.net and Glotelho.' },
-        { figure: 'Live', text: 'at shopwise-client.onrender.com.' },
-        { figure: '', text: '[TODO(Ronic): a measured result, e.g. median search time, products tracked or alerts sent]' },
+        ...(showLive ? [{ figure: 'Live', text: 'at shopwise-client.onrender.com.' }] : []),
+        {
+          figure: '3.6 s',
+          text: 'median time over ten uncached searches on my machine, each sent to the five retailers in parallel (all five answered eight of them). Repeated within 10 minutes, a search comes back from the cache in 0.04 s. On Render’s free tier, the same ten searches took 12.5 s (median).',
+        },
       ],
       figure: {
         alt: 'ShopWise search results for headphones: each card shows the retailer, the price and the crossed-out previous price, with buttons to compare, follow the price history and set an alert.',
@@ -105,20 +112,17 @@ export default {
       'Watch the scrapers: one test search per retailer each day, which fails loudly when a site changes its layout instead of quietly returning fewer results.',
       'Move the price checks out of the web process into a separate worker, so alerts keep running when the web service restarts.',
     ],
-    links: [
-      { label: 'Live app', href: live },
-      { label: 'Code on GitHub', href: repo },
-    ],
+    links: [...(showLive ? [{ label: 'Live app', href: live }] : []), { label: 'Code on GitHub', href: repo }],
   },
 
   fr: {
     title: 'ShopWise',
     kind: 'Scraping · Full-stack',
-    status: 'En ligne',
+    status: showLive ? 'En ligne' : undefined,
     tagline: 'Trouver le meilleur prix d’un produit chez cinq enseignes, en une seule recherche.',
     cardResult: {
-      figure: '5',
-      text: 'enseignes interrogées en parallèle à chaque recherche, avec un délai commun pour qu’un site lent ne retarde jamais les autres.',
+      figure: '3,6 s',
+      text: 'en médiane pour chercher un produit chez cinq enseignes.',
     },
     thumbAlt: 'Résultats de recherche ShopWise : des cartes de casques audio avec l’enseigne, le prix et l’ancien prix barré.',
     lede:
@@ -162,8 +166,11 @@ export default {
     results: {
       items: [
         { figure: '5', text: 'enseignes par recherche : Amazon, E.Leclerc, Auchan, Materiel.net et Glotelho.' },
-        { figure: 'En ligne', text: 'sur shopwise-client.onrender.com.' },
-        { figure: '', text: '[TODO(Ronic): un résultat mesuré, par ex. le temps de recherche médian, le nombre de produits suivis ou d’alertes envoyées]' },
+        ...(showLive ? [{ figure: 'En ligne', text: 'sur shopwise-client.onrender.com.' }] : []),
+        {
+          figure: '3,6 s',
+          text: 'en médiane sur dix recherches hors cache lancées depuis ma machine, chacune envoyée aux cinq enseignes en parallèle (les cinq ont répondu à huit d’entre elles). Relancée dans les 10 minutes, une recherche revient du cache en 0,04 s. Sur l’offre gratuite de Render, les mêmes dix recherches ont pris 12,5 s en médiane.',
+        },
       ],
       figure: {
         alt: 'Résultats de recherche ShopWise pour des casques audio : chaque carte affiche l’enseigne, le prix et l’ancien prix barré, avec des boutons pour comparer, suivre l’historique de prix et créer une alerte.',
@@ -174,9 +181,6 @@ export default {
       'Surveiller les scrapers : une recherche test par enseigne chaque jour, qui échoue franchement quand un site change sa mise en page au lieu de renvoyer en silence moins de résultats.',
       'Sortir la vérification des prix du processus web pour la confier à un worker séparé, afin que les alertes continuent de tourner quand le service web redémarre.',
     ],
-    links: [
-      { label: 'Application en ligne', href: live },
-      { label: 'Code sur GitHub', href: repo },
-    ],
+    links: [...(showLive ? [{ label: 'Application en ligne', href: live }] : []), { label: 'Code sur GitHub', href: repo }],
   },
 }
