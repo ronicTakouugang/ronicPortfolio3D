@@ -49,7 +49,7 @@ export default {
       figure: '22 ms',
       text: 'for a repeat analysis from the cache, instead of 1.3 s.',
     },
-    thumbAlt: 'Stockz backtest view: cumulative returns of a moving-average strategy and of buy-and-hold, as two lines.',
+    thumbAlt: 'Stockz backtest view: total return, Sharpe ratio, win rate and maximum drawdown, above the cumulative returns of a moving-average strategy and of buy-and-hold.',
     lede:
       'A market dashboard: a Next.js front end handles charts and watchlists, and a separate Python service does the numbers (Prophet forecasts, moving-average backtests and FinBERT news sentiment, which runs locally only). Gemini turns them into a plain-English read.',
     context: [
@@ -127,7 +127,7 @@ export default {
       figure: '22 ms',
       text: 'pour une analyse déjà en cache, au lieu de 1,3 s.',
     },
-    thumbAlt: 'Vue backtest de Stockz : rendements cumulés d’une stratégie de moyennes mobiles et du buy-and-hold, en deux courbes.',
+    thumbAlt: 'Vue backtest de Stockz : rendement total, ratio de Sharpe, taux de réussite et perte maximale, au-dessus des rendements cumulés d’une stratégie de moyennes mobiles et du buy-and-hold.',
     lede:
       'Un tableau de bord boursier : un front Next.js gère les graphiques et les listes de suivi, et un service Python séparé fait les calculs (prévisions Prophet, backtests sur moyennes mobiles et sentiment des actualités avec FinBERT, qui ne tourne qu’en local). Gemini en tire une lecture en langage clair.',
     context: [

@@ -51,7 +51,7 @@ export default {
       text: 'of the 2,062 anomalies flagged on two channels or more match a known event, against 86.8–97.6% for a single channel.',
     },
     thumbAlt:
-      'The 3D dashboard: Milan’s grid raised in 3D over a map of Lombardy, with anomalies per day and day and hour controls.',
+      'Zone 1421 on 1 January 2014: hourly internet traffic against its median profile for the same weekday. Higher until about 4 a.m., then far lower for the rest of the day (z = 5).',
     lede:
       'An unsupervised detector for Milan’s mobile traffic, adapted from the DiNATrAX research framework: each zone’s day becomes a 24-letter signature, compared with that zone’s usual day.',
     context: [
@@ -140,7 +140,7 @@ export default {
       text: 'des 2 062 anomalies signalées sur au moins deux canaux correspondent à un événement connu, contre 86,8 à 97,6 % sur un seul canal.',
     },
     thumbAlt:
-      'Le tableau de bord 3D : la grille de Milan en relief sur une carte de la Lombardie, avec les anomalies par jour et des commandes de jour et d’heure.',
+      'La zone 1421 le 1er janvier 2014 : le trafic internet heure par heure face à son profil médian du même jour de la semaine. Plus haut jusque vers 4 h, puis nettement plus bas le reste de la journée (z = 5).',
     lede:
       'Un détecteur non supervisé pour le trafic mobile de Milan, adapté du cadre de recherche DiNATrAX : la journée de chaque zone devient une signature de 24 lettres, comparée à la journée habituelle de cette zone.',
     context: [

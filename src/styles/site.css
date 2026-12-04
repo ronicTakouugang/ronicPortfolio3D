@@ -465,11 +465,11 @@ details[open] > summary::before { content: "\2212"; }
 .work-list { display: grid; gap: var(--s-8) var(--gutter); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 720px) { .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .card { position: relative; display: flex; flex-direction: column; }
-.card-thumb {
-  margin: 0; border: var(--hairline) solid var(--line); background: var(--surface); overflow: hidden;
-  transition: border-color var(--dur-2) var(--ease);
-}
-.card-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+/* Project pictures, the cards' and the other projects' alike: 16:10, a 1 px rule, held from the top
+   left corner (scripts/assets/make-thumbs.mjs and make-shots.mjs make them to that shape). */
+.card-thumb, .other-shot { display: block; margin: 0; border: var(--hairline) solid var(--line); background: var(--surface); overflow: hidden; }
+.card-thumb img, .other-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+.card-thumb { transition: border-color var(--dur-2) var(--ease); }
 .card:hover .card-thumb { border-color: var(--text-3); }
 .card-body { display: flex; flex-direction: column; flex: 1; padding-top: var(--s-5); }
 .card-meta { color: var(--text-3); }
@@ -512,7 +512,6 @@ details[open] > summary::before { content: "\2212"; }
 @media (min-width: 960px) {
   .card--featured { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
   .card--featured .card-thumb { grid-column: 1 / span 7; align-self: start; }
-  .card--featured .card-thumb img { aspect-ratio: 960 / 614; }
   .card--featured .card-body { grid-column: 8 / span 5; padding-top: 0; }
   .card--featured .card-title { font-size: var(--step-5); }
   .card--featured .card-result .big { font-size: var(--step-6); }
@@ -523,10 +522,6 @@ details[open] > summary::before { content: "\2212"; }
 .other { padding: var(--s-5) 0; border-bottom: var(--hairline) solid var(--line); row-gap: var(--s-2); align-items: start; }
 .other-title { grid-column: 1 / -1; font: 600 var(--step-1)/1.35 var(--font-text); }
 .other-shot { grid-column: 1 / -1; max-width: 30rem; margin: var(--s-1) 0 var(--s-2); }
-.other-shot img {
-  display: block; width: 100%; height: auto; aspect-ratio: 16 / 10;
-  border: var(--hairline) solid var(--line); background: var(--surface);
-}
 .other-desc { grid-column: 1 / -1; color: var(--text-2); max-width: var(--measure); }
 .other-link { grid-column: 1 / -1; }
 .other-link a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--step-0); font-weight: 500; }

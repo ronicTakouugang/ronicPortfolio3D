@@ -7,7 +7,7 @@ export default {
   slug: 'toit-et-trajet',
   year: '2026',
   stack: ['PostgreSQL + PostGIS', 'Airflow', 'dbt', 'r5py', 'FastAPI', 'React'],
-  thumb: { file: 'toit-et-trajet.webp', width: 960, height: 614 },
+  thumb: { file: 'toit-et-trajet.webp', width: 960, height: 600 },
   links: { code: repo, decisions: `${repo}/blob/main/docs/decisions.md` },
 
   // Architecture figure: medallion layers from README "Comment ça marche".
