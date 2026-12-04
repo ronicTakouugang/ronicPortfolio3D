@@ -1,4 +1,4 @@
-// Home page: hero, Fig. 1, selected work, other projects, experience, about and contact.
+// Home page: hero (with Fig. 1), selected work, other projects, experience, about and contact.
 import { site, profiles } from '../content/site.js'
 import { work, findWork } from '../content/work/index.js'
 import { dates, counts } from '../data/milan.js'
@@ -56,20 +56,21 @@ function Hero({ lang }) {
                 </li>
               </ul>
             </div>
+            <div className="hero-volumes">
+              <p className="hero-volumes-label mono" id="volumes-label">
+                {h.proofLabel}
+              </p>
+              <dl aria-labelledby="volumes-label">
+                {h.proof.map((p) => (
+                  <div key={p.label}>
+                    <dt>{typo(p.label, lang)}</dt>
+                    <dd>{typo(p.value, lang)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
-          <div className="proof">
-            <p className="proof-title mono" id="proof-title">
-              {h.proofLabel}
-            </p>
-            <dl aria-labelledby="proof-title">
-              {h.proof.map((p) => (
-                <div key={p.label}>
-                  <dt>{typo(p.label, lang)}</dt>
-                  <dd>{typo(p.value, lang)}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <Figure1 lang={lang} />
         </div>
       </div>
     </section>
@@ -108,35 +109,35 @@ function figureProps(lang) {
   }
 }
 
-function FigureBand({ lang }) {
+// Fig. 1, in the hero's right column. The title comes first in the page, for screen readers and
+// heading navigation; the CSS shows it under the map, so the map sits as high as possible.
+function Figure1({ lang }) {
   const f = site[lang].hero.figure
   const props = figureProps(lang)
   return (
-    <section className="fig-band" id="fig1" aria-labelledby="fig1-title">
-      <div className="wrap grid">
-        <div className="fig-head">
-          <p className="fig-num mono">{f.number}</p>
-          <h2 className="fig-headline" id="fig1-title">
-            <Inline text={f.headline} lang={lang} />
-          </h2>
-        </div>
-        <Island name="HeroFigure" props={props}>
-          <HeroFigure {...props} />
-        </Island>
-        <div className="fig-foot">
-          <p className="fig-detail mono">
-            <Inline text={f.detail} lang={lang} />
-          </p>
-          <MilanTable
-            lang={lang}
-            toggle={f.dataToggle}
-            caption={f.timelineLabel}
-            head={f.dataHead}
-            className="fig-data"
-          />
-        </div>
+    <figure className="hero-fig" id="fig1" aria-labelledby="fig1-title">
+      <div className="fig-head">
+        <p className="fig-num mono">{f.number}</p>
+        <h2 className="fig-headline" id="fig1-title">
+          <Inline text={f.headline} lang={lang} />
+        </h2>
       </div>
-    </section>
+      <Island name="HeroFigure" props={props}>
+        <HeroFigure {...props} />
+      </Island>
+      <figcaption className="fig-foot">
+        <p className="fig-detail mono">
+          <Inline text={f.detail} lang={lang} />
+        </p>
+        <MilanTable
+          lang={lang}
+          toggle={f.dataToggle}
+          caption={f.timelineLabel}
+          head={f.dataHead}
+          className="fig-data"
+        />
+      </figcaption>
+    </figure>
   )
 }
 
@@ -278,7 +279,6 @@ export function Home({ route }) {
   return (
     <Layout route={route}>
       <Hero lang={lang} />
-      <FigureBand lang={lang} />
       <Section id="work" title={s.work.title} intro={<Inline text={s.work.intro} lang={lang} />}>
         <ol className="work-list" role="list">
           {work.map((p, i) => (

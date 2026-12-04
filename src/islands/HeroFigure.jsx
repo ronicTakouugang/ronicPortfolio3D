@@ -1,4 +1,4 @@
-// Fig. 1, interactive part: the day readout, the timeline slider, the replay button and the map.
+// Fig. 1, interactive part: the map, the day readout, the timeline slider and the replay button.
 // The map starts as a poster image (the same render, 1 January 2014). The renderer and its 15 KB of
 // data load once the figure is in view and the browser is idle, and draw in a worker where the
 // browser allows it (see map/client.js); when the reader prefers reduced motion, saves data or has
@@ -126,7 +126,7 @@ export default function HeroFigure({ labels, days, howHref, poster }) {
     }
     raf = requestAnimationFrame(tick)
 
-    const band = frameRef.current?.closest('.fig-band') ?? frameRef.current
+    const band = frameRef.current?.closest('.hero-fig') ?? frameRef.current
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) halt()
     })
@@ -244,33 +244,6 @@ export default function HeroFigure({ labels, days, howHref, poster }) {
 
   return (
     <>
-      <div className="fig-text">
-        <p className="fig-readout">
-          <Readout template={labels.dayLabel[days[shown].form]} day={days[shown]} />
-        </p>
-        <Timeline
-          labels={labels}
-          interactive
-          selected={shown}
-          hovered={hovered}
-          sliderProps={sliderProps}
-          domRef={stripRef}
-        />
-      </div>
-      <div className="fig-ctl">
-        <div className="fig-controls">
-          <button className="replay" type="button" onClick={() => (playing ? stop() : start())}>
-            <Icon name={playing ? 'stop' : 'play'} />
-            <span>{playing ? labels.stop : labels.replay}</span>
-          </button>
-          <a className="text-link" href={howHref}>
-            {labels.howLink} <Icon name="arrow" />
-          </a>
-        </div>
-        <p className="sr-only" aria-live="polite">
-          {live}
-        </p>
-      </div>
       <div className="fig-map">
         <div className={`map-frame${ready ? ' is-live' : ''}`} ref={frameRef} role="img" aria-label={mapLabel}>
           <picture>
@@ -300,6 +273,33 @@ export default function HeroFigure({ labels, days, howHref, poster }) {
             {labels.north} ↗
           </li>
         </ul>
+      </div>
+      <div className="fig-text">
+        <p className="fig-readout">
+          <Readout template={labels.dayLabel[days[shown].form]} day={days[shown]} />
+        </p>
+        <Timeline
+          labels={labels}
+          interactive
+          selected={shown}
+          hovered={hovered}
+          sliderProps={sliderProps}
+          domRef={stripRef}
+        />
+      </div>
+      <div className="fig-ctl">
+        <div className="fig-controls">
+          <button className="replay" type="button" onClick={() => (playing ? stop() : start())}>
+            <Icon name={playing ? 'stop' : 'play'} />
+            <span>{playing ? labels.stop : labels.replay}</span>
+          </button>
+          <a className="text-link" href={howHref}>
+            {labels.howLink} <Icon name="arrow" />
+          </a>
+        </div>
+        <p className="sr-only" aria-live="polite">
+          {live}
+        </p>
       </div>
     </>
   )

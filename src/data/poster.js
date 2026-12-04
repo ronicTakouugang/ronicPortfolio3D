@@ -5,5 +5,5 @@ export const POSTER = {
   widths: [640, 960, 1280, 1720],
   width: 1720,
   height: 860,
-  sizes: '(min-width: 1440px) 860px, (min-width: 960px) 60vw, calc(100vw - 40px)',
+  sizes: '(min-width: 1440px) 600px, (min-width: 960px) calc(50vw - 100px), calc(100vw - 40px)',
 }
