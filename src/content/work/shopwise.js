@@ -55,6 +55,26 @@ export default {
     kind: 'Scraping · Full-stack',
     status: showLive ? 'Live' : undefined,
     tagline: 'Find the best price for a product across five retailers, in one search.',
+    home: {
+      finding:
+        'One search for “souris” brought back 225 results. The same mouse came up at three retailers, from **€11.95 to €19.06**. A search takes 3.6 s at the median.',
+      fig: {
+        caption:
+          'One dot per priced result of one ShopWise search for “souris” (mouse), captured on 4 December 2026: 217 of the 225, by retailer; price on a log scale. In vermilion, the eight offers for the same mouse, the Logitech M171.',
+        label:
+          'Every result of one ShopWise search for “souris”, by retailer and price. Arrow keys: the eight offers for the Logitech M171, cheapest first.',
+        legendOther: 'Any other result',
+        legendHit: 'Logitech M171',
+        results: { one: '{n} result', other: '{n} results' },
+        unpriced: '{n} unpriced',
+        none: 'no results',
+        hit: 'One of the eight M171 offers',
+        table: {
+          caption: 'The eight Logitech M171 offers in one search for “souris”. Results per retailer: {counts}.',
+          head: ['Retailer', 'Listing', 'Price'],
+        },
+      },
+    },
     cardResult: {
       figure: '3.6 s',
       text: 'median search across five retailers.',
@@ -124,6 +144,26 @@ export default {
     kind: 'Scraping · Full-stack',
     status: showLive ? 'En ligne' : undefined,
     tagline: 'Trouver le meilleur prix d’un produit chez cinq enseignes, en une seule recherche.',
+    home: {
+      finding:
+        'Une recherche « souris » a renvoyé 225 résultats. La même souris est sortie chez trois enseignes, de **11,95 € à 19,06 €**. Une recherche prend 3,6 s en médiane.',
+      fig: {
+        caption:
+          'Un point par résultat avec un prix, pour une recherche ShopWise « souris » capturée le 4 décembre 2026 : 217 des 225, par enseigne ; prix sur une échelle logarithmique. En vermillon, les huit offres pour la même souris, la Logitech M171.',
+        label:
+          'Tous les résultats d’une recherche ShopWise « souris », par enseigne et par prix. Flèches : les huit offres pour la Logitech M171, de la moins chère à la plus chère.',
+        legendOther: 'Autre résultat',
+        legendHit: 'Logitech M171',
+        results: { one: '{n} résultat', other: '{n} résultats' },
+        unpriced: '{n} sans prix',
+        none: 'aucun résultat',
+        hit: 'L’une des huit offres M171',
+        table: {
+          caption: 'Les huit offres Logitech M171 d’une recherche « souris ». Résultats par enseigne : {counts}.',
+          head: ['Enseigne', 'Annonce', 'Prix'],
+        },
+      },
+    },
     cardResult: {
       figure: '3,6 s',
       text: 'en médiane pour chercher un produit chez cinq enseignes.',

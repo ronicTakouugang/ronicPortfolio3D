@@ -24,6 +24,14 @@ export const locale = (lang) => (lang === 'fr' ? 'fr-FR' : 'en-GB')
 export const loc = (v, lang) => (v && typeof v === 'object' && !Array.isArray(v) ? v[lang] : v)
 
 export const fmtNum = (n, lang) => new Intl.NumberFormat(locale(lang)).format(n)
+// Euros and percentages the way each language writes them: €1,331 and 26.8% in English, 1 331 € and
+// 26,8 % in French. fmtPct takes a percentage (26.8), not a ratio.
+export const fmtEur = (n, lang, digits = 0) =>
+  new Intl.NumberFormat(locale(lang), { style: 'currency', currency: 'EUR', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n)
+export const fmtPct = (n, lang, digits = 1) =>
+  new Intl.NumberFormat(locale(lang), { style: 'percent', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n / 100)
+// Fills {name} slots in a content string.
+export const fillIn = (template, values) => String(template).replace(/\{(\w+)\}/g, (slot, k) => (k in values ? values[k] : slot))
 
 // A stack entry: a name, or { name, note: { en, fr } } for one that needs a word of context,
 // shown as "FinBERT (local only)". Keywords use the bare name.

@@ -43,6 +43,28 @@ export default {
     title: 'Data job market in France',
     kind: 'Data engineering · BI',
     tagline: 'What do French employers actually ask of data people? An ETL over three job-ad APIs.',
+    home: {
+      finding:
+        '**8,679 job ads** after deduplication, checked for 47 skills, 40 of them technical. 84% come from search endpoints that return only a summary, so a skill named further down the ad goes unseen.',
+      fig: {
+        caption:
+          'One square per job ad: the 8,679 ads left after deduplication, in one block per source. In vermilion, the ads whose description names the skill picked above. APEC and Adzuna’s searches return only the start of each ad, France Travail’s the whole description, so the same skill turns up far less often in the first two blocks. The choice: the nine technical skills named in at least 150 ads, as the pipeline detects them; R and Hive are left out, because their patterns also match “R&D” and “archive”. From the pipeline’s SQLite warehouse.',
+        picker: 'Skill',
+        label: 'The 8,679 job ads, one square each, in one block per source. Arrow keys: one source at a time.',
+        names: { one: '{n} of {ads} ads names {skill}', other: '{n} of {ads} ads name {skill}' },
+        returns: {
+          APEC: 'The search returns a summary of about 280 characters.',
+          Adzuna: 'The search returns a summary cut at 500 characters.',
+          'France Travail': 'The search returns the whole description.',
+        },
+        legendHit: 'Names the skill',
+        legendRest: 'Doesn’t, in the text the search returns',
+        table: {
+          caption: 'Job ads that name each skill, by source ({counts})',
+          head: ['Skill', 'APEC', 'Adzuna', 'France Travail'],
+        },
+      },
+    },
     cardResult: {
       figure: '8,679',
       text: 'job ads after deduplication, from APEC, Adzuna and France Travail, checked for 47 skills, 40 of them technical.',
@@ -121,6 +143,28 @@ export default {
     title: 'Le marché de l’emploi data en France',
     kind: 'Ingénierie de données · BI',
     tagline: 'Qu’attendent vraiment les employeurs français des profils data ? Un ETL sur trois API d’offres d’emploi.',
+    home: {
+      finding:
+        '**8 679 offres** après dédoublonnage, passées au crible de 47 compétences, dont 40 techniques. 84 % viennent de recherches qui ne renvoient qu’un résumé : une compétence citée plus bas dans l’annonce passe inaperçue.',
+      fig: {
+        caption:
+          'Un carré par offre : les 8 679 offres restées après dédoublonnage, un bloc par source. En vermillon, les offres dont la description cite la compétence choisie au-dessus. Les recherches de l’APEC et d’Adzuna ne renvoient que le début de chaque annonce, celle de France Travail la description entière : la même compétence apparaît donc bien moins souvent dans les deux premiers blocs. Au choix : les neuf compétences techniques citées dans au moins 150 offres, telles que le pipeline les détecte ; R et Hive sont écartées, car leurs motifs attrapent aussi « R&D » et « archive ». Données : l’entrepôt SQLite du pipeline.',
+        picker: 'Compétence',
+        label: 'Les 8 679 offres, un carré chacune, en un bloc par source. Flèches : une source à la fois.',
+        names: { one: '{n} offre sur {ads} cite {skill}', other: '{n} offres sur {ads} citent {skill}' },
+        returns: {
+          APEC: 'La recherche renvoie un résumé d’environ 280 caractères.',
+          Adzuna: 'La recherche renvoie un résumé coupé à 500 caractères.',
+          'France Travail': 'La recherche renvoie la description entière.',
+        },
+        legendHit: 'Cite la compétence',
+        legendRest: 'Ne la cite pas, dans le texte que renvoie la recherche',
+        table: {
+          caption: 'Offres qui citent chaque compétence, par source ({counts})',
+          head: ['Compétence', 'APEC', 'Adzuna', 'France Travail'],
+        },
+      },
+    },
     cardResult: {
       figure: '8 679',
       text: 'offres après dédoublonnage, issues de l’APEC, d’Adzuna et de France Travail, passées au crible de 47 compétences, dont 40 techniques.',

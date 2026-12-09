@@ -112,6 +112,7 @@
   --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
   --margin: clamp(20px, 5vw, 64px);
   --gutter: clamp(16px, 2vw, 24px);
+  --gutter-wide: clamp(28px, 4vw, 72px); /* between a project's text and its figure */
   --wrap: 1440px;
   --measure: 68ch;
 
@@ -479,63 +480,246 @@ details[open] > summary::before { content: "\2212"; }
 .section--minor .section-title { font-size: var(--step-4); letter-spacing: -0.02em; }
 
 /* ---------- Work ---------- */
-.work-list { display: grid; gap: var(--s-8) var(--gutter); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 720px) { .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.card { position: relative; display: flex; flex-direction: column; }
-/* Project pictures, the cards' and the other projects' alike: 16:10 in a 1 px rule, held from the top
-   left corner. scripts/assets/make-thumbs.mjs sets each card's crop on a mat; make-shots.mjs cuts the
-   other projects' from the top of the page. */
-.card-thumb, .other-shot { display: block; margin: 0; border: var(--hairline) solid var(--line); background: var(--surface); overflow: hidden; }
-.card-thumb img, .other-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
-.card-thumb { transition: border-color var(--dur-2) var(--ease); }
-.card:hover .card-thumb { border-color: var(--text-3); }
-.card-body { display: flex; flex-direction: column; flex: 1; padding-top: var(--s-5); }
-.card-meta { color: var(--text-3); }
-.card-title {
-  margin-top: var(--s-2); font-family: var(--font-display); font-variation-settings: "wdth" var(--wdth-title); font-weight: 720;
-  font-size: var(--step-4); line-height: 1.05; letter-spacing: -0.02em;
+/* Five projects, each laid out for its own content: the map leads for Toit & Trajet, Milan is a quote
+   that points back to Fig. 1, the job market puts its text first, Stockz runs on the deep band and
+   ShopWise leads with its figure. One column below 960 px, text first. */
+.work { border-top: var(--hairline) solid var(--line); padding-top: var(--s-9); }
+.work-head { display: grid; gap: var(--s-4) var(--gutter-wide); align-items: end; }
+.work-title {
+  font-family: var(--font-display); font-variation-settings: "wdth" var(--wdth-display); font-weight: 800;
+  font-size: var(--step-6); line-height: 0.95; letter-spacing: -0.03em;
 }
-.card-title a { text-decoration: none; }
-.card-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.card:hover .card-title a {
-  text-decoration: underline; text-decoration-thickness: var(--focus-ring); text-decoration-color: var(--text); text-underline-offset: 0.14em;
-}
-.card-title a:focus-visible { outline: none; }
-.card:has(.card-title a:focus-visible) { outline: var(--focus-ring) solid var(--signal-ink); outline-offset: 6px; }
-.card-problem { margin-top: var(--s-3); color: var(--text-2); max-width: 44ch; }
-.card-result {
-  margin-top: var(--s-5); padding-top: var(--s-4); border-top: var(--hairline) solid var(--line);
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-4); align-items: start;
-}
-.card-result .big {
-  font-family: var(--font-display); font-variation-settings: "wdth" var(--wdth-figure); font-weight: 780;
-  font-size: var(--step-5); line-height: 0.86; letter-spacing: -0.035em; color: var(--text);
-}
-.card-result p { font-size: var(--step-0); line-height: 1.5; }
-.card-stack { margin-top: var(--s-4); color: var(--text-2); }
-.card-foot { margin-top: auto; padding-top: var(--s-5); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-5); }
-.card-cta { font-weight: 600; font-size: var(--step-0); min-height: var(--tap); display: inline-flex; align-items: center; gap: 6px; }
-.card-cta svg, .card-chapter svg { width: var(--icon); height: var(--icon); transition: transform var(--dur-2) var(--ease); }
-.card:hover .card-cta svg { transform: translateX(3px); }
-.card-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
-.card-links a, .card-chapter a {
-  position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap);
-  font-size: var(--step-0); color: var(--text-2); font-weight: 500;
-}
-.card-links a:hover, .card-chapter a:hover { color: var(--text); }
-.card-chapter { margin-top: var(--s-3); }
-.card-chapter a { color: var(--text); font-weight: 600; }
+.work-intro { color: var(--text-2); max-width: 56ch; }
+.work-intro strong { color: var(--text); font-weight: 600; }
 
-.card--featured { grid-column: 1 / -1; }
+.proj { padding-block: clamp(var(--s-7), 6vw, var(--s-9)); }
+.proj + .proj { border-top: var(--hairline) solid var(--line); }
+.proj.on-deep, .on-deep + .proj { border-top: 0; }
+.proj-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--gutter-wide); align-items: start; }
+.proj-title {
+  font-family: var(--font-display); font-variation-settings: "wdth" 108; font-weight: 800;
+  font-size: var(--step-5); line-height: 1; letter-spacing: -0.02em;
+}
+.proj-tagline {
+  margin-top: var(--s-3); max-width: 34ch;
+  font: 500 var(--step-2)/1.35 var(--font-display); font-variation-settings: "wdth" 100;
+}
+.proj-finding { margin-top: var(--s-4); color: var(--text-2); max-width: 46ch; }
+.proj-finding strong { color: var(--text); font-weight: 600; }
+.proj-quote {
+  max-width: 26ch; letter-spacing: -0.01em;
+  font: 600 var(--step-4)/1.2 var(--font-display); font-variation-settings: "wdth" 100;
+}
+.proj-quote strong { font-weight: 800; }
+.proj-pointer { margin-top: var(--s-4); color: var(--text-2); }
+.proj-meta { margin-top: var(--s-5); }
+.proj-stack { font-size: var(--step-0); color: var(--text-3); max-width: 50ch; }
+.proj-chapter { margin-top: var(--s-2); }
+.proj-chapter a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); font-size: var(--step-0); font-weight: 600; }
+.proj-chapter svg, .proj-links svg { width: var(--icon); height: var(--icon); flex: none; }
+.proj-links { margin-top: var(--s-1); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-5); font-size: var(--step-0); }
+.proj-links a:not(.text-link) { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--text-2); font-weight: 500; }
+.proj-links a:not(.text-link):hover { color: var(--text); }
+.proj--stockz .proj-finding { margin-top: 0; max-width: 58ch; }
+.proj--stockz .proj-fig { margin-top: var(--s-7); }
 @media (min-width: 960px) {
-  .card--featured { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-  .card--featured .card-thumb { grid-column: 1 / span 7; align-self: start; }
-  .card--featured .card-body { grid-column: 8 / span 5; padding-top: 0; }
-  .card--featured .card-title { font-size: var(--step-5); }
-  .card--featured .card-result .big { font-size: var(--step-6); }
+  .work-head { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .proj--toit .proj-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .proj--toit .proj-text { padding-top: var(--s-6); }
+  .proj--toit .proj-fig, .proj--shop .proj-fig { order: -1; }
+  .proj--milan .proj-grid, .proj--stockz .proj-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .proj--job .proj-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .proj--job .proj-fig { padding-top: var(--s-2); }
+  .proj--shop .proj-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
 }
 
-/* Other projects: one row each. The screenshot sits under the title below 600 px, on the left above. */
+/* ---------- Fig. 2 to 5 ---------- */
+/* Every mark is one record of the project's data. The marks are SVG drawn on the server; a dot is a
+   zero-length stroke with round caps, and no stroke scales (vector-effect), so marks keep their size
+   in CSS pixels while the figure stretches. The islands add the tooltip and the keyboard
+   (components/Plot.jsx); each figure's numbers are also in a table, under its caption. */
+.proj-fig { min-width: 0; }
+.proj-fig .fig-legend { margin-top: var(--s-3); }
+.proj-fig-foot { margin-top: var(--s-4); }
+.fig-cap { font-size: var(--step-0); line-height: 1.55; color: var(--text-2); max-width: 75ch; }
+.fig-cap b { color: var(--text); font-weight: 700; }
+.fig-key { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-2) var(--s-5); margin-top: var(--s-3); }
+.proj-fig .fig-key .fig-legend { margin-top: 0; }
+.fig-key-group { flex: 1 1 24rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-2) var(--s-4); }
+.fig-key-group .fig-legend { flex: 1 1 18rem; min-width: 0; }
+.fig-key-title { color: var(--text-2); font-size: var(--step--1); line-height: 1.5; font-weight: 600; }
+.fig-key-errs { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.swatch--dot { width: 8px; height: 8px; margin: 2px; border-radius: 50%; }
+.swatch--sq { width: 8px; height: 8px; margin: 2px; border-radius: 1px; }
+.swatch--big { width: 12px; height: 12px; margin: 0; }
+.swatch--signal { background: var(--signal); }
+.swatch--other { background: var(--data-2); }
+.swatch--context { background: var(--data-1); }
+.swatch--ink { background: var(--text); }
+.swatch--step0 { background: var(--data-5); }
+.swatch--step1 { background: var(--data-4); }
+.swatch--step2 { background: var(--data-2); }
+.swatch--step3 { background: var(--data-1); }
+.swatch--none { box-shadow: inset 0 0 0 1.5px var(--text-3); }
+.swatch--line, .swatch--dash { width: 18px; height: 0; border-top: 2px solid var(--signal); }
+.swatch--dash { border-top: 2px dashed var(--text-3); }
+.swatch--tick { width: 2px; height: 12px; margin-inline: 8px; background: var(--signal); opacity: 0.6; }
+
+/* One tab stop per figure; the tooltip stays inside the plot (Plot.jsx flips it at the edges). */
+.plot { position: relative; -webkit-tap-highlight-color: transparent; }
+.plot:focus-visible { outline-offset: 6px; }
+.tip {
+  position: absolute; left: 0; top: 0; z-index: 2; visibility: hidden; pointer-events: none;
+  width: max-content; max-width: min(260px, 100%); padding: var(--s-2) var(--s-3);
+  background: var(--tip-bg); color: var(--text); border: var(--hairline) solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-menu); font-size: var(--step--1); line-height: 1.4;
+}
+.tip.is-on { visibility: visible; }
+.tip > * { display: block; }
+.tip b { font-weight: 600; font-size: var(--step-0); }
+.tip span { color: var(--text-3); }
+.tip .big { margin: 2px 0; color: var(--text); font: 600 var(--step-1)/1.3 var(--font-display); font-variant-numeric: tabular-nums; }
+.tip .verdict { margin-top: 6px; color: var(--text); font-weight: 600; }
+.tip .verdict.yes { color: var(--signal-ink); }
+
+/* The numbers behind each figure: numbers in mono, the rest in the text face. */
+.data-toggle--fig .table-wrap { margin-top: var(--s-3); }
+.data-toggle--fig table { margin-top: 0; max-width: none; }
+.fig-table caption { text-align: left; padding: var(--s-3) 0; color: var(--text-2); font-size: var(--step--1); line-height: 1.5; }
+.fig-table th, .fig-table td { padding: var(--s-2) var(--s-3) var(--s-2) 0; }
+.fig-table th:last-child, .fig-table td:last-child { padding-right: 0; }
+.fig-table thead th { font: 600 var(--step--1)/1.4 var(--font-text); color: var(--text-2); }
+.fig-table td:last-child { color: inherit; font: inherit; }
+.fig-table td.num { font: 400 var(--step--1)/1.6 var(--font-mono); white-space: nowrap; }
+
+/* Fig. 2, Toit & Trajet: 1,285 communes, 48 in vermilion. Smaller dots in a narrow map. */
+.toit-plot { container-type: inline-size; --dot: 7px; --dot-48: 12px; }
+.toit-map { width: 100%; height: auto; overflow: visible; }
+.toit-map path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.tm-idf { stroke: var(--line); stroke-width: 1px; }
+.tm-dot { stroke-width: var(--dot); }
+.tm-step0 { stroke: var(--data-5); }
+.tm-step1 { stroke: var(--data-4); }
+.tm-step2 { stroke: var(--data-2); }
+.tm-step3 { stroke: var(--data-1); }
+.tm-none { stroke: var(--text-3); }
+.tm-none-hole { stroke: var(--plot-bg); stroke-width: calc(var(--dot) - 3px); }
+.tm-48-halo { stroke: var(--plot-bg); stroke-width: calc(var(--dot-48) + 3px); }
+.tm-48 { stroke: var(--signal); stroke-width: var(--dot-48); }
+.tm-pole { stroke: var(--text); stroke-width: 14px; }
+.tm-pole-hole { stroke: var(--plot-bg); stroke-width: 10px; }
+.tm-pole-core { stroke: var(--text); stroke-width: 4px; }
+.tm-place, .sw-direct {
+  position: absolute; white-space: nowrap; pointer-events: none;
+  text-shadow: 0 0 2px var(--plot-bg), 0 0 2px var(--plot-bg), 0 0 3px var(--plot-bg), 0 0 4px var(--plot-bg);
+}
+.tm-place { font: 600 var(--step-0)/1 var(--font-text); color: var(--text); }
+.tm-place--0 { transform: translate(calc(-100% - 10px), 8px); }
+.tm-place--1 { transform: translate(10px, calc(-100% - 8px)); }
+.tm-ring, .sw-ring {
+  position: absolute; width: calc(var(--dot) + 10px); height: calc(var(--dot) + 10px); pointer-events: none;
+  border: 2px solid var(--text); border-radius: 50%; transform: translate(-50%, -50%);
+}
+.tm-ring.is-big { width: calc(var(--dot-48) + 10px); height: calc(var(--dot-48) + 10px); }
+@container (max-width: 519.98px) {
+  .toit-map, .tm-ring { --dot: 5px; --dot-48: 9px; }
+  .tm-place { font-size: var(--step--1); }
+}
+
+/* Fig. 3, the job market: one square per ad. Four sizes of each block; the widest that fits shows. */
+.wf-pick { min-width: 0; margin: 0 0 var(--s-4); padding: 0; border: 0; }
+.wf-pick legend { padding: 0; margin-bottom: var(--s-2); font-size: var(--step-0); font-weight: 600; }
+.no-js .wf-pick { display: none; }
+.wf-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chip { position: relative; display: inline-flex; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span {
+  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-3);
+  border: var(--hairline) solid var(--ui-border); border-radius: var(--radius); font-size: var(--step-0); font-weight: 500;
+}
+.chip input:hover + span { border-color: var(--text); }
+.chip input:checked + span { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.chip input:focus-visible + span { outline: var(--focus-ring) solid var(--signal-ink); outline-offset: 2px; }
+.wf-defs { position: absolute; width: 0; height: 0; overflow: hidden; forced-color-adjust: none; }
+.waffle { container-type: inline-size; display: grid; gap: var(--s-5); }
+.wf-block.is-dim { opacity: 0.35; }
+.wf-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); margin-bottom: var(--s-2); font-size: var(--step-0); color: var(--text-2); }
+.wf-label b { color: var(--text); font-weight: 600; }
+.wf-pct { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.wf-note { margin-top: var(--s-1); font-size: var(--step--1); color: var(--text-3); }
+.wf-svg { display: none; overflow: hidden; }
+.wf-svg--280 { display: block; }
+.wf-hit { fill: var(--signal); }
+.wf-other { fill: var(--data-1); } /* context: each block's count is in its label and the table */
+@container (min-width: 332px) { .wf-svg--280 { display: none; } .wf-svg--332 { display: block; } }
+@container (min-width: 380px) { .wf-svg--332 { display: none; } .wf-svg--380 { display: block; } }
+@container (min-width: 500px) { .wf-svg--380 { display: none; } .wf-svg--500 { display: block; } }
+@container (min-width: 600px) { .wf-svg--500 { display: none; } .wf-svg--600 { display: block; } }
+@container (min-width: 720px) { .wf-svg--600 { display: none; } .wf-svg--720 { display: block; } }
+
+/* Fig. 4, Stockz: twelve back-test windows, on the deep band. */
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
+.panel { min-width: 0; }
+.panel.is-dim { opacity: 0.35; }
+.panel-h {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-2); margin-bottom: 6px;
+  font-size: var(--step--1); line-height: 1.35; font-variant-numeric: tabular-nums;
+}
+.panel-when { font-weight: 600; color: var(--text); }
+.pz-f { color: var(--signal-ink); }
+.pz-n { color: var(--text-3); }
+.pz-f.is-low, .pz-n.is-low { font-weight: 700; }
+.panels svg { width: 100%; height: auto; overflow: visible; }
+.panels svg * { fill: none; vector-effect: non-scaling-stroke; }
+.pz-frame { stroke: var(--line); stroke-width: 1px; }
+.pz-naive { stroke: var(--text-3); stroke-width: 1.2px; stroke-dasharray: 3 3; }
+.pz-error { stroke: var(--signal); stroke-width: 1.4px; opacity: 0.6; }
+.pz-forecast { stroke: var(--signal); stroke-width: 2px; stroke-linejoin: round; }
+.pz-close { stroke: var(--text); stroke-width: 5px; stroke-linecap: round; }
+@media (min-width: 600px) { .panels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .panels { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1360px) { .panels { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* Fig. 5, ShopWise: one row per retailer, names above the dots below 600 px, on the left above.
+   The widths match the layouts in lib/swarm.js: 280 and 480 px strips at the narrowest. Each row is
+   as tall as its swarm (inline height). */
+.swarm { container-type: inline-size; display: grid; gap: var(--s-1); }
+.sw-row { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.sw-label { font-size: var(--step--1); line-height: 1.35; color: var(--text-3); }
+.sw-label b { margin-right: var(--s-1); font-size: var(--step-0); font-weight: 600; color: var(--text); }
+.sw-n { white-space: nowrap; }
+.sw-strip { position: relative; }
+.sw-svg { width: 100%; overflow: visible; }
+.sw-for--wide { display: none; }
+.sw-svg path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sw-grid { stroke: var(--hair); stroke-width: 1px; stroke-linecap: butt; }
+.sw-dot { stroke: var(--data-2); stroke-width: 5.6px; }
+.sw-hit-halo { stroke: var(--plot-bg); stroke-width: 13px; }
+.sw-hit { stroke: var(--signal); stroke-width: 10px; }
+.sw-direct { font: 600 var(--step--1)/15px var(--font-text); color: var(--signal-ink); }
+.sw-direct--end { transform: translateX(-100%); }
+.sw-direct--middle { transform: translateX(-50%); }
+.sw-ring { --dot: 5.6px; }
+.sw-ring.is-big { --dot: 10px; }
+.sw-axis { position: relative; height: 22px; border-top: var(--hairline) solid var(--axis); }
+.sw-tick { position: absolute; top: 5px; transform: translateX(-50%); font: 400 var(--step--2)/1 var(--font-mono); color: var(--text-3); white-space: nowrap; }
+@container (min-width: 600px) {
+  .sw-row { grid-template-columns: 108px minmax(0, 1fr); column-gap: 12px; }
+  .sw-label b { display: block; }
+  .sw-for--wide { display: block; }
+  .sw-for--narrow { display: none; }
+  .sw-dot { stroke-width: 6.6px; }
+  .sw-hit-halo { stroke-width: 15px; }
+  .sw-hit { stroke-width: 12px; }
+  .sw-ring { --dot: 6.6px; }
+  .sw-ring.is-big { --dot: 12px; }
+}
+
+/* Other projects: one row each. The screenshot sits under the title below 600 px, on the left above.
+   Pictures are 16:10 in a 1 px rule, held from the top left corner (scripts/assets/make-shots.mjs). */
+.other-shot { display: block; margin: 0; border: var(--hairline) solid var(--line); background: var(--surface); overflow: hidden; }
+.other-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
 .others { border-top: var(--hairline) solid var(--text); }
 .other { padding: var(--s-5) 0; border-bottom: var(--hairline) solid var(--line); row-gap: var(--s-2); align-items: start; }
 .other-title { grid-column: 1 / -1; font: 600 var(--step-1)/1.35 var(--font-text); }
@@ -875,7 +1059,7 @@ svg .ln-lane { fill: none; stroke: var(--line); stroke-width: 1; }
 /* Sections below the first screen skip layout and paint until they come near the viewport: the
    first layout of a case study costs half as much. "auto" keeps each section's real height once it
    has been drawn, so the page does not jump when scrolling back. */
-.section, .case-section ~ .case-section, section.chapter {
+.section, .proj, .case-section ~ .case-section, section.chapter {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
@@ -888,5 +1072,19 @@ svg .ln-lane { fill: none; stroke: var(--line); stroke-width: 1; }
   .tl-day.is-on i { background: Highlight; }
   .tl-day i { background: CanvasText; }
   .swatch, .key-box { forced-color-adjust: none; }
+  .plot svg { forced-color-adjust: none; }
+  .tm-dot, .tm-pole, .tm-pole-core, .sw-dot, .pz-close, .pz-naive { stroke: CanvasText; }
+  .tm-48, .sw-hit, .pz-forecast, .pz-error { stroke: Highlight; }
+  .tm-none-hole, .tm-48-halo, .tm-pole-hole, .sw-hit-halo { stroke: Canvas; }
+  .tm-idf, .sw-grid, .pz-frame { stroke: GrayText; }
+  .wf-hit { fill: Highlight; }
+  .wf-other { fill: CanvasText; }
+  .swatch--signal, .swatch--tick { background: Highlight; }
+  .swatch--other, .swatch--context, .swatch--ink, .swatch--step0, .swatch--step1, .swatch--step2, .swatch--step3 { background: CanvasText; }
+  .swatch--line { border-color: Highlight; }
+  .swatch--dash { border-color: CanvasText; }
+  .swatch--none { box-shadow: inset 0 0 0 1.5px CanvasText; }
+  .tm-ring, .sw-ring { border-color: Highlight; }
+  .tip { border-color: CanvasText; }
   mark.todo { border: var(--hairline) solid CanvasText; }
 }

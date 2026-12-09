@@ -1,6 +1,6 @@
-// Home page: hero (with Fig. 1), selected work, other projects, experience, about and contact.
+// Home page: hero (with Fig. 1), selected work (Fig. 2 to 5), other projects, experience, about and contact.
 import { site, profiles } from '../content/site.js'
-import { work, findWork } from '../content/work/index.js'
+import { findWork } from '../content/work/index.js'
 import { dates, counts } from '../data/milan.js'
 import { POSTER } from '../data/poster.js'
 import { Island, Layout, Picture, Section } from '../components/Layout.jsx'
@@ -8,8 +8,8 @@ import { A } from '../components/Link.jsx'
 import { Button } from '../components/Button.jsx'
 import { MilanTable } from '../components/MilanTable.jsx'
 import { OtherProjects } from '../components/OtherProjects.jsx'
-import { ProjectCard } from '../components/ProjectCard.jsx'
 import { TimelineItem } from '../components/TimelineItem.jsx'
+import { WorkSection } from '../components/Work.jsx'
 import HeroFigure from '../islands/HeroFigure.jsx'
 import ContactForm from '../islands/ContactForm.jsx'
 import CopyEmail from '../islands/CopyEmail.jsx'
@@ -263,13 +263,7 @@ export function Home({ route }) {
   return (
     <Layout route={route}>
       <Hero lang={lang} />
-      <Section id="work" title={s.work.title} intro={<Inline text={s.work.intro} lang={lang} />}>
-        <ol className="work-list" role="list">
-          {work.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} lang={lang} featured={i === 0} />
-          ))}
-        </ol>
-      </Section>
+      <WorkSection lang={lang} />
       <OtherProjects lang={lang} />
       <Section id="experience" title={s.experience.title}>
         <ol className="jobs" role="list">

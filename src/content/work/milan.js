@@ -46,6 +46,11 @@ export default {
     kind: 'Anomaly detection · EDA',
     status: 'Academic project, supervised by a professor',
     tagline: 'Can a detector find a city’s unusual days in its mobile traffic, without being told the calendar?',
+    home: {
+      finding:
+        '**99.2%** of the 2,062 anomalies flagged on two channels or more match a known event, against 86.8–97.6% for a single channel.',
+      pointer: 'Its map is [Fig. 1](#fig1), at the top of this page: one column per zone.',
+    },
     cardResult: {
       figure: '99.2%',
       text: 'of the 2,062 anomalies flagged on two channels or more match a known event, against 86.8–97.6% for a single channel.',
@@ -135,6 +140,11 @@ export default {
     kind: 'Détection d’anomalies · EDA',
     status: 'Projet universitaire encadré par une professeure',
     tagline: 'Un détecteur peut-il trouver les jours inhabituels d’une ville dans son trafic mobile, sans connaître le calendrier ?',
+    home: {
+      finding:
+        '**99,2 %** des 2 062 anomalies signalées sur au moins deux canaux correspondent à un événement connu, contre 86,8 à 97,6 % sur un seul canal.',
+      pointer: 'Sa carte est la [Fig. 1](#fig1), en haut de cette page : une colonne par zone.',
+    },
     cardResult: {
       figure: '99,2 %',
       text: 'des 2 062 anomalies signalées sur au moins deux canaux correspondent à un événement connu, contre 86,8 à 97,6 % sur un seul canal.',

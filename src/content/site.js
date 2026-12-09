@@ -93,8 +93,9 @@ export const site = {
     work: {
       title: 'Selected work',
       intro:
-        'Five projects, data engineering first. Each case study covers the data, the architecture, the decisions and what I’d change.',
+        'Five projects, data engineering first. **Every mark in these figures is one record** from the project’s own data: a commune, a job ad, a trading day, a search result. Each case study covers the data, the architecture, the decisions and what I’d change.',
       readCase: 'Read the case study',
+      dataToggle: 'The numbers behind the figure',
       code: 'Code',
       live: 'Live app',
       dashboard: 'Dashboard',
@@ -309,8 +310,9 @@ export const site = {
     work: {
       title: 'Projets choisis',
       intro:
-        'Cinq projets, l’ingénierie de données d’abord. Chaque étude de cas détaille les données, l’architecture, les décisions et ce que je changerais.',
+        'Cinq projets, l’ingénierie de données d’abord. Dans ces figures, **chaque point, chaque carré est un enregistrement** tiré des données du projet : une commune, une offre d’emploi, une séance de bourse, un résultat de recherche. Chaque étude de cas détaille les données, l’architecture, les décisions et ce que je changerais.',
       readCase: 'Lire l’étude de cas',
+      dataToggle: 'Les chiffres derrière la figure',
       code: 'Code',
       live: 'Application en ligne',
       dashboard: 'Tableau de bord',

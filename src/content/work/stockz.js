@@ -50,6 +50,34 @@ export default {
     kind: 'Full-stack · ML',
     status: 'Live',
     tagline: 'Research a stock in one place: a price forecast, news sentiment and a backtest, with no account to create.',
+    home: {
+      finding:
+        'On AMZN, the 30-day forecast missed by **8.48%** on average, against 4.06% for simply assuming the price won’t move: it came closer in 1 window out of 12, and in 14 out of 60 across five stocks. A repeat analysis comes from the cache in 22 ms instead of 1.3 s.',
+      fig: {
+        caption:
+          'AMZN in 12 back-test windows of 30 days, December 2025 to December 2026: 248 trading days, each panel on its own price scale. Above each panel, the day the window starts and its two mean errors. Re-run on 7 December 2026 with the repo’s bench script, which reproduces the saved scores to the hundredth.',
+        label: 'Twelve 30-day back-test windows on AMZN, one panel each. Arrow keys: one window at a time.',
+        legend: {
+          close: 'Actual close, one dot per trading day',
+          forecast: 'Forecast',
+          error: 'That day’s error',
+          naive: '“Price won’t move”',
+          key: 'Mean error of the forecast, then of “won’t move”; the lower in bold',
+        },
+        tip: {
+          errors: '{p} vs {n}',
+          over: 'mean error of the forecast and of “price won’t move”, over {days} trading days',
+          closer: 'The forecast was closer',
+          naiveCloser: '“Won’t move” was closer',
+          say: 'Window {i} of 12, {range}: forecast error {p}, “price won’t move” {n}. {closer}.',
+        },
+        table: {
+          caption: 'AMZN, 12 back-test windows of 30 days: mean absolute percentage error (MAPE)',
+          head: ['Window', 'Trading days', 'Forecast', '“Won’t move”', 'Closer'],
+          closer: ['forecast', '“won’t move”'],
+        },
+      },
+    },
     cardResult: {
       figure: '22 ms',
       text: 'for a repeat analysis from the cache, instead of 1.3 s.',
@@ -128,6 +156,34 @@ export default {
     kind: 'Full-stack · ML',
     status: 'En ligne',
     tagline: 'Étudier une action en un seul endroit : prévision de cours, sentiment des actualités et backtest, sans compte à créer.',
+    home: {
+      finding:
+        'Sur AMZN, la prévision à 30 jours s’est trompée de **8,48 %** en moyenne, contre 4,06 % en supposant simplement que le cours ne bouge pas : elle a fait mieux dans 1 fenêtre sur 12, et dans 14 sur 60 sur l’ensemble de cinq actions. Une analyse déjà faite revient du cache en 22 ms au lieu de 1,3 s.',
+      fig: {
+        caption:
+          'AMZN dans 12 fenêtres de backtest de 30 jours, de décembre 2025 à décembre 2026 : 248 séances, chaque panneau avec sa propre échelle de prix. Au-dessus de chaque panneau, le jour où commence la fenêtre et ses deux erreurs moyennes. Relancé le 7 décembre 2026 avec le script de bench du dépôt, qui retrouve les scores enregistrés au centième près.',
+        label: 'Douze fenêtres de backtest de 30 jours sur AMZN, un panneau chacune. Flèches : une fenêtre à la fois.',
+        legend: {
+          close: 'Clôture réelle, un point par séance',
+          forecast: 'Prévision',
+          error: 'L’erreur du jour',
+          naive: '« Le cours ne bouge pas »',
+          key: 'Erreur moyenne de la prévision, puis de « ne bouge pas » ; la plus faible en gras',
+        },
+        tip: {
+          errors: '{p} contre {n}',
+          over: 'erreur moyenne de la prévision et de « le cours ne bouge pas », sur {days} séances',
+          closer: 'La prévision a fait mieux',
+          naiveCloser: '« Ne bouge pas » a fait mieux',
+          say: 'Fenêtre {i} sur 12, {range} : erreur de la prévision {p}, de « le cours ne bouge pas » {n}. {closer}.',
+        },
+        table: {
+          caption: 'AMZN, 12 fenêtres de backtest de 30 jours : erreur absolue moyenne en pourcentage (MAPE)',
+          head: ['Fenêtre', 'Séances', 'Prévision', '« Ne bouge pas »', 'Meilleure'],
+          closer: ['prévision', '« ne bouge pas »'],
+        },
+      },
+    },
     cardResult: {
       figure: '22 ms',
       text: 'pour une analyse déjà en cache, au lieu de 1,3 s.',

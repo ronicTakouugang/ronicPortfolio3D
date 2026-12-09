@@ -55,6 +55,44 @@ export default {
     kind: 'Data engineering',
     status: 'Prototype · 2026 — pipeline stages 0–3 complete (commune reference, rents, GTFS/r5py travel-time matrix)',
     tagline: 'Where can an apprentice in Île-de-France afford to live without spending hours a day on transit?',
+    home: {
+      finding:
+        '**48 communes** fit both the budget and a one-hour commute for a professionalisation-contract apprentice. For a first-year apprentice on €994 a month: none.',
+      fig: {
+        caption:
+          'One dot per commune: the 1,285 communes of Île-de-France, Paris counted as its 20 arrondissements, by average commute for an apprentice who spends 60% of the time at La Défense and 40% at Université Paris 8, transit plus the walk. The 48 large vermilion dots are where a 25 m² studio also costs under a third of income, for a professionalisation-contract apprentice on €1,875 a month. Hover, tap or focus a dot for the money left each month after rent and energy. Recomputed from the project’s raw data: ANIL rents, ADEME energy certificates, r5py travel times.',
+        label:
+          'Map of the 1,285 communes of Île-de-France for this scenario. The arrow keys go through the 48 communes that pass both tests, from the most money left to the least.',
+        legendTitle: 'Average commute:',
+        the48: 'The 48',
+        steps: ['under 45 min', '45 to 60', '60 to 90', '90 or more'],
+        noRoute: 'no transit route',
+        poles: ['La Défense', 'Université Paris 8'],
+        tip: {
+          left: '{amount} left per month',
+          beforeEnergy: '{amount} left, before energy',
+          rent: 'rent {amount}',
+          energy: 'energy {amount}',
+          noEnergy: 'no energy data for studios here',
+          minutes: '{n} min on average',
+          noRoute: 'no transit route',
+          rank: '{rank} of 48',
+          verdicts: {
+            in: 'One of the 48',
+            far: 'Affordable, but over an hour away',
+            farNoRoute: 'Affordable, but no transit route',
+            rent: 'Within the hour, but rent is over a third of income',
+            both: 'Rent over a third of income, and over an hour away',
+            bothNoRoute: 'Rent over a third of income, and no transit route',
+          },
+        },
+        table: {
+          caption:
+            'The 48 communes, most money left first, for a professionalisation-contract apprentice on €1,875 a month in a 25 m² studio',
+          head: ['Commune (department)', 'Left per month', 'Rent', 'Energy', 'Commute'],
+        },
+      },
+    },
     cardResult: {
       figure: '48',
       text: 'communes fit both the budget and a one-hour commute for a professionalisation-contract apprentice. For a first-year apprentice on €994 a month: none.',
@@ -186,6 +224,44 @@ export default {
     kind: 'Ingénierie de données',
     status: 'Prototype · 2026 — étapes 0 à 3 du pipeline terminées (référentiel des communes, loyers, matrice des temps de trajet GTFS/r5py)',
     tagline: 'Où un alternant peut-il se loger en Île-de-France sans passer des heures dans les transports ?',
+    home: {
+      finding:
+        '**48 communes** tiennent à la fois le budget et un trajet d’une heure pour un alternant en contrat pro. Pour un apprenti de 1re année à 994 € par mois : aucune.',
+      fig: {
+        caption:
+          'Un point par commune : les 1 285 communes d’Île-de-France, Paris compté en 20 arrondissements, selon le temps de trajet moyen d’un alternant qui passe 60 % de son temps à La Défense et 40 % à l’université Paris 8, transports en commun et marche compris. Les 48 gros points vermillon sont celles où un studio de 25 m² coûte aussi moins d’un tiers des revenus, pour un alternant en contrat de professionnalisation payé 1 875 € par mois. Survolez ou touchez un point, ou parcourez la carte au clavier, pour voir le reste à vivre mensuel après loyer et énergie. Recalculé à partir des données brutes du projet : loyers ANIL, diagnostics énergétiques ADEME, temps de trajet r5py.',
+        label:
+          'Carte des 1 285 communes d’Île-de-France pour ce scénario. Les flèches parcourent les 48 communes qui passent les deux tests, du plus grand reste à vivre au plus petit.',
+        legendTitle: 'Trajet moyen :',
+        the48: 'Les 48',
+        steps: ['moins de 45 min', '45 à 60', '60 à 90', '90 ou plus'],
+        noRoute: 'pas de trajet en transports',
+        poles: ['La Défense', 'Université Paris 8'],
+        tip: {
+          left: '{amount} de reste à vivre par mois',
+          beforeEnergy: '{amount} de reste à vivre, hors énergie',
+          rent: 'loyer {amount}',
+          energy: 'énergie {amount}',
+          noEnergy: 'pas de données d’énergie pour les studios ici',
+          minutes: '{n} min en moyenne',
+          noRoute: 'pas de trajet en transports',
+          rank: '{rank} sur 48',
+          verdicts: {
+            in: 'L’une des 48',
+            far: 'Abordable, mais à plus d’une heure',
+            farNoRoute: 'Abordable, mais sans trajet en transports',
+            rent: 'Dans l’heure, mais le loyer dépasse un tiers des revenus',
+            both: 'Loyer au-delà d’un tiers des revenus, et à plus d’une heure',
+            bothNoRoute: 'Loyer au-delà d’un tiers des revenus, et sans trajet en transports',
+          },
+        },
+        table: {
+          caption:
+            'Les 48 communes, du plus grand reste à vivre au plus petit, pour un alternant en contrat de professionnalisation payé 1 875 € par mois, dans un studio de 25 m²',
+          head: ['Commune (département)', 'Reste à vivre', 'Loyer', 'Énergie', 'Trajet'],
+        },
+      },
+    },
     cardResult: {
       figure: '48',
       text: 'communes tiennent à la fois le budget et un trajet d’une heure pour un alternant en contrat pro. Pour un apprenti de 1re année à 994 € par mois : aucune.',

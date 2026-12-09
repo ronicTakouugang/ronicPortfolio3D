@@ -1,4 +1,4 @@
-// Page building blocks: Island, Section, Tags, Picture, Footer and the page Layout.
+// Page building blocks: Island, Section, Picture, Footer and the page Layout.
 import { site, profiles } from '../content/site.js'
 import { A } from './Link.jsx'
 import Header from '../islands/Header.jsx'
@@ -30,21 +30,6 @@ export function Section({ id, title, intro, introClass = 'section-intro', classN
         {children}
       </div>
     </section>
-  )
-}
-
-// Tags: a project's stack as short mono labels separated by dots.
-export function Tags({ items, label, className = '' }) {
-  return (
-    <p className={`tags mono${className ? ` ${className}` : ''}`}>
-      {label && <span className="sr-only">{label}: </span>}
-      {items.map((item, i) => (
-        <span key={item}>
-          {i > 0 && <span aria-hidden="true"> · </span>}
-          {item}
-        </span>
-      ))}
-    </p>
   )
 }
 
