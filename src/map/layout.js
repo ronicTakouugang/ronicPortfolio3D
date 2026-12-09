@@ -5,11 +5,12 @@ export const N = 100
 export const NN = N * N
 export const LEVELS = 12
 
-// Grey ramp, light to mid grey, and the three faces of a flagged column (accent orange).
-export const GREY_LO = [229, 229, 223]
-export const GREY_HI = [146, 148, 154]
+// Column ramp, from a pale tint of the petrol data ramp (#DCE8EE) to between its steps 3 and 4
+// (#186B91), and the three faces of a flagged column: the signal (#E64A1B) on top, darker on the sides.
+export const GREY_LO = [220, 232, 238]
+export const GREY_HI = [24, 107, 145]
 export const FACE_SHADE = { left: 0.8, right: 0.9, top: 1 }
-export const FLAG = { left: [185, 64, 15], right: [226, 80, 26], top: [255, 91, 31] }
+export const FLAG = { left: [166, 52, 18], right: [204, 63, 23], top: [230, 74, 27] }
 // Column width and depth as a share of the grid step: the gaps keep the columns readable.
 export const WIDTH = 0.86
 // Highest device pixel ratio the canvas is drawn at: sharper costs fill rate for little gain.

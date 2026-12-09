@@ -1,4 +1,4 @@
-// Button: primary (orange fill), secondary (outlined) or ghost (text only). Renders a link when it
+// Button: primary (ink fill), secondary (outlined) or ghost (text only). Renders a link when it
 // has an href, a <button> otherwise.
 import { Icon } from './Icon.jsx'
 

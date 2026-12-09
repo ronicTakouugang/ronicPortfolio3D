@@ -84,10 +84,10 @@ export const site = {
         legendHeight: 'Column height: internet traffic',
         north: 'N',
         mapLabel:
-          'Isometric map of Milan made of 10,000 columns. On 1 January 2014, 1,140 zones are flagged in orange, spread across the whole city.',
+          'Isometric map of Milan made of 10,000 columns. On 1 January 2014, 1,140 zones are flagged in vermilion, spread across the whole city.',
         mapLabelDay: {
-          one: 'Isometric map of Milan made of 10,000 columns. On {date}, {count} zone is flagged in orange.',
-          other: 'Isometric map of Milan made of 10,000 columns. On {date}, {count} zones are flagged in orange.',
+          one: 'Isometric map of Milan made of 10,000 columns. On {date}, {count} zone is flagged in vermilion.',
+          other: 'Isometric map of Milan made of 10,000 columns. On {date}, {count} zones are flagged in vermilion.',
         },
         timelineLabel: 'Zones flagged per day, 1 November 2013 to 1 January 2014',
         ticks: { nov: '1 Nov', dec: '1 Dec', christmas: '25 Dec', jan: '1 Jan' },
@@ -305,10 +305,10 @@ export const site = {
         legendHeight: 'Hauteur : trafic internet',
         north: 'N',
         mapLabel:
-          'Carte isométrique de Milan faite de 10 000 colonnes. Le 1er janvier 2014, 1 140 zones sont signalées en orange, dispersées dans toute la ville.',
+          'Carte isométrique de Milan faite de 10 000 colonnes. Le 1er janvier 2014, 1 140 zones sont signalées en vermillon, dispersées dans toute la ville.',
         mapLabelDay: {
-          one: 'Carte isométrique de Milan faite de 10 000 colonnes. Le {date}, {count} zone est signalée en orange.',
-          other: 'Carte isométrique de Milan faite de 10 000 colonnes. Le {date}, {count} zones sont signalées en orange.',
+          one: 'Carte isométrique de Milan faite de 10 000 colonnes. Le {date}, {count} zone est signalée en vermillon.',
+          other: 'Carte isométrique de Milan faite de 10 000 colonnes. Le {date}, {count} zones sont signalées en vermillon.',
         },
         timelineLabel: 'Zones signalées par jour, du 1er novembre 2013 au 1er janvier 2014',
         ticks: { nov: '1er nov.', dec: '1er déc.', christmas: '25 déc.', jan: '1er janv.' },
