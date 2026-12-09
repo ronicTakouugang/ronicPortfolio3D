@@ -5,8 +5,9 @@
 const repo = 'https://github.com/ronicTakouugang/stockz'
 const live = 'https://stockz.vercel.app/'
 // Render’s free tier puts the analysis service to sleep after 15 minutes without traffic. Measured on
-// 9 December 2026, as a new visitor each time: after 21 minutes asleep, the first AI forecast took 62.7 s,
-// and the next one 10.7 s. The pages themselves open at once, so the warning is about the first analysis.
+// 9 December 2026, as a new visitor each time (bench/cold_start.mjs on the repo's bench branch): the first
+// AI forecast took 62.7 s and 59.9 s, the next one 10.7 s and 13.0 s. The pages themselves open at once,
+// so the warning is about the first analysis.
 const liveNote = { en: 'first analysis ~1 min', fr: 'première analyse ~1 min' }
 
 export default {
