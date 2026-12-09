@@ -24,10 +24,10 @@ export default {
       { id: 'raw', stage: 1, row: 1, label: { en: 'one raw CSV', fr: 'un CSV brut' }, sub: { en: 'per source', fr: 'par source' } },
       { id: 'merge', stage: 2, row: 1, label: { en: 'merge, deduplicate', fr: 'fusion, dédoublonnage' } },
       { id: 'clean', stage: 2, row: 2, label: { en: 'contracts, regions, text', fr: 'contrats, régions, texte' } },
-      { id: 'enrich', stage: 3, row: 1, label: { en: '~45 skills, category', fr: '~45 compétences, catégorie' }, sub: { en: 'experience, salary', fr: 'expérience, salaire' } },
+      { id: 'enrich', stage: 3, row: 1, label: { en: '47 skills, category', fr: '47 compétences, catégorie' }, sub: { en: 'experience, salary', fr: 'expérience, salaire' } },
       { id: 'star', stage: 3, row: 2, label: { en: 'star schema', fr: 'schéma en étoile' }, sub: { en: 'skills bridge table', fr: 'table pont des compétences' } },
       { id: 'db', stage: 4, row: 1, label: 'warehouse.db', sub: 'SQLite' },
-      { id: 'tableau', stage: 4, row: 2, label: 'Tableau Public' },
+      { id: 'tableau', stage: 4, row: 2, label: 'Tableau Public', sub: { en: 'an earlier run', fr: 'un passage précédent' } },
     ],
     edges: [
       ['apec', 'raw'], ['ft', 'raw'], ['adzuna', 'raw'], ['raw', 'merge'], ['merge', 'clean'],
@@ -45,12 +45,12 @@ export default {
     tagline: 'What do French employers actually ask of data people? An ETL over three job-ad APIs.',
     cardResult: {
       figure: '8,679',
-      text: 'job ads after deduplication, from APEC, Adzuna and France Travail, checked for about 45 technical skills.',
+      text: 'job ads after deduplication, from APEC, Adzuna and France Travail, checked for 47 skills, 40 of them technical.',
     },
     thumbAlt:
       'Tableau dashboard: the ten most requested technical skills, a heatmap of skills by job category and a map of job ads across France.',
     lede:
-      'A medallion ETL (bronze, silver, gold) that collects data job ads from three official APIs, cleans and enriches them, and loads a star schema that Tableau reads directly.',
+      'A medallion ETL (bronze, silver, gold) that collects data job ads from three official APIs, cleans and enriches them, and loads a star schema into SQLite.',
     context: [
       'In France, data job ads are spread across several job boards, with different formats, fields and duplicates. Reading them one by one says little about the market as a whole.',
     ],
@@ -64,7 +64,7 @@ export default {
     ],
     architecture: {
       caption:
-        'Every layer is written twice: as a CSV and as a table in one SQLite file. Tableau connects to that file directly.',
+        'Every layer is written twice: as a CSV and as a table in one SQLite file. The Tableau dashboard comes from an earlier run.',
     },
     decisions: [
       {
@@ -77,7 +77,7 @@ export default {
       },
       {
         title: 'Every layer is a file and a table',
-        body: 'Each layer is written both as a CSV and as a table in one SQLite file, `warehouse.db`. Any stage can be opened in a spreadsheet or queried in SQL, and Tableau connects to the file with no server to run.',
+        body: 'Each layer is written both as a CSV and as a table in one SQLite file, `warehouse.db`. Any stage can be opened in a spreadsheet or queried in SQL, with no server to run.',
       },
       {
         title: 'Model skills as a bridge table',
@@ -95,7 +95,7 @@ export default {
     results: {
       items: [
         { figure: '8,679', text: 'ads after deduplication: APEC 2,467, Adzuna 4,813, France Travail 1,399.' },
-        { figure: '~45', text: 'technical skills tracked, from Python and SQL to Spark, Power BI and AWS.' },
+        { figure: '47', text: 'skills tracked, 40 of them technical, from Python and SQL to Spark, Power BI and AWS.' },
         { figure: '47%', text: 'of ads give a salary, and 14% an education level. That depends on what each source fills in, not on the pipeline.' },
         { figure: '~181', text: 'work-study (alternance) offers for data analysts and data engineers in Île-de-France.' },
       ],
@@ -123,12 +123,12 @@ export default {
     tagline: 'Qu’attendent vraiment les employeurs français des profils data ? Un ETL sur trois API d’offres d’emploi.',
     cardResult: {
       figure: '8 679',
-      text: 'offres après dédoublonnage, issues de l’APEC, d’Adzuna et de France Travail, passées au crible d’environ 45 compétences techniques.',
+      text: 'offres après dédoublonnage, issues de l’APEC, d’Adzuna et de France Travail, passées au crible de 47 compétences, dont 40 techniques.',
     },
     thumbAlt:
       'Tableau de bord Tableau : les dix compétences techniques les plus demandées, une heatmap des compétences par catégorie de poste et une carte des offres en France.',
     lede:
-      'Un ETL médaillon (bronze, silver, gold) qui collecte des offres d’emploi data via trois API officielles, les nettoie, les enrichit et charge un schéma en étoile que Tableau lit directement.',
+      'Un ETL médaillon (bronze, silver, gold) qui collecte des offres d’emploi data via trois API officielles, les nettoie, les enrichit et charge un schéma en étoile dans SQLite.',
     context: [
       'En France, les offres data sont éparpillées sur plusieurs sites, avec des formats, des champs et des doublons différents. Les lire une par une ne dit pas grand-chose du marché dans son ensemble.',
     ],
@@ -142,7 +142,7 @@ export default {
     ],
     architecture: {
       caption:
-        'Chaque couche est écrite deux fois : en CSV et en table dans un seul fichier SQLite. Tableau se connecte directement à ce fichier.',
+        'Chaque couche est écrite deux fois : en CSV et en table dans un seul fichier SQLite. Le tableau de bord Tableau vient d’un passage précédent.',
     },
     decisions: [
       {
@@ -155,7 +155,7 @@ export default {
       },
       {
         title: 'Chaque couche est un fichier et une table',
-        body: 'Chaque couche est écrite à la fois en CSV et en table dans un seul fichier SQLite, `warehouse.db`. On peut ouvrir n’importe quelle étape dans un tableur ou l’interroger en SQL, et Tableau s’y connecte sans serveur à faire tourner.',
+        body: 'Chaque couche est écrite à la fois en CSV et en table dans un seul fichier SQLite, `warehouse.db`. On peut ouvrir n’importe quelle étape dans un tableur ou l’interroger en SQL, sans serveur à faire tourner.',
       },
       {
         title: 'Modéliser les compétences en table pont',
@@ -173,7 +173,7 @@ export default {
     results: {
       items: [
         { figure: '8 679', text: 'offres après dédoublonnage : APEC 2 467, Adzuna 4 813, France Travail 1 399.' },
-        { figure: '~45', text: 'compétences techniques suivies, de Python et SQL à Spark, Power BI et AWS.' },
+        { figure: '47', text: 'compétences suivies, dont 40 techniques, de Python et SQL à Spark, Power BI et AWS.' },
         { figure: '47 %', text: 'des offres donnent un salaire, et 14 % un niveau d’étude. Cela dépend de ce que chaque source renseigne, pas du pipeline.' },
         { figure: '~181', text: 'offres en alternance de data analyst et de data engineer en Île-de-France.' },
       ],
