@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design pass · two takes on “drawn from my data”</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg: #F7F6F1; --ink: #12191F; --ink-2: #464E55; --line: #D6D6CF; --signal-ink: #C0401C; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1440px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 56px) 80px; }
+  h1 { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .intro { margin: 0 0 12px; color: var(--ink-2); max-width: 76ch; }
+  .short { margin: 0 0 40px; max-width: 76ch; }
+  .short b { color: var(--signal-ink); }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+  article { border-top: 2px solid var(--ink); padding-top: 16px; }
+  h2 { margin: 0; font-size: 22px; }
+  p { margin: 8px 0 16px; color: var(--ink-2); }
+  .shots { display: grid; grid-template-columns: 3fr 1fr; gap: 10px; align-items: start; }
+  .shots img, .work img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .work { margin-top: 10px; }
+  a { color: var(--ink); text-underline-offset: 0.2em; }
+  a.open { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-weight: 600; }
+  :focus-visible { outline: 2px solid var(--signal-ink); outline-offset: 3px; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Design pass: two takes on “drawn from my data”</h1>
+  <p class="intro">Two static mockups of the home page, with the same structure, content and copy. Each project’s screenshot is replaced by a figure built from that project’s own data, in the style of Fig.&nbsp;1, with one petrol ramp and one vermilion signal. Every figure works with the keyboard and has a table under it. Shown at 1440 and 390&nbsp;px. Provenance, the palette and its checks, and how to regenerate are in <a href="README.md">README.md</a>.</p>
+  <p class="short"><b>Two figures fall short of the brief.</b> The job-market figure is a stand-in: the warehouse it needs isn’t in the repository. And no ShopWise product came up at all five retailers: the mouse shown appears at three.</p>
+  <div class="cols">
+    <article>
+      <h2>A · Report</h2>
+      <p>The home page reads like a short report, Fig.&nbsp;1 to Fig.&nbsp;5. Each project has its own layout, with the finding next to its figure: a commune map, two bar panels, a price line with each window’s error, a price strip. Stockz sits in a full-width deep band; Contact is the second one.</p>
+      <div class="shots">
+        <img src="previews/a-report-desktop.webp" width="1440" height="900" alt="Mockup A at 1440 px: the name set wide across the page; text on the left, the Milan figure on the right.">
+        <img src="previews/a-report-mobile.webp" width="390" height="844" alt="Mockup A at 390 px.">
+      </div>
+      <div class="work"><img src="previews/a-report-work.webp" width="1440" height="1200" alt="Mockup A, start of the work section: the Île-de-France commune map, with the 48 communes in vermilion, next to the Toit &amp; Trajet text."></div>
+      <a class="open" href="a-report.html">Open mockup A →</a>
+    </article>
+    <article>
+      <h2>B · Records</h2>
+      <p>Every figure draws its records one by one, like Fig.&nbsp;1’s 10,000 columns: 1,285 communes as dots, 8,679 job ads as squares, 248 trading days in 12 panels, 217 search results in a swarm. Fig.&nbsp;1 runs full width, and the five projects share one deep band.</p>
+      <div class="shots">
+        <img src="previews/b-records-desktop.webp" width="1440" height="900" alt="Mockup B at 1440 px: the name in condensed type on two lines, the text on the right, the Milan figure across the full width.">
+        <img src="previews/b-records-mobile.webp" width="390" height="844" alt="Mockup B at 390 px.">
+      </div>
+      <div class="work"><img src="previews/b-records-work.webp" width="1440" height="1200" alt="Mockup B, start of the work section on a deep background: one dot per commune, with the 48 as larger vermilion dots."></div>
+      <a class="open" href="b-records.html">Open mockup B →</a>
+    </article>
+  </div>
+</main>
+</body>
+</html>
