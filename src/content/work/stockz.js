@@ -4,6 +4,10 @@
 
 const repo = 'https://github.com/ronicTakouugang/stockz'
 const live = 'https://stockz.vercel.app/'
+// Render’s free tier puts the analysis service to sleep after 15 minutes without traffic. Measured on
+// 9 December 2026, as a new visitor each time: after 21 minutes asleep, the first AI forecast took 62.7 s,
+// and the next one 10.7 s. The pages themselves open at once, so the warning is about the first analysis.
+const liveNote = { en: 'first analysis ~1 min', fr: 'première analyse ~1 min' }
 
 export default {
   slug: 'stockz',
@@ -11,7 +15,7 @@ export default {
   // FinBERT only runs on a local install: the Render service answers "Model Offline" (see the README).
   stack: ['Next.js', 'TypeScript', 'FastAPI', 'Prophet', { name: 'FinBERT', note: { en: 'local only', fr: 'en local' } }, 'Gemini', 'MongoDB'],
   thumb: { file: 'stockz.webp', width: 960, height: 600 },
-  links: { code: repo, live },
+  links: { code: repo, live, liveNote },
 
   lineage: {
     stages: {
@@ -88,7 +92,7 @@ export default {
     ],
     results: {
       items: [
-        { figure: 'Live', text: 'at stockz.vercel.app, with the analysis service on Render.' },
+        { figure: 'Live', text: 'at stockz.vercel.app, with the analysis service on Render. On Render’s free tier that service sleeps after 15 minutes without a visit, so the first AI forecast then takes about a minute while it wakes up.' },
         {
           figure: '8.1%',
           text: 'average error (MAPE) of the 30-day forecast, back-tested on Apple, Microsoft, Alphabet, Amazon and Tesla with a new forecast every 30 days from December 2025 to November 2026. Repeating the last close scored 4.6%, and the 95% intervals held the real price only 52% of the time.',
@@ -113,7 +117,7 @@ export default {
       'Show the back-test error next to each forecast in the app, and present it as a trend rather than a price target.',
     ],
     links: [
-      { label: 'Live app', href: live },
+      { label: `Live app (${liveNote.en})`, href: live },
       { label: 'Code on GitHub', href: repo },
     ],
   },
@@ -166,7 +170,7 @@ export default {
     ],
     results: {
       items: [
-        { figure: 'En ligne', text: 'sur stockz.vercel.app, avec le service d’analyse sur Render.' },
+        { figure: 'En ligne', text: 'sur stockz.vercel.app, avec le service d’analyse sur Render. Sur l’offre gratuite de Render, ce service s’endort après 15 minutes sans visite : la première prévision IA prend alors environ une minute, le temps qu’il se réveille.' },
         {
           figure: '8,1 %',
           text: 'd’erreur moyenne (MAPE) sur la prévision à 30 jours, testée sur l’historique d’Apple, Microsoft, Alphabet, Amazon et Tesla, avec une nouvelle prévision tous les 30 jours de décembre 2025 à novembre 2026. Reprendre simplement le dernier cours fait 4,6 %, et les intervalles à 95 % ne contenaient le vrai cours que 52 % du temps.',
@@ -191,7 +195,7 @@ export default {
       'Afficher l’erreur mesurée à côté de chaque prévision dans l’application, et la présenter comme une tendance plutôt qu’un prix cible.',
     ],
     links: [
-      { label: 'Application en ligne', href: live },
+      { label: `Application en ligne (${liveNote.fr})`, href: live },
       { label: 'Code sur GitHub', href: repo },
     ],
   },
