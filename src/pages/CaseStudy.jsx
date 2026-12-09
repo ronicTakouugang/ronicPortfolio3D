@@ -152,8 +152,9 @@ export function CaseStudy({ route }) {
               <dd>
                 {p.stack.map((s) => stackLabel(s, lang)).map((item, i) => (
                   <Fragment key={item}>
-                    {i > 0 && <span aria-hidden="true"> · </span>}
-                    <span>{item}</span>
+                    {i > 0 && <span aria-hidden="true">{'\u00a0·'}</span>}
+                    {i > 0 && ' '}
+                    <span className="tool">{item}</span>
                   </Fragment>
                 ))}
               </dd>

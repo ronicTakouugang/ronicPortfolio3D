@@ -57,9 +57,9 @@ export function Picture({ dir = 'work', name, width, height, widths, alt, sizes,
 export function Footer({ lang }) {
   const s = site[lang]
   return (
-    <footer className="site-footer">
+    <footer className="site-footer on-deep">
       <div className="wrap">
-        <p className="mono">
+        <p>
           © {YEAR} {s.hero.name}
         </p>
         <ul role="list">

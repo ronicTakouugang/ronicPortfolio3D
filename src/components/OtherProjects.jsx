@@ -1,4 +1,5 @@
-// Other projects: a screenshot, one line and one link each, no case study.
+// Other projects: an index on a white band, a small screenshot, one line and one link each, no case
+// study.
 import { site } from '../content/site.js'
 import { others } from '../content/others.js'
 import { A } from './Link.jsx'
@@ -9,10 +10,10 @@ import { loc } from '../lib/text.js'
 export function OtherProjects({ lang }) {
   const o = site[lang].others
   return (
-    <Section id="other-projects" title={o.title} intro={o.intro} className="section--minor">
+    <Section id="other-projects" title={o.title} intro={o.intro} className="section--others">
       <ul className="others" role="list">
         {others.map((p) => (
-          <li className="other grid" key={p.id}>
+          <li className="other" key={p.id}>
             <h3 className="other-title">{loc(p.title, lang)}</h3>
             <Picture
               dir="others"
@@ -21,7 +22,7 @@ export function OtherProjects({ lang }) {
               height={400}
               widths={[320, 640]}
               alt={loc(p.shot, lang)}
-              sizes="(min-width: 960px) 312px, (min-width: 600px) 45vw, (min-width: 520px) 480px, calc(100vw - 40px)"
+              sizes="(min-width: 960px) 176px, (min-width: 600px) 208px, 120px"
               className="other-shot"
             />
             <p className="other-desc">

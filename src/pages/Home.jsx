@@ -125,11 +125,16 @@ function Figure1({ lang }) {
   )
 }
 
+// About: the heading and the bio beside the photo, then education and tools in two columns (three
+// from 960 px: education, then the tools in two).
 function About({ lang }) {
   const a = site[lang].about
   return (
-    <Section id="about" title={a.title}>
-      <div className="grid about-grid">
+    <section className="section section--about" id="about" aria-labelledby="about-title">
+      <div className="wrap grid about-grid">
+        <h2 className="about-title" id="about-title">
+          {a.title}
+        </h2>
         {a.photo && (
           <Picture
             dir="about"
@@ -158,7 +163,7 @@ function About({ lang }) {
               <li key={d.degree}>
                 <span className="degree">{typo(d.degree, lang)}</span>
                 <span className="school">{typo(d.school, lang)}</span>
-                <span className="dates mono">{d.dates}</span>
+                <span className="dates">{d.dates}</span>
               </li>
             ))}
           </ul>
@@ -168,12 +173,13 @@ function About({ lang }) {
           <dl className="skills">
             {a.skills.map((g) => (
               <div key={g.group}>
-                <dt className="mono">{g.group}</dt>
+                <dt>{g.group}</dt>
                 <dd>
                   {g.items.map((item, i) => (
                     <span key={item}>
-                      {i > 0 && <span aria-hidden="true"> · </span>}
-                      {item}
+                      {i > 0 && <span aria-hidden="true">{'\u00a0·'}</span>}
+                      {i > 0 && ' '}
+                      <span className="tool">{item}</span>
                     </span>
                   ))}
                 </dd>
@@ -182,7 +188,7 @@ function About({ lang }) {
           </dl>
         </div>
       </div>
-    </Section>
+    </section>
   )
 }
 
@@ -202,20 +208,19 @@ function Contact({ lang }) {
       title={c.title}
       intro={<Inline text={c.line} lang={lang} />}
       introClass="contact-line"
+      className="section--contact on-deep"
     >
       <div className="grid contact-grid">
         <div className="contact-direct">
-          <span className="label mono" id="email-label">
-            {c.emailLabel}
-          </span>
+          <h3 className="contact-sub">{c.emailLabel}</h3>
           <Island name="CopyEmail" props={copyProps}>
             <CopyEmail {...copyProps} />
           </Island>
           {cv.length > 0 && (
             <div className="contact-cv">
-              <span className="label mono" id="contact-cv-label">
+              <h3 className="contact-sub" id="contact-cv-label">
                 {s.cv.menuLabel}
-              </span>
+              </h3>
               <ul role="list" aria-labelledby="contact-cv-label">
                 {cv.map((file) => (
                   <li key={file.href}>
@@ -229,9 +234,9 @@ function Contact({ lang }) {
             </div>
           )}
           <div className="elsewhere">
-            <span className="label mono" id="elsewhere-label">
+            <h3 className="contact-sub" id="elsewhere-label">
               {c.elsewhere}
-            </span>
+            </h3>
             <ul role="list" aria-labelledby="elsewhere-label">
               {['linkedin', 'github', 'tableau', 'huggingface'].map((k) => (
                 <li key={k}>
@@ -265,7 +270,7 @@ export function Home({ route }) {
       <Hero lang={lang} />
       <WorkSection lang={lang} />
       <OtherProjects lang={lang} />
-      <Section id="experience" title={s.experience.title}>
+      <Section id="experience" title={s.experience.title} className="section--experience">
         <ol className="jobs" role="list">
           {s.experience.items.map((job) => (
             <TimelineItem key={job.company} job={job} lang={lang} />
