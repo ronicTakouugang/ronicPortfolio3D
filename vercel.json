@@ -9,6 +9,7 @@
     { "source": "/all-projects/", "destination": "/en/#work", "permanent": true },
     { "source": "/fr", "destination": "/", "permanent": false },
     { "source": "/fr/", "destination": "/", "permanent": false },
+    { "source": "/fr/:path*/", "destination": "/:path*/", "permanent": false },
     { "source": "/fr/:path*", "destination": "/:path*", "permanent": false }
   ],
   "headers": [
