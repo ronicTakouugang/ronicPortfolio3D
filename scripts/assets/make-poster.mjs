@@ -1,5 +1,5 @@
 // Fig. 1 poster: 1 January 2014 drawn by the site's own WebGL renderer at twice the largest width,
-// flattened on white (the figure band's background) and written as AVIF and WebP at the widths in
+// flattened on the page's paper (#F7F6F1, --bg in site.css) and written as AVIF and WebP at the widths in
 // src/data/poster.js, into public/images/fig1/.
 // Run: node scripts/assets/make-poster.mjs   (see browser.mjs for the two extra packages)
 import fs from 'node:fs'
@@ -35,7 +35,7 @@ await withBrowser(async ({ browser, base }) => {
     { counts, width: POSTER.width, height: POSTER.height },
   )
   const flat = await sharp(Buffer.from(dataUrl.split(',')[1], 'base64'))
-    .flatten({ background: '#FFFFFF' })
+    .flatten({ background: '#F7F6F1' })
     .toBuffer()
   for (const width of POSTER.widths) {
     const img = sharp(flat).resize({ width, kernel: 'lanczos3' })

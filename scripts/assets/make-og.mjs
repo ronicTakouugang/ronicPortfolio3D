@@ -22,18 +22,17 @@ const KICKER = { en: 'Case study', fr: 'Étude de cas' }
 const css = `
 @font-face { font-family: Archivo; src: url(/fonts/archivo-latin-wdth.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
 @font-face { font-family: Plex; src: url(/fonts/ibm-plex-sans-latin-wght.woff2) format('woff2'); font-weight: 100 700; }
-@font-face { font-family: PlexMono; src: url(/fonts/ibm-plex-mono-latin-400.woff2) format('woff2'); font-weight: 400; }
 * { box-sizing: border-box; margin: 0; }
-body { width: 1200px; height: 630px; overflow: hidden; background: #F3F3EF; color: #121316; font-family: Plex;
+body { width: 1200px; height: 630px; overflow: hidden; background: #F7F6F1; color: #12191F; font-family: Plex;
   padding: 44px 64px 40px; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
-.top { display: flex; justify-content: space-between; align-items: center; font: 400 20px/1 PlexMono; color: #5F626A; }
+.top { display: flex; justify-content: space-between; align-items: center; font: 500 20px/1 Plex; color: #464E55; }
 .mark { display: flex; align-items: flex-end; gap: 4px; height: 26px; }
-.mark i { display: block; width: 7px; background: #121316; }
-.mark i:nth-child(1) { height: 11px; } .mark i:nth-child(2) { height: 18px; } .mark i:nth-child(3) { height: 26px; background: #FF5B1F; }
-.foot { margin-top: auto; border-top: 2px solid #121316; padding-top: 14px; display: flex; justify-content: space-between;
-  font: 400 19px/1.2 PlexMono; color: #44474D; }
+.mark i { display: block; width: 7px; background: #12191F; }
+.mark i:nth-child(1) { height: 11px; } .mark i:nth-child(2) { height: 18px; } .mark i:nth-child(3) { height: 26px; background: #E64A1B; }
+.foot { margin-top: auto; border-top: 2px solid #12191F; padding-top: 14px; display: flex; justify-content: space-between;
+  font: 400 19px/1.2 Plex; color: #464E55; }
 .display { font-family: Archivo; font-variation-settings: "wdth" 112; font-weight: 760; letter-spacing: -0.033em; }
-.figure { font-family: Archivo; font-variation-settings: "wdth" 100; font-weight: 780; letter-spacing: -0.035em; color: #B23A07; white-space: nowrap; }
+.figure { font-family: Archivo; font-variation-settings: "wdth" 100; font-weight: 780; letter-spacing: -0.035em; color: #C0401C; white-space: nowrap; }
 `
 
 const mark = '<span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>'
@@ -45,17 +44,17 @@ function homeCard(lang) {
   .name { margin-top: 30px; font-size: 108px; line-height: 0.9; white-space: nowrap; }
   .main { display: grid; grid-template-columns: 1fr 540px; gap: 36px; margin-top: 26px; align-items: start; }
   .role { font: 500 34px/1.2 Plex; letter-spacing: -0.01em; }
-  .status { margin-top: 18px; font: 400 20px/1.45 PlexMono; color: #44474D; }
-  .map { background: #FFFFFF; border: 1px solid #D5D5CE; }
+  .next { margin-top: 18px; font: 400 22px/1.45 Plex; color: #464E55; }
   .map img { width: 100%; display: block; }
-  .cap { margin-top: 8px; font: 400 17px/1.3 PlexMono; color: #5F626A; }
+  .cap { margin-top: 8px; font: 400 18px/1.3 Plex; color: #464E55; }
+  .cap b { font-weight: 600; color: #12191F; }
   </style></head><body>
   <div class="top"><span>${esc(s.meta.siteName)}</span>${mark}</div>
   <h1 class="display name">${esc(s.hero.name)}</h1>
   <div class="main">
-    <div><p class="role">${t(s.hero.role, lang)}</p><p class="status">${t(s.hero.status, lang)}</p></div>
+    <div><p class="role">${t(s.hero.role, lang)}</p><p class="next">${t(s.hero.next, lang)}</p></div>
     <figure><div class="map"><img src="/images/fig1/${POSTER.name}-1280.webp" alt=""></div>
-      <figcaption class="cap">${esc(f.number)} · Milan · ${t(f.ticks.jan, lang)} 2014</figcaption></figure>
+      <figcaption class="cap"><b>${esc(f.number)}.</b> Milan, ${t(f.ticks.jan, lang)} 2014</figcaption></figure>
   </div>
   <div class="foot"><span>${DOMAIN}</span><span>${t(s.work.title, lang)} · ${t(s.nav.experience, lang)} · ${t(s.nav.contact, lang)}</span></div>
   </body></html>`
@@ -67,7 +66,7 @@ function caseCard(p, lang) {
   const figure = plain(c.cardResult.figure)
   const long = plain(c.title).length > 24
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>${css}
-  .kicker { margin-top: 34px; font: 400 21px/1.3 PlexMono; color: #5F626A; }
+  .kicker { margin-top: 34px; font: 500 22px/1.3 Plex; color: #464E55; }
   .title { margin-top: 12px; font-size: ${long ? 76 : 96}px; line-height: 0.96; max-width: 1040px; }
   .result { margin-top: auto; margin-bottom: 28px; display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: start; }
   .result .figure { font-size: ${figure.length > 6 ? 84 : 128}px; line-height: 0.82; }

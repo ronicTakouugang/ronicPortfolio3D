@@ -261,7 +261,7 @@ export default function HeroFigure({ labels, days, howHref, poster, lang }) {
           </picture>
           <canvas ref={canvasRef} aria-hidden="true" />
         </div>
-        <ul className="fig-legend mono" role="list">
+        <ul className="fig-legend" role="list">
           <li>
             <span className="swatch swatch--flag" aria-hidden="true" />
             {labels.legendFlagged}

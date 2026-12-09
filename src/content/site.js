@@ -52,18 +52,13 @@ export const site = {
     cv: { label: 'CV', format: 'PDF', menuLabel: 'Download a CV', files: cvFiles('') },
 
     hero: {
-      status: 'Incoming Data Client Analyst intern at Maison Chaumet, March–August 2027',
-      // Below 720 px, where the line above would wrap.
-      statusShort: 'Intern at Chaumet, March–August 2027',
       name: 'Ronic Takougang',
       role: 'Data engineer & analyst, Paris',
       value:
         'I build the pipelines between raw data and a decision: ingestion, modelling and tests, then the dashboard someone actually opens.',
-      proofLabel: 'Recent volumes',
-      proof: [
-        { value: '3.29 M', label: 'energy certificates loaded' },
-        { value: '8,679', label: 'job ads from 3 APIs' },
-      ],
+      // One paragraph under the value; the Open Graph card uses the first sentence alone.
+      next: 'From March to August 2027, I’ll be a Data Client Analyst intern at Maison Chaumet.',
+      recently: 'Recently: **3.29 million** energy certificates loaded and **8,679** job ads pulled from three APIs.',
       primaryCta: 'See selected work',
       figure: {
         number: 'Fig. 1',
@@ -274,17 +269,12 @@ export const site = {
     cv: { label: 'CV', format: 'PDF', menuLabel: 'Télécharger un CV', files: cvFiles('_FR') },
 
     hero: {
-      status: 'Je rejoins Maison Chaumet de mars à août 2027, en stage de Data Client Analyst',
-      statusShort: 'Stage chez Chaumet, mars–août 2027',
       name: 'Ronic Takougang',
       role: 'Data engineer & data analyst, Paris',
       value:
         'Je construis les pipelines qui mènent de la donnée brute à une décision : ingestion, modélisation et tests, puis le tableau de bord qu’on ouvre vraiment.',
-      proofLabel: 'Volumes récents',
-      proof: [
-        { value: '3,29 M', label: 'diagnostics énergétiques chargés' },
-        { value: '8 679', label: 'offres d’emploi issues de 3 API' },
-      ],
+      next: 'Je rejoins Maison Chaumet de mars à août 2027, en stage de Data Client Analyst.',
+      recently: 'Récemment : **3,29 millions** de diagnostics énergétiques chargés et **8 679** offres d’emploi récupérées via trois API.',
       primaryCta: 'Voir les projets',
       figure: {
         number: 'Fig. 1',

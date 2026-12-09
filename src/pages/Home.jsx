@@ -24,15 +24,6 @@ function Hero({ lang }) {
   return (
     <section className="hero" aria-labelledby="hero-name">
       <div className="wrap">
-        <p className="status">
-          <span className="dot" aria-hidden="true" />
-          <span className="status-text status-text--long">
-            <Inline text={h.status} lang={lang} />
-          </span>
-          <span className="status-text status-text--short">
-            <Inline text={h.statusShort} lang={lang} />
-          </span>
-        </p>
         <h1 className="hero-name" id="hero-name">
           {h.name}
         </h1>
@@ -41,6 +32,9 @@ function Hero({ lang }) {
             <p className="hero-role">{typo(h.role, lang)}</p>
             <p className="hero-value">
               <Inline text={h.value} lang={lang} />
+            </p>
+            <p className="hero-next">
+              <Inline text={h.next} lang={lang} /> <Inline text={h.recently} lang={lang} />
             </p>
             <div className="hero-ctas">
               <Button href="#work" icon="arrow">
@@ -58,19 +52,6 @@ function Hero({ lang }) {
                   </A>
                 </li>
               </ul>
-            </div>
-            <div className="hero-volumes">
-              <p className="hero-volumes-label mono" id="volumes-label">
-                {h.proofLabel}
-              </p>
-              <dl aria-labelledby="volumes-label">
-                {h.proof.map((p) => (
-                  <div key={p.label}>
-                    <dt>{typo(p.label, lang)}</dt>
-                    <dd>{typo(p.value, lang)}</dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           </div>
           <Figure1 lang={lang} />
@@ -121,9 +102,8 @@ function Figure1({ lang }) {
   return (
     <figure className="hero-fig" id="fig1" aria-labelledby="fig1-title">
       <div className="fig-head">
-        <p className="fig-num mono">{f.number}</p>
         <h2 className="fig-headline" id="fig1-title">
-          <Inline text={f.headline} lang={lang} />
+          <b className="fig-num">{f.number}.</b> <Inline text={f.headline} lang={lang} />
         </h2>
       </div>
       <Island name="HeroFigure" props={props}>
