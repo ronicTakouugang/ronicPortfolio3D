@@ -33,9 +33,10 @@ export default defineConfig([
     extends: [js.configs.recommended],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: globals.node },
   },
-  // The asset scripts also run code inside the page (page.evaluate), where browser globals exist.
+  // The asset scripts and the design-pass tools also run code inside the page (page.evaluate), where
+  // browser globals exist.
   {
-    files: ['scripts/assets/*.mjs'],
+    files: ['scripts/assets/*.mjs', 'docs/redesign/design-pass/tools/*.mjs'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 ])

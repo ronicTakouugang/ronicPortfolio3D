@@ -1,0 +1,196 @@
+/*
+  Design pass · shared base for both mockups. Fonts are the site's own files (public/fonts).
+  Palette "petrol & vermilion": one data ramp (petrol, light to dark), one signal (vermilion),
+  paper and a deep petrol for full-width sections. Contrast ratios are WCAG 2.2; the ramp and the
+  signal were run through the dataviz validator (see README.md, "Palette").
+*/
+@font-face { font-family: "Archivo"; src: url("../../../../public/fonts/archivo-latin-wdth.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../../../../public/fonts/ibm-plex-sans-latin-wght.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../../../../public/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  /* surfaces and ink, on paper */
+  --paper: #F7F6F1;
+  --surface: #FFFFFF;
+  --ink: #12191F;      /* 16.4:1 on paper */
+  --ink-2: #464E55;    /* 7.8:1 */
+  --ink-3: #5C656B;    /* 5.5:1 */
+  --line: #D6D6CF;     /* decorative hairlines */
+  --hair: #E3E3DD;     /* gridlines */
+  --axis: #A9ADB0;
+  --ui-border: #80868C;/* 3.4:1, controls */
+  /* data: petrol ramp, light to dark; the light end clears 2:1 on paper */
+  --data-1: #6BB9DF;   /* 2.0:1 */
+  --data-2: #3899C5;   /* 3.0:1 */
+  --data-3: #0F7BA7;   /* 4.4:1 */
+  --data-4: #016085;   /* 6.4:1 */
+  --data-5: #034866;   /* 9.1:1 */
+  --data-na: #E4E5E1;  /* no data */
+  /* the one signal colour */
+  --signal: #E64A1B;   /* marks: 3.6:1 on paper, 3.9:1 on white; ink on it 4.5:1 */
+  --signal-ink: #C0401C; /* as text and focus ring: 4.9:1 on paper */
+  --signal-soft: #F9D8CB;
+  /* deep */
+  --deep: #0D1E27;
+  --deep-2: #14293A;
+  --plot-bg: var(--paper);
+  --tip-bg: var(--surface);
+  --tip-line: var(--line);
+
+  --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --margin: clamp(20px, 5vw, 72px);
+  --gutter: clamp(16px, 2vw, 28px);
+  --wrap: 1440px;
+  --measure: 64ch;
+  --radius: 2px;
+}
+
+/* Deep sections: the same roles, stepped for the dark surface. The ramp flips (dark = low) so that
+   "low" always sits close to the background. Validated against #0D1E27. */
+.on-deep {
+  color-scheme: dark;
+  background: var(--deep);
+  color: var(--ink);
+  --ink: #EBEFF2;      /* 14.7:1 on deep */
+  --ink-2: #BBC6CD;    /* 9.8:1 */
+  --ink-3: #99A7B0;    /* 6.9:1 */
+  --line: #2A3F4B;
+  --hair: #1D323D;
+  --axis: #4A606B;
+  --ui-border: #7C8D97;
+  --data-1: #016085;   /* 2.5:1 on deep */
+  --data-2: #0F7BA7;
+  --data-3: #3899C5;
+  --data-4: #6BB9DF;
+  --data-5: #A2D6F0;
+  --data-na: #1B313C;
+  --signal: #F0662B;   /* 5.4:1 on deep; ink on it 5.6:1 */
+  --signal-ink: #F0662B;
+  --plot-bg: var(--deep);
+  --tip-bg: #F7F6F1;
+  --tip-line: #F7F6F1;
+}
+/* the tooltip stays paper-coloured on deep: it takes back the paper inks */
+.on-deep .tip { --ink: #12191F; --ink-2: #464E55; --ink-3: #5C656B; --signal-ink: #C0401C; color: var(--ink); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--font-text); -webkit-font-smoothing: antialiased; }
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--signal-ink); outline-offset: 3px; border-radius: var(--radius); }
+::selection { background: var(--signal-soft); color: #12191F; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--margin); }
+p { margin: 0 0 1em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; line-height: 1.02; letter-spacing: -0.01em; }
+.tab { font-variant-numeric: tabular-nums; }
+
+/* header (unchanged structure) */
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { font: 700 1.0625rem/1 var(--font-display); font-stretch: 110%; text-decoration: none; margin-right: auto; }
+.nav { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-size: 0.9375rem; }
+.nav a:hover { text-decoration: underline; }
+.hdr-cv { display: inline-flex; white-space: nowrap; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--ui-border); border-radius: var(--radius); font-weight: 600; font-size: 0.875rem; text-decoration: none; }
+.lang { display: flex; gap: 2px; font-size: 0.8125rem; }
+.lang a, .lang span { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; text-decoration: none; }
+.lang span { background: var(--ink); color: var(--paper); border-radius: var(--radius); font-weight: 600; }
+@media (max-width: 860px) { .nav { display: none; } }
+
+/* buttons and link rows */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; background: var(--ink); color: var(--paper); border-radius: var(--radius); font-weight: 600; font-size: 0.9375rem; text-decoration: none; }
+.btn:hover { background: #000; text-decoration: none; }
+.on-deep .btn { background: var(--ink); color: var(--deep); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 0; padding: 0; font-size: 0.9375rem; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; }
+.links .case { font-weight: 600; }
+.ext::after { content: " ↗"; font-size: 0.85em; }
+.arrow::after { content: " →"; }
+
+/* figures */
+figure { margin: 0; }
+.plot { position: relative; }
+.plot > svg:focus-visible, .plot > canvas:focus-visible, .plot > .panels:focus-visible, .plot > .waffle:focus-visible { outline: 2px solid var(--signal-ink); outline-offset: 6px; }
+.svg text { font-family: var(--font-text); fill: var(--ink-2); }
+.svg .tick { font: 400 12px/1 var(--font-mono); fill: var(--ink-3); }
+.svg .head { font: 600 13px/1 var(--font-text); fill: var(--ink); }
+.svg .row-label { font: 600 15px/1 var(--font-text); fill: var(--ink); }
+.svg .row-note { font: 400 12px/1 var(--font-text); fill: var(--ink-3); }
+.svg .value { font: 500 14px/1 var(--font-text); font-variant-numeric: tabular-nums; fill: var(--ink); }
+.svg .direct { font: 600 14px/1 var(--font-text); fill: var(--ink-2); paint-order: stroke; stroke: var(--plot-bg); stroke-width: 4px; stroke-linejoin: round; }
+.svg .direct.signal { fill: var(--signal-ink); }
+.svg .map-label { font: 600 22px/1 var(--font-text); fill: var(--ink); paint-order: stroke; stroke: var(--plot-bg); stroke-width: 6px; stroke-linejoin: round; }
+.svg .map-label.quiet { font-weight: 500; fill: var(--ink-2); }
+.svg .panel-date { font: 600 15px/1 var(--font-text); fill: var(--ink); }
+.svg .panel-err { font: 400 14px/1 var(--font-mono); fill: var(--ink-3); }
+.svg .panel-err.win { fill: var(--signal-ink); }
+.cv { display: block; }
+
+/* one square per record (job ads) */
+.waffle { display: grid; gap: 18px; }
+.wf-label { margin: 0 0 8px; font-size: 0.875rem; color: var(--ink-2); }
+.wf-label b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.wf-group.dim { opacity: 0.35; }
+
+/* small multiples (Stockz windows) */
+.panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; }
+.panel.dim { opacity: 0.35; }
+.panel-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; margin: 0 0 6px; font-size: 0.8125rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.panel-h .when { font-weight: 600; color: var(--ink); }
+.panel-h .f { color: var(--signal-ink); }
+.panel-h .n { color: var(--ink-3); }
+.panel-h .low { font-weight: 700; }
+@media (max-width: 700px) { .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.tip { position: absolute; z-index: 5; pointer-events: none; opacity: 0; max-width: 260px; padding: 10px 12px; background: var(--tip-bg); color: var(--ink); border: 1px solid var(--tip-line); border-radius: var(--radius); box-shadow: 0 6px 20px rgb(18 25 31 / 0.16); font-size: 0.8125rem; line-height: 1.4; }
+.tip.on { opacity: 1; }
+.tip b { display: block; font-weight: 600; font-size: 0.875rem; margin-bottom: 2px; }
+.tip b i { font-style: normal; font-weight: 400; color: var(--ink-3); }
+.tip span { display: block; color: var(--ink-3); }
+.tip .big { color: var(--ink); font: 600 1.125rem/1.3 var(--font-display); font-variant-numeric: tabular-nums; margin: 2px 0; }
+.tip .big i { font-style: normal; font-weight: 400; font-family: var(--font-text); font-size: 0.875rem; color: var(--ink-3); }
+.tip .verdict { margin-top: 6px; color: var(--ink); font-weight: 600; }
+.tip .verdict.yes { color: var(--signal-ink); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 0; padding: 0; font-size: 0.8125rem; color: var(--ink-2); }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.legend .sw { width: 14px; height: 14px; border-radius: 2px; flex: none; }
+.legend .sw.na { box-shadow: inset 0 0 0 1px var(--line); }
+.legend .sw.signal { background: var(--signal); }
+.legend .sw.line { height: 0; border-top: 2px solid var(--ink); border-radius: 0; }
+.legend .sw.dash { height: 0; border-top: 2px dashed var(--ink-2); border-radius: 0; }
+.legend .sw.dot { width: 10px; height: 10px; border-radius: 50%; }
+.legend .sw.dot.big { width: 13px; height: 13px; }
+.legend .sw.tick { width: 2px; height: 14px; border-radius: 0; background: var(--signal); }
+
+/* the numbers behind a figure */
+details.data { margin-top: 14px; font-size: 0.875rem; }
+details.data summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; }
+details.data summary::-webkit-details-marker { display: none; }
+details.data summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border: 1px solid var(--ui-border); border-radius: 2px; font: 400 14px/1 var(--font-mono); }
+details.data[open] summary::before { content: "−"; }
+details.data .scroll { max-height: 340px; overflow: auto; border-top: 1px solid var(--line); }
+details.data table { width: 100%; border-collapse: collapse; }
+details.data caption { text-align: left; color: var(--ink-3); padding: 8px 0; }
+details.data th, details.data td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+details.data th { font-weight: 600; position: sticky; top: 0; background: var(--plot-bg); }
+details.data td.n { font-family: var(--font-mono); font-size: 0.8125rem; text-align: right; white-space: nowrap; }
+details.data th.n { text-align: right; }
+
+/* forms (static: this mockup sends nothing) */
+.field { display: grid; gap: 6px; margin-bottom: 18px; }
+.field label { font-weight: 600; font-size: 0.9375rem; }
+.field .hint { font-size: 0.8125rem; color: var(--ink-3); }
+.field input, .field textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--ui-border); border-radius: var(--radius); min-height: 48px; padding: 10px 12px; width: 100%; }
+.on-deep .field input, .on-deep .field textarea { background: #0A1820; }
+.field textarea { min-height: 140px; resize: vertical; }
+
+.mock-note { background: #FFF4C2; color: #12191F; font-size: 0.8125rem; padding: 10px var(--margin); border-bottom: 1px solid #E8D98A; }
+.mock-note a { font-weight: 600; }
+.stand-in { display: inline-block; margin-top: 8px; padding: 4px 8px; background: #FFF4C2; color: #12191F; font-size: 0.8125rem; border-radius: 2px; }

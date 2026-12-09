@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design pass · A · Report · mockup</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  /* ---------- A · Report: the home page reads as a short report, Fig. 1 to Fig. 5 ---------- */
+  .hero { padding: clamp(28px, 4vw, 56px) 0 clamp(48px, 6vw, 88px); }
+  .hero h1 { font-size: clamp(3rem, 1rem + 7vw, 7.25rem); font-weight: 800; font-stretch: 112%; letter-spacing: -0.03em; line-height: 0.9; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 72px); margin-top: clamp(20px, 2.5vw, 36px); align-items: start; }
+  .role { font: 650 clamp(1.25rem, 1rem + 0.9vw, 1.75rem)/1.2 var(--font-display); font-stretch: 104%; margin: 0 0 16px; }
+  .value { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem); line-height: 1.5; margin-bottom: 18px; }
+  .next { color: var(--ink-2); max-width: 44ch; }
+  .next strong { color: var(--ink); font-weight: 600; }
+  .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 26px; }
+  .fig1 img { width: 100%; height: auto; aspect-ratio: 2 / 1; margin-top: -2%; }
+  .fig1 .legend { margin: 4px 0 18px; }
+  .fig1 .legend .sw.col { background: var(--data-3); width: 8px; height: 16px; }
+  .cap-title { font: 600 clamp(1.125rem, 1rem + 0.45vw, 1.375rem)/1.3 var(--font-display); max-width: 36ch; margin: 0 0 14px; }
+  .cap-title b, .fig-cap b { font-weight: 700; }
+  .fig-cap { font-size: 0.875rem; line-height: 1.55; color: var(--ink-2); max-width: 74ch; margin: 14px 0 0; }
+  .fig-cap b { color: var(--ink); }
+  .days { margin-top: 6px; }
+
+  .work { border-top: 1px solid var(--line); padding-top: clamp(56px, 7vw, 112px); }
+  .work-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 72px); align-items: end; }
+  .work-head h2 { font-size: clamp(2.25rem, 1.3rem + 2.8vw, 3.75rem); font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; }
+  .work-head p { margin: 0; color: var(--ink-2); max-width: 56ch; font-size: 1.125rem; }
+
+  .proj { padding-block: clamp(48px, 6vw, 104px); }
+  .proj + .proj:not(.on-deep):not(.after-deep) { border-top: 1px solid var(--line); }
+  .proj h3 { font-size: clamp(2rem, 1.2rem + 2.4vw, 3.375rem); font-weight: 800; font-stretch: 108%; letter-spacing: -0.02em; }
+  .tagline { font: 500 clamp(1.125rem, 1rem + 0.5vw, 1.375rem)/1.35 var(--font-display); margin: 14px 0 20px; max-width: 34ch; }
+  .finding { color: var(--ink-2); max-width: 46ch; }
+  .finding strong { color: var(--ink); font-weight: 600; }
+  .stack { font-size: 0.9375rem; color: var(--ink-3); margin-bottom: 10px; }
+  .chapter { margin: 0 0 6px; }
+  .chapter a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; }
+
+  /* Toit & Trajet: the map leads */
+  .toit { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
+  .toit .text { padding-top: clamp(0px, 3vw, 40px); }
+  .toit .legend { margin-top: 14px; }
+  .toit figure, .shop figure { order: -1; }
+
+  /* Milan: no new figure; its figure is Fig. 1 */
+  .milan { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
+  .milan .quote { font: 600 clamp(1.5rem, 1.1rem + 1.5vw, 2.375rem)/1.2 var(--font-display); font-stretch: 100%; letter-spacing: -0.01em; margin: 0 0 18px; max-width: 26ch; }
+  .milan .quote strong { font-weight: 800; }
+  .milan .pointer { color: var(--ink-2); }
+
+  /* Job market: text first, wide bars */
+  .job { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
+  .job figure { padding-top: 8px; }
+  .job .legend { margin-top: 12px; }
+
+  /* Stockz: the deep band */
+  .proj.on-deep { padding-block: clamp(56px, 7vw, 112px); }
+  .stockz-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 72px); align-items: end; margin-bottom: clamp(28px, 3vw, 44px); }
+  .stockz-head .finding { max-width: 58ch; margin: 0; color: var(--ink-2); font-size: 1.125rem; }
+  .stockz .legend { margin-top: 10px; }
+  .stockz .bottom { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); margin-top: 18px; align-items: start; }
+
+  /* ShopWise: figure first */
+  .shop { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
+  .shop .legend { margin-top: 10px; }
+
+  /* other projects: a compact index on white */
+  .others { background: var(--surface); border-block: 1px solid var(--line); padding-block: clamp(40px, 5vw, 72px); }
+  .others-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin-bottom: 24px; }
+  .others h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 700; font-stretch: 104%; }
+  .others-head p { margin: 0; color: var(--ink-3); }
+  .others ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); }
+  .others li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; padding: 18px 0; border-top: 1px solid var(--hair); }
+  .others img { width: 112px; height: 70px; object-fit: cover; object-position: top; border: 1px solid var(--line); }
+  .others h3 { font: 600 1.0625rem/1.3 var(--font-text); }
+  .others p { margin: 4px 0 2px; font-size: 0.9375rem; color: var(--ink-2); }
+  .others a.go { font-size: 0.875rem; display: inline-flex; min-height: 44px; align-items: center; }
+
+  /* experience: the title holds the left column */
+  .exp { padding-block: clamp(64px, 8vw, 128px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4vw, 72px); }
+  .exp h2 { font-size: clamp(2.75rem, 1.2rem + 4.6vw, 5.5rem); font-weight: 800; font-stretch: 75%; letter-spacing: -0.02em; line-height: 0.9; }
+  .jobs { list-style: none; margin: 0; padding: 0; }
+  .jobs > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 8px 28px; padding: 26px 0; border-top: 1px solid var(--line); }
+  .jobs > li:first-child { border-top: 2px solid var(--ink); }
+  .when { font-size: 0.875rem; color: var(--ink-3); }
+  .when span { display: block; }
+  .jobs h3 { font: 600 1.25rem/1.3 var(--font-display); }
+  .jobs .co { color: var(--ink-2); margin: 2px 0 10px; }
+  .jobs ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); font-size: 0.9375rem; }
+  .jobs ul li { margin-bottom: 6px; }
+
+  /* about: portrait and words, title set small and inline */
+  .about { border-top: 1px solid var(--line); padding-block: clamp(56px, 7vw, 112px); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+  .about img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .about h2 { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); font-weight: 800; font-stretch: 110%; margin-bottom: 18px; }
+  .about .bio p { font-size: 1.125rem; line-height: 1.6; }
+  .about h3 { font: 600 1rem/1.3 var(--font-text); margin: 0 0 10px; }
+  .edu, .skills { list-style: none; margin: 0 0 28px; padding: 0; font-size: 0.9375rem; }
+  .edu li { padding: 10px 0; border-top: 1px solid var(--hair); }
+  .edu b { display: block; font-weight: 600; }
+  .edu span { color: var(--ink-3); }
+  .skills { display: grid; gap: 8px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0 0 6px; color: var(--ink-2); }
+
+  /* contact: the second deep band */
+  .contact { padding-block: clamp(64px, 8vw, 128px); }
+  .contact .lead { font: 700 clamp(2rem, 1.1rem + 3vw, 3.75rem)/1.04 var(--font-display); font-stretch: 104%; letter-spacing: -0.02em; max-width: 20ch; margin: 0 0 clamp(32px, 4vw, 56px); }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 72px); }
+  .contact h3 { font: 600 1rem/1.3 var(--font-text); margin: 0 0 8px; color: var(--ink-2); }
+  .email { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .email a { font: 600 clamp(1.125rem, 1rem + 0.6vw, 1.5rem)/1.2 var(--font-display); }
+  .copy { min-height: 44px; padding: 0 14px; background: transparent; color: var(--ink); border: 1px solid var(--ui-border); border-radius: 2px; font: 600 0.875rem/1 var(--font-text); }
+  .rows { list-style: none; margin: 0 0 28px; padding: 0; }
+  .rows a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-top: 1px solid var(--line); text-decoration: none; }
+  .rows a:hover span:first-child { text-decoration: underline; }
+  .rows .host { color: var(--ink-3); font-size: 0.875rem; }
+  .send { min-height: 48px; padding: 0 24px; background: var(--signal); color: #12191F; border: 0; border-radius: 2px; font: 600 0.9375rem/1 var(--font-text); }
+  .site-footer { padding: 28px 0 40px; font-size: 0.875rem; color: var(--ink-3); }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .site-footer .wrap > :first-child { margin-right: auto; }
+
+  @media (max-width: 960px) {
+    .hero-grid, .work-head, .toit, .milan, .job, .stockz-head, .stockz .bottom, .shop, .exp, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    .toit .text { padding-top: 0; }
+    .toit figure, .shop figure { order: 0; }
+    .about { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .about .facts { grid-column: 1 / -1; }
+    .others ul { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .about { grid-template-columns: minmax(0, 1fr); }
+    .about img { max-width: 220px; }
+    .jobs > li { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<p class="mock-note">Mockup A · <b>Report</b>. Static page, real data; links go nowhere and the form sends nothing. <a href="index.html">Both mockups and notes</a></p>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">Ronic Takougang</a>
+    <ul class="nav" role="list"><li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+    <a class="hdr-cv" href="#contact">CV PDF</a>
+    <div class="lang"><a href="#" lang="fr" aria-label="Lire cette page en français">FR</a><span aria-current="true">EN</span></div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap">
+      <h1 id="name">Ronic Takougang</h1>
+      <div class="hero-grid">
+        <div>
+          <p class="role">Data engineer &amp; analyst, Paris</p>
+          <p class="value">I build the pipelines between raw data and a decision: ingestion, modelling and tests, then the dashboard someone actually opens.</p>
+          <p class="next">From March to August 2027, I’ll be a Data Client Analyst intern at Maison Chaumet. Lately: <strong class="tab">3.29&nbsp;million</strong> energy certificates loaded, and <strong class="tab">8,679</strong> job ads pulled from three APIs.</p>
+          <div class="ctas">
+            <a class="btn arrow" href="#work">See selected work</a>
+            <ul class="links" role="list"><li><a class="ext" href="#">LinkedIn</a></li><li><a class="ext" href="#">GitHub</a></li></ul>
+          </div>
+        </div>
+        <figure class="fig1" id="fig1" aria-labelledby="fig1-title">
+          <img src="assets/fig1-petrol-1720.webp" srcset="assets/fig1-petrol-960.webp 960w, assets/fig1-petrol-1720.webp 1720w" sizes="(max-width: 960px) calc(100vw - 40px), 54vw" width="1720" height="860" alt="Isometric map of Milan made of 10,000 columns. On 1 January 2014, 1,140 zones are flagged in vermilion, spread across the whole city.">
+          <ul class="legend" role="list">
+            <li><span class="sw signal"></span>Flagged zone</li>
+            <li><span class="sw col"></span>Column height and colour: internet traffic</li>
+          </ul>
+          <figcaption>
+            <p class="cap-title" id="fig1-title"><b>Fig. 1.</b> My anomaly detector found Christmas and New Year on its own, across 10,000 telecom zones in Milan.</p>
+            <div class="days" data-fig="milan"><div data-plot></div></div>
+            <p class="fig-cap">Bars: zones whose day broke their usual weekday pattern (z&nbsp;&gt;&nbsp;3), 1&nbsp;November 2013 to 1&nbsp;January 2014. A median day has 4; 25&nbsp;December has 423; 1&nbsp;January, 1,140. The calendar was only used afterwards, to check. 11–20&nbsp;December is missing from the export. Data: Telecom Italia, ODbL. <a class="arrow" href="#">How the detector works</a></p>
+            <div data-table="milan"></div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap work-head">
+      <h2 id="work-title">Selected work</h2>
+      <p>Five projects, data engineering first. Every figure here is drawn from the project’s own data; each case study covers the data, the architecture, the decisions and what I’d change.</p>
+    </div>
+
+    <!-- Toit & Trajet -->
+    <article class="proj wrap toit" aria-labelledby="t-title">
+      <div class="text">
+        <h3 id="t-title">Toit &amp; Trajet</h3>
+        <p class="tagline">Where can an apprentice in Île-de-France afford to live without spending hours a day on transit?</p>
+        <p class="finding"><strong>48 communes</strong> fit both the budget and a one-hour commute for a professionalisation-contract apprentice. For a first-year apprentice on €994 a month: none.</p>
+        <p class="stack">PostgreSQL + PostGIS, Airflow, dbt, r5py, FastAPI, React</p>
+        <p class="chapter"><a class="arrow" href="#">Includes the chapter on train punctuality</a></p>
+        <ul class="links" role="list"><li><a class="case arrow" href="#">Read the case study</a></li><li><a class="ext" href="#">Code</a></li></ul>
+      </div>
+      <figure data-fig="toit" aria-labelledby="t-cap">
+        <div data-plot></div>
+        <div data-legend></div>
+        <p class="fig-cap" id="t-cap"><b>Fig. 2.</b> The 1,285 communes of Île-de-France by average commute for an apprentice who spends 60% of the time at La&nbsp;Défense and 40% at Université Paris&nbsp;8, transit plus the walk. In vermilion, the 48 where a 25&nbsp;m² studio also costs under a third of income, for a professionalisation-contract apprentice on €1,875 a month. Hover or focus a commune for the money left each month after rent and energy. Recomputed from the project’s raw data: ANIL rents, ADEME energy certificates, r5py travel times.</p>
+        <div data-table="toit"></div>
+      </figure>
+    </article>
+
+    <!-- Milan -->
+    <article class="proj wrap milan" aria-labelledby="m-title">
+      <div>
+        <h3 id="m-title">Milan telecom anomalies</h3>
+        <p class="tagline">Can a detector find a city’s unusual days in its mobile traffic, without being told the calendar?</p>
+      </div>
+      <div>
+        <p class="quote"><strong>99.2%</strong> of the 2,062 anomalies flagged on two channels or more match a known event, against 86.8–97.6% for a single channel.</p>
+        <p class="pointer">Its map is <a href="#fig1">Fig. 1</a>, at the top of this page.</p>
+        <p class="stack">Python, pandas, NumPy, rapidfuzz, geopandas, deck.gl, MapLibre</p>
+        <ul class="links" role="list"><li><a class="case arrow" href="#">Read the case study</a></li><li><a class="ext" href="#">Code</a></li></ul>
+      </div>
+    </article>
+
+    <!-- Job market -->
+    <article class="proj wrap job" aria-labelledby="j-title">
+      <div>
+        <h3 id="j-title">Data job market in France</h3>
+        <p class="tagline">What do French employers actually ask of data people? An ETL over three job-ad APIs.</p>
+        <p class="finding"><strong>8,679 job ads</strong> after deduplication, checked for about 45 technical skills. 84% come from search endpoints that return only a summary, so a skill named further down the ad goes unseen.</p>
+        <p class="stack">Python, pandas, requests (REST, OAuth2), SQLite, pytest, Tableau</p>
+        <ul class="links" role="list"><li><a class="case arrow" href="#">Read the case study</a></li><li><a class="ext" href="#">Code</a></li><li><a class="ext" href="#">Dashboard</a></li></ul>
+      </div>
+      <figure data-fig="job" aria-labelledby="j-cap">
+        <div data-plot></div>
+        <ul class="legend" role="list">
+          <li><span class="sw" style="background:var(--data-3)"></span>Ads</li>
+          <li><span class="sw signal"></span>Summary cut by the source</li>
+          <li><span class="sw na" style="background:none;box-shadow:inset 0 0 0 1px var(--ink-3)"></span>Full text</li>
+        </ul>
+        <p class="fig-cap" id="j-cap"><b>Fig. 3.</b> Ads per source after deduplication, and how much of each description the source’s search endpoint returns. From the pipeline’s README and data catalogue.</p>
+        <p class="stand-in">Stand-in: the skills-by-region figure needs <code>data/warehouse.db</code>, which isn’t in the repository.</p>
+        <div data-table="job"></div>
+      </figure>
+    </article>
+
+    <!-- Stockz: deep band -->
+    <article class="proj stockz on-deep" aria-labelledby="s-title">
+      <div class="wrap">
+        <div class="stockz-head">
+          <div>
+            <h3 id="s-title">Stockz</h3>
+            <p class="tagline" style="margin-bottom:0">Research a stock in one place: a price forecast, news sentiment and a backtest, with no account to create.</p>
+          </div>
+          <p class="finding">On AMZN, the 30-day forecast missed by <strong>8.48%</strong> on average, against 4.06% for simply assuming the price won’t move: it came closer in 1 window out of 12, and in 14 out of 60 across five stocks. A repeat analysis comes from the cache in 22&nbsp;ms instead of 1.3&nbsp;s.</p>
+        </div>
+        <figure data-fig="stockz" aria-labelledby="s-cap">
+          <div data-plot></div>
+          <ul class="legend" role="list">
+            <li><span class="sw line"></span>Actual close</li>
+            <li><span class="sw line" style="border-color:var(--signal)"></span>Forecast</li>
+            <li><span class="sw" style="background:var(--ink);opacity:.18"></span>Its 95% interval</li>
+            <li><span class="sw dash"></span>“Price won’t move”: the close on the forecast’s day</li>
+          </ul>
+          <div class="bottom">
+            <p class="fig-cap" id="s-cap"><b>Fig. 4.</b> AMZN’s daily close and the app’s 30-day forecast in 12 back-test windows, December 2025 to December 2026. Below, each window’s mean absolute error. Re-run on 7&nbsp;December 2026 with the repo’s bench script, which reproduces the saved scores to the hundredth.</p>
+            <div>
+              <p class="stack" style="margin-top:14px">Next.js, TypeScript, FastAPI, Prophet, FinBERT (local only), Gemini, MongoDB</p>
+              <ul class="links" role="list"><li><a class="case arrow" href="#">Read the case study</a></li><li><a class="ext" href="#">Code</a></li><li><a class="ext" href="#">Live app</a></li></ul>
+            </div>
+          </div>
+          <div data-table="stockz"></div>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ShopWise -->
+    <article class="proj wrap shop after-deep" aria-labelledby="w-title">
+      <div>
+        <h3 id="w-title">ShopWise</h3>
+        <p class="tagline">Find the best price for a product across five retailers, in one search.</p>
+        <p class="finding">One search for “souris” brought back 225 results. The same mouse came up at three retailers, from <strong>€11.95 to €19.06</strong>. A search takes 3.6&nbsp;s at the median.</p>
+        <p class="stack">Angular 19, Flask, curl_cffi, PostgreSQL, APScheduler, Docker, GitHub Actions</p>
+        <ul class="links" role="list"><li><a class="case arrow" href="#">Read the case study</a></li><li><a class="ext" href="#">Code</a></li><li><a class="ext" href="#">Live app (first search ~30&nbsp;s)</a></li></ul>
+      </div>
+      <figure data-fig="shop" aria-labelledby="w-cap">
+        <div data-plot></div>
+        <ul class="legend" role="list">
+          <li><span class="sw dot" style="background:var(--data-2)"></span>Any other result</li>
+          <li><span class="sw dot signal"></span>Logitech M171</li>
+        </ul>
+        <p class="fig-cap" id="w-cap"><b>Fig. 5.</b> Every priced result of one ShopWise search for “souris” (mouse), captured on 4&nbsp;December 2026, by retailer; price on a log scale. In vermilion, the eight offers for the same mouse, the Logitech M171.</p>
+        <div data-table="shop"></div>
+      </figure>
+    </article>
+  </section>
+
+  <section class="others" aria-labelledby="o-title">
+    <div class="wrap">
+      <div class="others-head"><h2 id="o-title">Other projects</h2><p>Smaller or older work, one line each.</p></div>
+      <ul role="list">
+        <li><img src="../../../public/images/others/credit-fraud-320.webp" alt="" width="320" height="200"><div><h3>CreditFraudPrediction</h3><p>Credit fraud detection: a supervised classification model behind a Streamlit app.</p><a class="go ext" href="#">Hugging Face Space</a></div></li>
+        <li><img src="../../../public/images/others/diagnobot-320.webp" alt="" width="320" height="200"><div><h3>Diagnobot</h3><p>Medical analysis and NLP in Streamlit: a Keras diagnosis model, plus text generation, translation and summarisation through Hugging Face models.</p><a class="go ext" href="#">Hugging Face Space</a></div></li>
+        <li><img src="../../../public/images/others/diabetes-320.webp" alt="" width="320" height="200"><div><h3>Diabetes prediction</h3><p>A PyCaret ensemble trained on the Pima dataset, served by a FastAPI API with a Streamlit client, in Docker.</p><a class="go ext" href="#">Code on GitHub</a></div></li>
+        <li><img src="../../../public/images/others/sales-dashboards-320.webp" alt="" width="320" height="200"><div><h3>Sales &amp; customer dashboards</h3><p>Two Tableau dashboards: sales KPIs with year-over-year change, profit by sub-category, and customer views.</p><a class="go ext" href="#">Tableau Public</a></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap exp" id="experience" aria-labelledby="e-title">
+    <h2 id="e-title">Experience</h2>
+    <ol class="jobs" role="list">
+      <li>
+        <p class="when"><span>Jan 2024 – Jan 2025</span><span>Yaoundé, Cameroon</span></p>
+        <div><h3>Data analyst / data engineer</h3><p class="co">Financial House S.A.</p>
+          <ul><li>Helped set up a data warehouse on a secure cloud architecture, modelled as a star schema in SQL Server to speed up analytical queries. Monthly reporting went from 6 days to 2 hours.</li><li>Wrote Python ETL scripts on cloud APIs to automate financial data flows, loading data every day from several CSV files and through OLE DB.</li><li>Built a RAG chatbot in n8n that answered client messages automatically on WhatsApp, Telegram and Facebook Messenger. It answered 43% of messages without a human.</li></ul></div>
+      </li>
+      <li>
+        <p class="when"><span>Apr 2023 – Sep 2023</span><span>Yaoundé, Cameroon</span></p>
+        <div><h3>Data analyst intern</h3><p class="co">Win Technology</p>
+          <ul><li>Collected product data from Glotelho, Amazon and Facebook with Python scrapers and archived it in cloud storage: more than 100,000 rows saved.</li><li>Cleaned and structured raw datasets before loading them into a remote PostgreSQL database.</li><li>Took part in migrating on-premises data to the cloud: the company’s data moved to a new Google Cloud Storage environment.</li></ul></div>
+      </li>
+      <li>
+        <p class="when"><span>Feb 2022 – Jun 2022</span><span>Yaoundé, Cameroon</span></p>
+        <div><h3>Software engineer</h3><p class="co">Source du Pays S.A.</p>
+          <ul><li>Fixed bugs and added features to the company’s inventory management application, in Java.</li><li>Rewrote slow SQL queries behind the inventory reports, using indexes and partitioning: from 2,200&nbsp;ms to 30&nbsp;ms.</li><li>Designed new modules in UML before coding them.</li></ul></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap about" id="about" aria-labelledby="a-title">
+    <img src="../../../public/images/about/ronic-takougang-800.webp" width="800" height="1000" alt="Portrait of Ronic Takougang">
+    <div class="bio">
+      <h2 id="a-title">About</h2>
+      <p>I grew up in Cameroon, where I studied software engineering, then data science, and worked in Yaoundé as a software engineer, then as a data analyst, before moving to Paris for a master’s in computer science at Université Paris 8.</p>
+      <p>What I enjoy most is the plumbing behind a number: getting data out of sources that were never meant to work together, testing it, and shaping it into something people can trust.</p>
+      <p>After my internship at Maison Chaumet, from March to August 2027, I’m looking for a role in data engineering or analytics.</p>
+    </div>
+    <div class="facts">
+      <h3>Education</h3>
+      <ul class="edu" role="list">
+        <li><b>Master Informatique</b><span>Université Paris 8, through CFA numiA · 2025–present</span></li>
+        <li><b>Master in Data Science</b><span>Institut Universitaire Saint Jean · 2023–2025</span></li>
+        <li><b>Licence Génie Logiciel (bachelor’s in software engineering)</b><span>Institut Universitaire Saint Jean · 2022</span></li>
+      </ul>
+      <h3>Tools I use</h3>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, SQL</dd></div>
+        <div><dt>Data engineering</dt><dd>pandas, Polars, dbt, Airflow, Docker</dd></div>
+        <div><dt>Databases &amp; cloud</dt><dd>PostgreSQL / PostGIS, SQL Server, SQLite, GCP (BigQuery), Terraform</dd></div>
+        <div><dt>BI &amp; visualisation</dt><dd>Power BI, Tableau, Looker Studio, Streamlit</dd></div>
+        <div><dt>Machine learning</dt><dd>scikit-learn, NLP / Hugging Face</dd></div>
+        <div><dt>APIs &amp; automation</dt><dd>FastAPI, Flask, n8n</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact on-deep" id="contact" aria-labelledby="c-title">
+    <div class="wrap">
+      <h2 class="lead" id="c-title">Hiring for a data role, or want to dig into one of these pipelines? Write to me.</h2>
+      <div class="contact-grid">
+        <div>
+          <h3>Email</h3>
+          <p class="email"><a href="#">ronictakougang@gmail.com</a><button class="copy" type="button">Copy</button></p>
+          <h3>Download a CV</h3>
+          <ul class="rows" role="list"><li><a href="#"><span>CV — Data Analyst</span><span class="host">PDF</span></a></li><li><a href="#"><span>CV — Data Engineer</span><span class="host">PDF</span></a></li></ul>
+          <h3>Elsewhere</h3>
+          <ul class="rows" role="list"><li><a href="#"><span>LinkedIn</span><span class="host">linkedin.com</span></a></li><li><a href="#"><span>GitHub</span><span class="host">github.com</span></a></li><li><a href="#"><span>Tableau Public</span><span class="host">public.tableau.com</span></a></li><li><a href="#"><span>Hugging Face</span><span class="host">huggingface.co</span></a></li></ul>
+        </div>
+        <form onsubmit="return false" aria-labelledby="f-title">
+          <h3 id="f-title" style="font-size:1.25rem;color:var(--ink)">Send a message</h3>
+          <p style="color:var(--ink-3);font-size:0.875rem">All fields are required.</p>
+          <div class="field"><label for="f-name">Name</label><input id="f-name" autocomplete="name"></div>
+          <div class="field"><label for="f-email">Email</label><span class="hint" id="f-email-h">Only used to reply to you.</span><input id="f-email" type="email" autocomplete="email" aria-describedby="f-email-h"></div>
+          <div class="field"><label for="f-msg">Message</label><span class="hint" id="f-msg-h">A few lines are enough: who you are and what it’s about.</span><textarea id="f-msg" aria-describedby="f-msg-h"></textarea></div>
+          <button class="send" type="button">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Ronic Takougang</span><a class="ext" href="#">Source code</a><a href="#top">Back to top</a></div></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/viz.js"></script>
+<script>
+  const F = (name) => document.querySelector(`[data-fig="${name}"]`)
+  Viz.milanDays(F('milan'))
+  Viz.toitMap(F('toit'))
+  Viz.toitLegend(F('toit'), F('toit').querySelector('[data-legend]'))
+  Viz.jobBars(F('job'))
+  Viz.stockzLine(F('stockz'))
+  Viz.shopPlot(F('shop'))
+</script>
+<script src="assets/tables.js"></script>
+</body>
+</html>
