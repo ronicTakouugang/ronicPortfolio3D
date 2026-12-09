@@ -6,7 +6,10 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/all-projects", "destination": "/en/#work", "permanent": true },
-    { "source": "/all-projects/", "destination": "/en/#work", "permanent": true }
+    { "source": "/all-projects/", "destination": "/en/#work", "permanent": true },
+    { "source": "/fr", "destination": "/", "permanent": false },
+    { "source": "/fr/", "destination": "/", "permanent": false },
+    { "source": "/fr/:path*", "destination": "/:path*", "permanent": false }
   ],
   "headers": [
     {
