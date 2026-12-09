@@ -15,7 +15,7 @@ export default {
   lineage: {
     stages: {
       en: ['Sources', 'Aggregate', 'Encode', 'Compare', 'Check and serve'],
-      fr: ['Sources', 'Agrégation', 'Encodage', 'Comparaison', 'Vérification et restitution'],
+      fr: ['Sources', 'Agrégation', 'Encodage', 'Comparaison', 'Contrôle et restitution'],
     },
     nodes: [
       { id: 'files', stage: 0, row: 0, label: { en: '52 daily files', fr: '52 fichiers quotidiens' }, sub: { en: '4.1–5.9 M rows each', fr: '4,1 à 5,9 M de lignes chacun' } },
