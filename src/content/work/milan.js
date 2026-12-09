@@ -18,7 +18,7 @@ export default {
       fr: ['Sources', 'Agrégation', 'Encodage', 'Comparaison', 'Vérification et restitution'],
     },
     nodes: [
-      { id: 'files', stage: 0, row: 0, label: { en: '62 daily files', fr: '62 fichiers quotidiens' }, sub: { en: '~4 M rows each', fr: '~4 M de lignes chacun' } },
+      { id: 'files', stage: 0, row: 0, label: { en: '52 daily files', fr: '52 fichiers quotidiens' }, sub: { en: '4.1–5.9 M rows each', fr: '4,1 à 5,9 M de lignes chacun' } },
       { id: 'grid', stage: 0, row: 2, label: { en: 'Milan grid', fr: 'grille de Milan' }, sub: 'GeoJSON' },
       { id: 'calendar', stage: 0, row: 3, label: { en: 'event calendar', fr: 'calendrier d’événements' }, sub: { en: 'built by hand', fr: 'construit à la main' } },
       { id: 'agg', stage: 1, row: 0, label: { en: 'zone × day × hour', fr: 'zone × jour × heure' }, sub: 'pandas' },
@@ -56,14 +56,14 @@ export default {
       'An unsupervised detector for Milan’s mobile traffic, adapted from the DiNATrAX research framework: each zone’s day becomes a 24-letter signature, compared with that zone’s usual day.',
     context: [
       'An academic project for my Master Informatique at Université Paris 8 (2025–2026), supervised by a professor.',
-      'The Telecom Italia Big Data Challenge splits Milan into 10,000 squares of 235 m and counts the internet, SMS and call activity of each one every ten minutes, from 1 November 2013 to 1 January 2014: 62 daily files of about 4 million rows each.',
+      'The Telecom Italia Big Data Challenge splits Milan into 10,000 squares of 235 m and counts the internet, SMS and call activity of each one every ten minutes, from 1 November 2013 to 1 January 2014: 62 daily files of 277 to 376 MB. The project reads 52 of them (11 to 20 December are missing), with 4.1 to 5.9 million rows each.',
     ],
     problem: [
       'Find the days when a zone behaves unlike itself, with no labels to learn from, then check afterwards whether those days mean anything.',
       'A threshold on raw traffic can’t work: a busy station and a quiet suburb live on different scales, and a normal Sunday looks nothing like a normal Monday.',
     ],
     sources: [
-      ['Telecom Italia Big Data Challenge (Harvard Dataverse)', 'Internet, SMS and call activity per 235 m square, every 10 minutes', '62 daily files of ~250 MB and ~4 M rows; ODbL'],
+      ['Telecom Italia Big Data Challenge (Harvard Dataverse)', 'Internet, SMS and call activity per 235 m square, every 10 minutes', '62 daily files of 277–376 MB (52 read, 4.1–5.9 M rows each); ODbL'],
       ['Milan grid (GeoJSON)', 'Geometry of the 10,000 squares, reprojected to WGS84', '3.3 MB'],
       ['Event calendar, built by hand', 'Italian public holidays, AC Milan and Inter home matches at San Siro', 'Used only to check the results'],
     ],
@@ -145,14 +145,14 @@ export default {
       'Un détecteur non supervisé pour le trafic mobile de Milan, adapté du cadre de recherche DiNATrAX : la journée de chaque zone devient une signature de 24 lettres, comparée à la journée habituelle de cette zone.',
     context: [
       'Un projet universitaire de mon Master Informatique à l’Université Paris 8 (2025–2026), encadré par une professeure.',
-      'Le Telecom Italia Big Data Challenge découpe Milan en 10 000 carrés de 235 m et compte l’activité internet, SMS et appels de chacun toutes les dix minutes, du 1er novembre 2013 au 1er janvier 2014 : 62 fichiers quotidiens d’environ 4 millions de lignes chacun.',
+      'Le Telecom Italia Big Data Challenge découpe Milan en 10 000 carrés de 235 m et compte l’activité internet, SMS et appels de chacun toutes les dix minutes, du 1er novembre 2013 au 1er janvier 2014 : 62 fichiers quotidiens de 277 à 376 Mo. Le projet en lit 52 (il manque ceux du 11 au 20 décembre), de 4,1 à 5,9 millions de lignes chacun.',
     ],
     problem: [
       'Trouver les jours où une zone ne se comporte pas comme d’habitude, sans étiquettes pour apprendre, puis vérifier après coup si ces jours veulent dire quelque chose.',
       'Un seuil sur le trafic brut ne peut pas marcher : une gare et une banlieue calme ne vivent pas à la même échelle, et un dimanche normal ne ressemble en rien à un lundi normal.',
     ],
     sources: [
-      ['Telecom Italia Big Data Challenge (Harvard Dataverse)', 'Activité internet, SMS et appels par carré de 235 m, toutes les 10 minutes', '62 fichiers quotidiens de ~250 Mo et ~4 M de lignes ; ODbL'],
+      ['Telecom Italia Big Data Challenge (Harvard Dataverse)', 'Activité internet, SMS et appels par carré de 235 m, toutes les 10 minutes', '62 fichiers quotidiens de 277 à 376 Mo (52 lus, de 4,1 à 5,9 M de lignes chacun) ; ODbL'],
       ['Grille de Milan (GeoJSON)', 'Géométrie des 10 000 carrés, reprojetée en WGS84', '3,3 Mo'],
       ['Calendrier d’événements, construit à la main', 'Jours fériés italiens, matchs à domicile de l’AC Milan et de l’Inter à San Siro', 'Sert uniquement à vérifier les résultats'],
     ],
