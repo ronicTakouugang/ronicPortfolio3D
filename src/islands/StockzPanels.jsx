@@ -1,4 +1,4 @@
-// Fig. 4, Stockz: AMZN's back-test in twelve small panels, one per 30-day window. In each, a dot per
+// Fig. 5, Stockz: AMZN's back-test in twelve small panels, one per 30-day window. In each, a dot per
 // trading day (the close), the forecast line, a tick from forecast to close (that day's error) and the
 // close on the forecast's day carried forward ("price won't move"). Each panel has its own price scale.
 // The panels are SVGs that scale with the grid; strokes and dots keep their size in CSS pixels

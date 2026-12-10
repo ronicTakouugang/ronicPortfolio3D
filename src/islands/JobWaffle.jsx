@@ -1,4 +1,4 @@
-// Fig. 3, the job market: one square per job ad, one block per source; in vermilion, the ads whose
+// The job market case study's figure: one square per job ad, one block per source; in vermilion, the ads whose
 // description names the skill picked above the figure.
 // The squares are SVG patterns, drawn at whole pixels so they stay sharp: each block comes in six
 // widths (cell and columns below) and a container query in site.css shows the widest that fits.

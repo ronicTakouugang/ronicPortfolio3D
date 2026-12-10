@@ -1,8 +1,8 @@
 // Selected work: one article per project, each laid out for its own content. Toit & Trajet leads with
-// its map, Milan is a quote that points back to Fig. 1, the job market puts its text first, Stockz
-// runs on a deep band, ShopWise leads with its figure. Fig. 2 to 5 are drawn from each project's data
-// (src/data, scripts/figures); their islands add the tooltips and the keyboard, and each one has its
-// numbers in a table underneath.
+// its map, Milan and the job market draw static row charts (RowChart), Stockz runs on a deep band,
+// ShopWise leads with its figure. Fig. 2 to 6 are drawn from each project's data (src/data,
+// scripts/figures); the islands add tooltips and the keyboard, and every figure has its numbers in a
+// table underneath.
 import { site } from '../content/site.js'
 import { work } from '../content/work/index.js'
 import { COMMUNES } from '../data/toit.js'
@@ -13,8 +13,9 @@ import { A } from './Link.jsx'
 import { Icon } from './Icon.jsx'
 import { Island } from './Layout.jsx'
 import { DataTable } from './DataTable.jsx'
+import { RowChart } from './RowChart.jsx'
+import { MATCH } from '../data/milan-match.js'
 import ToitMap from '../islands/ToitMap.jsx'
-import JobWaffle from '../islands/JobWaffle.jsx'
 import StockzPanels from '../islands/StockzPanels.jsx'
 import ShopSwarm from '../islands/ShopSwarm.jsx'
 import { Inline } from '../lib/inline.jsx'
@@ -147,42 +148,72 @@ function ToitFigure({ p, lang }) {
   )
 }
 
-// ---------------------------------------------------------------- Fig. 3, job market
-function JobFigure({ p, lang }) {
+// ---------------------------------------------------------------- Fig. 3, Milan
+// One row per detection setting: the share of its anomalies that fall on a calendar day. The axis
+// runs from 80% to 100%, which the caption says.
+const MATCH_MIN = 80
+const share = (r) => (100 * r.matched) / r.anomalies
+const pctTick = (v, lang) => `${v}${lang === 'fr' ? ' ' : ''}%`
+function MilanFigure({ p, lang }) {
   const f = p[lang].home.fig
-  const props = { lang, t: { picker: f.picker, label: f.label, names: f.names, returns: f.returns } }
-  const counts = JOBS.sources.map((s) => `${s.name} ${fmtNum(s.ads, lang)}`).join(', ')
+  const rows = MATCH.map((r) => ({
+    key: r.id,
+    label: typo(f.rows[r.id], lang),
+    sub: typo(fillIn(f.count, { n: fmtNum(r.anomalies, lang) }), lang),
+    value: fmtPct(share(r), lang),
+    mark: { kind: 'dot', x: (share(r) - MATCH_MIN) / (100 - MATCH_MIN) },
+    className: r.id === 'multi' ? 'is-subject' : r.id === 'internet' ? 'is-ref' : '',
+  }))
+  const ticks = [80, 85, 90, 95, 100].map((v) => ({ at: (v - MATCH_MIN) / (100 - MATCH_MIN), label: pctTick(v, lang), minor: v % 10 !== 0 }))
   return (
-    <figure className="proj-fig proj-fig--job" aria-labelledby="fig3-cap">
-      <Island name="JobWaffle" props={props}>
-        <JobWaffle {...props} />
-      </Island>
-      <ul className="fig-legend" role="list">
-        <li>
-          <Swatch kind="swatch--sq swatch--signal" />
-          {f.legendHit}
-        </li>
-        <li>
-          <Swatch kind="swatch--sq swatch--context" />
-          {f.legendRest}
-        </li>
-      </ul>
+    <figure className="proj-fig proj-fig--milan" aria-labelledby="fig3-cap">
+      <RowChart className="rc--dots" rows={rows} ticks={ticks} axisLabel={typo(f.axis, lang)} />
       <Caption n={3} text={f.caption} lang={lang}>
         <DataTable
           toggle={site[lang].work.dataToggle}
-          caption={typo(fillIn(f.table.caption, { counts }), lang)}
+          caption={typo(f.table.caption, lang)}
           head={f.table.head.map((label, i) => ({ label, num: i > 0 }))}
-          rows={JOBS.skills.map((s) => [
-            s.name,
-            ...s.ads.map((n, i) => `${fmtNum(n, lang)} (${fmtPct((100 * n) / JOBS.sources[i].ads, lang)})`),
-          ])}
+          rows={MATCH.map((r) => [typo(f.rows[r.id], lang), fmtNum(r.anomalies, lang), fmtNum(r.matched, lang), fmtPct(share(r), lang)])}
         />
       </Caption>
     </figure>
   )
 }
 
-// ---------------------------------------------------------------- Fig. 4, Stockz
+// ---------------------------------------------------------------- Fig. 4, job market
+// The nine skills ranked across the France Travail ads, the one source that returns whole
+// descriptions (the caption says why). The square-per-ad grid moved to the case study.
+const FT = JOBS.sources.findIndex((s) => s.name === 'France Travail')
+const JOB_MAX = 0.3
+function JobFigure({ p, lang }) {
+  const f = p[lang].home.fig
+  const total = JOBS.sources[FT].ads
+  const ranked = [...JOBS.skills].sort((a, b) => b.ads[FT] - a.ads[FT])
+  const rows = ranked.map((s, i) => ({
+    key: s.name,
+    label: s.name,
+    sub: i === 0 ? typo(fillIn(f.value, { n: fmtNum(s.ads[FT], lang) }), lang) : undefined,
+    value: fmtPct((100 * s.ads[FT]) / total, lang),
+    mark: { kind: 'bar', x1: s.ads[FT] / total / JOB_MAX },
+    className: i < 2 ? 'is-subject' : '',
+  }))
+  const ticks = [0, 10, 20, 30].map((v) => ({ at: v / 100 / JOB_MAX, label: pctTick(v, lang), minor: v % 20 !== 0 }))
+  return (
+    <figure className="proj-fig proj-fig--job" aria-labelledby="fig4-cap">
+      <RowChart className="rc--bars" rows={rows} ticks={ticks} axisLabel={typo(f.axis, lang)} />
+      <Caption n={4} text={f.caption} lang={lang}>
+        <DataTable
+          toggle={site[lang].work.dataToggle}
+          caption={typo(f.table.caption, lang)}
+          head={f.table.head.map((label, i) => ({ label, num: i > 0 }))}
+          rows={ranked.map((s) => [s.name, fmtNum(s.ads[FT], lang), fmtPct((100 * s.ads[FT]) / total, lang)])}
+        />
+      </Caption>
+    </figure>
+  )
+}
+
+// ---------------------------------------------------------------- Fig. 5, Stockz
 function StockzFigure({ p, lang }) {
   const f = p[lang].home.fig
   const props = { lang, t: { label: f.label, tip: f.tip } }
@@ -191,7 +222,7 @@ function StockzFigure({ p, lang }) {
   const firstWin = first.prophet < first.naive
   const day = (iso, year) => fmtDate(iso, lang, { day: 'numeric', month: 'short', ...(year && { year: 'numeric' }) })
   return (
-    <figure className="proj-fig proj-fig--stockz" aria-labelledby="fig4-cap">
+    <figure className="proj-fig proj-fig--stockz" aria-labelledby="fig5-cap">
       <Island name="StockzPanels" props={props}>
         <StockzPanels {...props} />
       </Island>
@@ -220,7 +251,7 @@ function StockzFigure({ p, lang }) {
           {typo(f.legend.key, lang)}
         </li>
       </ul>
-      <Caption n={4} text={f.caption} lang={lang}>
+      <Caption n={5} text={f.caption} lang={lang}>
         <DataTable
           toggle={site[lang].work.dataToggle}
           caption={typo(f.table.caption, lang)}
@@ -238,14 +269,14 @@ function StockzFigure({ p, lang }) {
   )
 }
 
-// ---------------------------------------------------------------- Fig. 5, ShopWise
+// ---------------------------------------------------------------- Fig. 6, ShopWise
 function ShopFigure({ p, lang }) {
   const f = p[lang].home.fig
   const props = { lang, t: { label: f.label, results: f.results, unpriced: f.unpriced, none: f.none, hit: f.hit } }
   const counts = RETAILERS.map((r, i) => `${r} ${fmtNum(PER_RETAILER[i], lang)}`).join(', ')
   const offers = RESULTS.filter((r) => r[3]).sort((a, b) => a[1] - b[1])
   return (
-    <figure className="proj-fig proj-fig--shop" aria-labelledby="fig5-cap">
+    <figure className="proj-fig proj-fig--shop" aria-labelledby="fig6-cap">
       <Island name="ShopSwarm" props={props}>
         <ShopSwarm {...props} />
       </Island>
@@ -259,7 +290,7 @@ function ShopFigure({ p, lang }) {
           {f.legendHit}
         </li>
       </ul>
-      <Caption n={5} text={f.caption} lang={lang}>
+      <Caption n={6} text={f.caption} lang={lang}>
         <DataTable
           toggle={site[lang].work.dataToggle}
           caption={typo(fillIn(f.table.caption, { counts }), lang)}
@@ -287,14 +318,10 @@ const LAYOUTS = {
     <div className="wrap proj-grid">
       <div className="proj-text">
         <Head p={p} lang={lang} />
-      </div>
-      <div className="proj-side">
-        <Finding p={p} lang={lang} className="proj-quote" />
-        <p className="proj-pointer">
-          <Inline text={p[lang].home.pointer} lang={lang} />
-        </p>
+        <Finding p={p} lang={lang} />
         <Meta p={p} lang={lang} />
       </div>
+      <MilanFigure p={p} lang={lang} />
     </div>
   ),
   'data-job-market': ({ p, lang }) => (

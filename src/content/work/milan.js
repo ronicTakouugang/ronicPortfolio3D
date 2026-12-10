@@ -50,8 +50,15 @@ export default {
     tagline: 'Can a detector find a city’s unusual days in its mobile traffic, without being told the calendar?',
     home: {
       finding:
-        '**99.2%** of the 2,062 anomalies flagged on two channels or more match a known event, against 86.8–97.6% for a single channel.',
-      pointer: 'Its map is [Fig. 1](#fig1), at the top of this page: one column per zone.',
+        '[Fig. 1](#fig1) shows the internet channel alone: **2,484** anomalies, **86.8%** of them on a day in the event calendar. Confirmed on two channels or more, **2,062** anomalies match it **99.2%** of the time.',
+      fig: {
+        axis: 'Calendar match',
+        rows: { internet: 'Internet (Fig. 1)', sms: 'SMS', call: 'Calls', multi: 'Two channels or more' },
+        count: '{n} anomalies',
+        caption:
+          'One row per detection setting: the share of flagged zone-days that fall on a day in the event calendar (public holidays, shopping dates, home matches at San Siro), and how many were flagged. The detector never saw the calendar; it was only used afterwards, to check. The axis starts at 80%. From the project’s notebook, `eda.ipynb`.',
+        table: { caption: 'Calendar match by detection setting', head: ['Setting', 'Anomalies', 'On a calendar day', 'Match'] },
+      },
     },
     cardResult: {
       figure: '99.2%',
@@ -147,8 +154,15 @@ export default {
     tagline: 'Un détecteur peut-il trouver les jours inhabituels d’une ville dans son trafic mobile, sans connaître le calendrier ?',
     home: {
       finding:
-        '**99,2 %** des 2 062 anomalies signalées sur au moins deux canaux correspondent à un événement connu, contre 86,8 à 97,6 % sur un seul canal.',
-      pointer: 'Sa carte est la [Fig. 1](#fig1), en haut de cette page : une colonne par zone.',
+        'La [Fig. 1](#fig1) montre le seul canal internet : **2 484** anomalies, dont **86,8 %** tombent un jour du calendrier d’événements. Confirmées sur au moins deux canaux, **2 062** anomalies y correspondent à **99,2 %**.',
+      fig: {
+        axis: 'Correspondance avec le calendrier',
+        rows: { internet: 'Internet (Fig. 1)', sms: 'SMS', call: 'Appels', multi: 'Au moins deux canaux' },
+        count: '{n} anomalies',
+        caption:
+          'Une ligne par réglage du détecteur : la part des journées-zones signalées qui tombent un jour du calendrier d’événements (jours fériés, dates commerciales, matchs à domicile à San Siro), et leur nombre. Le détecteur n’a jamais vu le calendrier : il n’a servi qu’après coup, pour vérifier. L’axe commence à 80 %. Données : le notebook du projet, `eda.ipynb`.',
+        table: { caption: 'Correspondance avec le calendrier, par réglage', head: ['Réglage', 'Anomalies', 'Un jour du calendrier', 'Part'] },
+      },
     },
     cardResult: {
       figure: '99,2 %',

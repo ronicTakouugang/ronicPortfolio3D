@@ -1,10 +1,10 @@
-// Data modules for Fig. 2, 4 and 5, cut down from the design-pass data (docs/redesign/design-pass/
+// Data modules for Fig. 2, 5 and 6, cut down from the design-pass data (docs/redesign/design-pass/
 // assets/data.js). That file was built from each project's own data by the tools next to it; its README
 // says how, and what each figure was checked against:
 // - Fig. 2, Toit & Trajet: the project's scenario rebuilt from its bronze files (toit_rebuild.py);
-// - Fig. 4, Stockz: AMZN's back-test re-run with the repo's bench script (stockz_series.py);
-// - Fig. 5, ShopWise: one search for "souris" captured on 4 December 2026 (capture_search.py).
-// Fig. 3 has its own script, job_skills.py.
+// - Fig. 5, Stockz: AMZN's back-test re-run with the repo's bench script (stockz_series.py);
+// - Fig. 6, ShopWise: one search for "souris" captured on 4 December 2026 (capture_search.py).
+// Fig. 4 has its own script, job_skills.py.
 // Run: node scripts/figures/make-data.mjs
 import fs from 'node:fs'
 import path from 'node:path'
@@ -43,12 +43,12 @@ export const COMMUNES = ${rows(communes.map((c) => [c.n, c.dep, c.x, c.y, c.loye
 `,
 )
 
-// ---- Fig. 4: Stockz, AMZN. Twelve 30-day windows; each day: [date, close, forecast].
+// ---- Fig. 5: Stockz, AMZN. Twelve 30-day windows; each day: [date, close, forecast].
 const Z = D.stockz
 if (Z.windows.length !== 12) throw new Error('Stockz: expected 12 windows')
 write(
   'stockz.js',
-  `// Fig. 4: AMZN's back-test, 12 windows of 30 days. Errors are mean absolute percentage errors: the
+  `// Fig. 5: AMZN's back-test, 12 windows of 30 days. Errors are mean absolute percentage errors: the
 // forecast's (prophet) and the close on the forecast's day carried forward (naive, "price won't move").
 // days: [date, close, forecast]; last: the close on the forecast's day.
 export const STOCKZ = {
@@ -62,14 +62,14 @@ ${Z.windows.map((w) => `    { cutoff: ${json(w.cutoff)}, prophet: ${w.prophet}, 
 `,
 )
 
-// ---- Fig. 5: ShopWise, "souris". One row per result as the five scrapers returned it, before any
+// ---- Fig. 6: ShopWise, "souris". One row per result as the five scrapers returned it, before any
 // ranking: [retailer, price (null: no price), title (first 90 characters), Logitech M171 (0/1)].
 const S = D.shop.souris
 const RETAILERS = ['Amazon', 'Auchan', 'Leclerc', 'Materiel.net', 'Glotelho']
 if (S.rows.length !== 225 || S.rows.filter((r) => r.hit).length !== 8) throw new Error('ShopWise: expected 225 results, 8 M171')
 write(
   'shopwise.js',
-  `// Fig. 5: one ShopWise search for "${S.query}", captured on ${S.captured.slice(0, 10)}.
+  `// Fig. 6: one ShopWise search for "${S.query}", captured on ${S.captured.slice(0, 10)}.
 // RESULTS rows: [retailer (index in RETAILERS), price in euros (null: none), title, Logitech M171 (0/1)].
 export const QUERY = ${json(S.query)}
 export const CAPTURED = ${json(S.captured.slice(0, 10))}

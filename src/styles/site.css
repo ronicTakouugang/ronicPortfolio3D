@@ -363,9 +363,41 @@ mark.todo {
 .hero-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin-left: var(--s-3); }
 .hero-links a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--text-2); font-size: var(--step-0); font-weight: 500; }
 .hero-links a:hover { color: var(--text); }
-@media (max-width: 599.98px) {
-  .hero-ctas .btn { flex: 1 1 100%; }
-  .hero-links { margin-left: 0; }
+.hero-links li:first-child a { color: var(--text); font-weight: 600; }
+
+/* On a phone the first screen carries the proof and the main action: under the role, Fig. 1's day
+   strip (a static copy, with a link down to the figure), then the CV. From 960 px Fig. 1 sits
+   beside the text, so the strip goes and the CV moves under the availability line. */
+.hero-intro { display: flex; flex-direction: column; align-items: flex-start; }
+.hero-teaser { align-self: stretch; margin-top: var(--s-4); }
+.hero-teaser .timeline { margin-top: 0; }
+.hero-teaser .tl-plot { height: 72px; }
+.hero-teaser-cap { margin-top: var(--s-2); font-size: var(--step--1); line-height: 1.5; color: var(--text-2); }
+.hero-teaser-cap strong { color: var(--text); font-weight: 700; }
+.hero-teaser-cap a { color: var(--text); font-weight: 600; white-space: nowrap; }
+.hero-cv {
+  margin-top: var(--s-5); display: inline-flex; align-items: stretch; min-height: var(--tap);
+  background: var(--text); color: var(--bg); border-radius: var(--radius); font-weight: 600; font-size: var(--step-0);
+}
+.hero-cv-label { display: inline-flex; align-items: center; padding: 0 var(--s-3) 0 var(--s-4); font-weight: 750; }
+.hero-cv-opt {
+  display: inline-flex; align-items: center; padding: 0 var(--s-4); color: inherit; text-decoration: none;
+  border-left: var(--hairline) solid color-mix(in srgb, var(--bg) 35%, var(--text));
+  transition: background-color var(--dur-2) var(--ease);
+}
+.hero-cv-opt:hover { background: var(--btn-hover); }
+.hero-cv-opt:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+.hero-cv-opt:focus-visible { outline-offset: 2px; }
+.hero-value { margin-top: var(--s-5); }
+.hero-ctas { margin-top: var(--s-4); }
+.hero-links { margin-left: 0; }
+@media (min-width: 960px) {
+  .hero-teaser { display: none; }
+  .hero-role { order: 0; }
+  .hero-value { order: 1; margin-top: var(--s-3); }
+  .hero-next { order: 2; }
+  .hero-cv { order: 3; }
+  .hero-ctas { order: 4; }
 }
 
 /* ---------- Fig. 1, in the hero ---------- */
@@ -487,9 +519,9 @@ summary::-webkit-details-marker { display: none; }
 }
 
 /* ---------- Work ---------- */
-/* Five projects, each laid out for its own content: the map leads for Toit & Trajet, Milan is a quote
-   that points back to Fig. 1, the job market puts its text first, Stockz runs on the deep band and
-   ShopWise leads with its figure. One column below 960 px, text first. */
+/* Five projects, each laid out for its own content: the map leads for Toit & Trajet, Milan and the job
+   market put their text beside a row chart, Stockz runs on the deep band and ShopWise leads with its
+   figure. One column below 960 px, text first. */
 .work { border-top: var(--hairline) solid var(--line); padding-top: var(--s-9); }
 .work-head { display: grid; gap: var(--s-4) var(--gutter-wide); align-items: end; }
 .work-title {
@@ -513,12 +545,6 @@ summary::-webkit-details-marker { display: none; }
 }
 .proj-finding { margin-top: var(--s-4); color: var(--text-2); max-width: 46ch; }
 .proj-finding strong { color: var(--text); font-weight: 600; }
-.proj-quote {
-  max-width: 26ch; letter-spacing: -0.01em;
-  font: 600 var(--step-4)/1.2 var(--font-display); font-variation-settings: "wdth" 100;
-}
-.proj-quote strong { font-weight: 800; }
-.proj-pointer { margin-top: var(--s-4); color: var(--text-2); }
 .proj-meta { margin-top: var(--s-5); }
 .proj-stack { font-size: var(--step-0); color: var(--text-3); max-width: 50ch; }
 .proj-chapter { margin-top: var(--s-2); }
@@ -540,7 +566,7 @@ summary::-webkit-details-marker { display: none; }
   .proj--shop .proj-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
 }
 
-/* ---------- Fig. 2 to 5 ---------- */
+/* ---------- Fig. 2 to 6 ---------- */
 /* Every mark is one record of the project's data. The marks are SVG drawn on the server; a dot is a
    zero-length stroke with round caps, and no stroke scales (vector-effect), so marks keep their size
    in CSS pixels while the figure stretches. The islands add the tooltip and the keyboard
@@ -558,6 +584,64 @@ summary::-webkit-details-marker { display: none; }
 .fig-key-errs { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .swatch--dot { width: 8px; height: 8px; margin: 2px; border-radius: 50%; }
+
+/* Row charts (components/RowChart.jsx): Fig. 3, 4 and 7. Each row is a label, a track and a value,
+   on one grid, so the axis under the rows shares the track's column. Marks are placed in percent of
+   the track; the numbers are text in the page and in each figure's table. */
+.rc { --rc-label: 7.5rem; --rc-val: 3.5rem; --rc-h: 28px; }
+.rc-rows { display: grid; }
+.rc-row, .rc-axis {
+  display: grid; grid-template-columns: var(--rc-label) minmax(0, 1fr) var(--rc-val); column-gap: var(--s-3); align-items: center;
+}
+.rc-row { padding-block: 6px; }
+.rc-label { font-size: var(--step-0); line-height: 1.3; color: var(--text); min-width: 0; }
+.rc-label b { font-weight: 600; }
+.rc-sub { display: block; font-size: var(--step--1); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.rc-track { position: relative; height: var(--rc-h); }
+.rc-grid, .rc-now { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: var(--hairline) solid var(--line); }
+.rc-now { border-left: var(--hairline) dashed var(--text-3); }
+.rc-val { font-size: var(--step-0); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.rc-dot, .rc-bar, .rc-span { position: absolute; display: block; }
+.rc-dot {
+  top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: var(--data-3); box-shadow: 0 0 0 2px var(--plot-bg, var(--bg));
+}
+.rc-bar { left: 0; top: 50%; height: 14px; margin-top: -7px; background: var(--data-3); border-radius: 0 var(--radius) var(--radius) 0; }
+.rc-span { top: 50%; height: 14px; margin-top: -7px; background: var(--data-3); border-radius: var(--radius); }
+.is-subject .rc-dot, .is-subject .rc-bar { background: var(--signal); }
+.is-subject .rc-val { color: var(--text); }
+.rc-row:not(.is-subject) .rc-val { font-weight: 400; color: var(--text-2); }
+.rc-axis { margin-top: var(--s-2); align-items: start; }
+.rc-axis-title { font-size: var(--step--1); color: var(--text-2); line-height: 1.4; }
+.rc-ticks { position: relative; height: 2.8em; font-size: var(--step--1); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.rc-tick { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.rc-tick.is-start { transform: none; }
+.rc-tick.is-end { transform: translateX(-100%); }
+.rc-tick--now { top: 1.4em; color: var(--text-2); }
+@media (max-width: 599.98px) { .rc-tick.is-minor { visibility: hidden; } }
+.rc-group {
+  padding: var(--s-4) 0 var(--s-1); font-size: var(--step--1); font-weight: 600; color: var(--text-2);
+  border-bottom: var(--hairline) solid var(--line);
+}
+.rc-group:first-child { padding-top: 0; }
+@media (min-width: 600px) { .rc { --rc-label: 12rem; } }
+
+/* Fig. 7: a time axis, no value column. The jobs and the degrees in two shades; what is still ahead
+   dashed; when I can start in vermilion, open to the right. Below 600 px the label sits over its track. */
+.rc--time { --rc-val: 0px; --rc-h: 20px; }
+.rc--time .rc-row, .rc--time .rc-axis { column-gap: var(--s-4); }
+.rc--time .rc-val { display: none; }
+.rc--time .is-job .rc-span { background: var(--data-4); }
+.rc--time .is-study .rc-span { background: var(--data-2); }
+.rc--time .is-ahead .rc-span { background: none; border: 2px dashed var(--data-4); }
+.rc--time .is-subject .rc-span { border-color: var(--signal); border-right: 0; border-radius: var(--radius) 0 0 var(--radius); }
+.rc--time .is-subject .rc-label b { color: var(--signal-ink); }
+@media (min-width: 600px) { .rc--time { --rc-label: 15rem; } }
+@media (max-width: 599.98px) {
+  .rc--time .rc-row { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); padding-block: var(--s-2); }
+  .rc--time .rc-axis { grid-template-columns: minmax(0, 1fr); }
+  .rc--time .rc-axis-title:empty { display: none; }
+}
 .swatch--sq { width: 8px; height: 8px; margin: 2px; border-radius: 1px; }
 .swatch--big { width: 12px; height: 12px; margin: 0; }
 .swatch--signal { background: var(--signal); }
@@ -631,7 +715,7 @@ summary::-webkit-details-marker { display: none; }
   .tm-place { font-size: var(--step--1); }
 }
 
-/* Fig. 3, the job market: one square per ad. Four sizes of each block; the widest that fits shows. */
+/* The job market case study: one square per ad. Four sizes of each block; the widest that fits shows. */
 .wf-pick { min-width: 0; margin: 0 0 var(--s-4); padding: 0; border: 0; }
 .wf-pick legend { padding: 0; margin-bottom: var(--s-2); font-size: var(--step-0); font-weight: 600; }
 .no-js .wf-pick { display: none; }
@@ -662,7 +746,7 @@ summary::-webkit-details-marker { display: none; }
 @container (min-width: 600px) { .wf-svg--500 { display: none; } .wf-svg--600 { display: block; } }
 @container (min-width: 720px) { .wf-svg--600 { display: none; } .wf-svg--720 { display: block; } }
 
-/* Fig. 4, Stockz: twelve back-test windows, on the deep band. */
+/* Fig. 5, Stockz: twelve back-test windows, on the deep band. */
 .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
 .panel { min-width: 0; }
 .panel.is-dim { opacity: 0.35; }
@@ -685,7 +769,7 @@ summary::-webkit-details-marker { display: none; }
 @media (min-width: 960px) { .panels { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1360px) { .panels { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
-/* Fig. 5, ShopWise: one row per retailer, names above the dots below 600 px, on the left above.
+/* Fig. 6, ShopWise: one row per retailer, names above the dots below 600 px, on the left above.
    The widths match the layouts in lib/swarm.js: 280 and 480 px strips at the narrowest. Each row is
    as tall as its swarm (inline height). */
 .swarm { container-type: inline-size; display: grid; gap: var(--s-1); }
@@ -760,8 +844,16 @@ summary::-webkit-details-marker { display: none; }
 }
 
 /* ---------- Experience ---------- */
-/* The tallest heading after the name, condensed. One row per job: role and company, dates and place,
-   then what I did; from 960 px the dates and place move into the left column. */
+/* The tallest heading after the name, condensed, on the deep band. Fig. 7 first: every job and course
+   of study on one time axis, then one row per job: role and company, dates and place, then what I
+   did; from 960 px the dates and place move into the left column. */
+.section--experience { border-top: 0; }
+.section--experience + .section { border-top: 0; }
+.career-fig { margin-bottom: var(--s-8); }
+.career-headline {
+  font: 600 var(--step-3)/1.22 var(--font-display); font-variation-settings: "wdth" 100; letter-spacing: -0.01em;
+  max-width: 40ch; margin-bottom: var(--s-6);
+}
 .section--experience .section-title {
   font-size: var(--step-7); font-variation-settings: "wdth" 62; font-weight: 800; line-height: 0.86; letter-spacing: -0.01em;
 }
@@ -781,8 +873,7 @@ summary::-webkit-details-marker { display: none; }
 }
 
 /* ---------- About ---------- */
-/* A smaller heading, beside the photo with the bio under it; then education and the tools, three
-   columns from 960 px (the tools take two). */
+/* A smaller heading, beside the photo with the bio under it; then the tools (education is in Fig. 7). */
 .about-grid { row-gap: var(--s-5); align-items: start; }
 .about-title {
   grid-column: 1 / -1; font: 700 var(--step-4)/1.05 var(--font-display); font-variation-settings: "wdth" 100; letter-spacing: -0.015em;
@@ -790,13 +881,8 @@ summary::-webkit-details-marker { display: none; }
 .about-photo { grid-column: 1 / span 2; }
 .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; background: var(--surface); }
 .about-bio { grid-column: 1 / -1; display: grid; gap: var(--s-4); font-size: var(--step-2); line-height: 1.5; max-width: 38em; }
-.about-edu, .about-skills { grid-column: 1 / -1; margin-top: var(--s-5); }
+.about-skills { grid-column: 1 / -1; margin-top: var(--s-5); }
 .about-sub { font: 600 var(--step-2)/1.3 var(--font-text); margin-bottom: var(--s-4); }
-.edu { border-top: var(--hairline) solid var(--text); }
-.edu li { padding: var(--s-4) 0; border-bottom: var(--hairline) solid var(--line); display: grid; gap: 2px; }
-.edu .degree { font-weight: 600; }
-.edu .school, .edu .dates { color: var(--text-2); }
-.edu .dates { font-size: var(--step-0); font-variant-numeric: tabular-nums; }
 .skills { border-top: var(--hairline) solid var(--text); }
 .skills div { padding: var(--s-4) 0; border-bottom: var(--hairline) solid var(--line); display: grid; gap: var(--s-1); align-content: start; }
 .skills dt { font-weight: 600; font-size: var(--step-0); }
@@ -811,8 +897,8 @@ summary::-webkit-details-marker { display: none; }
   .about-photo { grid-column: 1 / span 3; grid-row: 1 / span 2; }
   .about-title { grid-column: 5 / -1; grid-row: 1; padding-top: var(--s-1); }
   .about-bio { grid-column: 5 / span 7; grid-row: 2; }
-  .about-edu { grid-column: 1 / span 4; grid-row: 3; margin-top: var(--s-7); }
-  .about-skills { grid-column: 5 / -1; grid-row: 3; margin-top: var(--s-7); }
+  .about-skills { grid-column: 1 / -1; grid-row: 3; margin-top: var(--s-7); }
+  .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* ---------- Contact ---------- */
@@ -1105,13 +1191,18 @@ svg .ln-lane { fill: none; stroke: var(--line); stroke-width: 1; }
    box's background (or past the footer, against the page's). Where the next background differs, the
    placeholder must cover the real height: the tallest of these four, measured from 320 to 1920 px, is
    2,278 px below 600 px, 1,624 px below 960 px and 1,280 px above, so each value below adds a margin. */
-.proj--job, .proj--stockz, .section--about, .section--contact { contain-intrinsic-size: auto 2500px; }
+.proj--job, .proj--stockz, .section--others, .section--experience, .section--about, .section--contact { contain-intrinsic-size: auto 2500px; }
 @media (min-width: 600px) {
-  .proj--job, .proj--stockz, .section--about, .section--contact { contain-intrinsic-size: auto 1800px; }
+  .proj--job, .proj--stockz, .section--others, .section--experience, .section--about, .section--contact { contain-intrinsic-size: auto 1800px; }
 }
 @media (min-width: 960px) {
-  .proj--job, .proj--stockz, .section--about, .section--contact { contain-intrinsic-size: auto 1450px; }
+  .proj--job, .proj--stockz, .section--others, .section--experience, .section--about, .section--contact { contain-intrinsic-size: auto 1450px; }
 }
+/* Experience, with Fig. 7 and the three jobs, is the tallest: 3,400 px below 600, 2,447 below 960,
+   2,255 above. */
+.section--experience { contain-intrinsic-size: auto 3700px; }
+@media (min-width: 600px) { .section--experience { contain-intrinsic-size: auto 2700px; } }
+@media (min-width: 960px) { .section--experience { contain-intrinsic-size: auto 2500px; } }
 
 /* ---------- Preferences ---------- */
 @media (prefers-reduced-motion: reduce) {

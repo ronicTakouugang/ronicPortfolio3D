@@ -4,14 +4,17 @@ import { Fragment } from 'react'
 import { site } from '../content/site.js'
 import { work, findWork } from '../content/work/index.js'
 import { dates, counts } from '../data/milan.js'
-import { Layout, Picture } from '../components/Layout.jsx'
+import { Island, Layout, Picture } from '../components/Layout.jsx'
+import { DataTable } from '../components/DataTable.jsx'
 import { A } from '../components/Link.jsx'
 import { Lineage } from '../components/Lineage.jsx'
 import { MilanTable } from '../components/MilanTable.jsx'
 import { Timeline } from '../components/Timeline.jsx'
+import JobWaffle from '../islands/JobWaffle.jsx'
+import { JOBS } from '../data/jobs.js'
 import { Inline } from '../lib/inline.jsx'
 import { homePath, workPath } from '../lib/routes.js'
-import { fmtNum, hasContent, plain, stackLabel, typo, visible } from '../lib/text.js'
+import { fillIn, fmtNum, fmtPct, hasContent, plain, stackLabel, typo, visible } from '../lib/text.js'
 
 const fileName = (file) => file.replace(/\.\w+$/, '')
 const FIG = 'Fig. '
@@ -81,6 +84,46 @@ function MilanChart({ lang, caption, figNo }) {
   )
 }
 
+// The job market's square-per-ad figure (on the home page until the design pass; Fig. 4 there now
+// ranks the skills across the France Travail ads alone): every ad, one block per source.
+function WaffleFigure({ lang, f, figNo }) {
+  const props = { lang, t: { picker: f.picker, label: f.label, names: f.names, returns: f.returns } }
+  const counts = JOBS.sources.map((s) => `${s.name} ${fmtNum(s.ads, lang)}`).join(', ')
+  return (
+    <figure className="fig fig--waffle">
+      <Island name="JobWaffle" props={props}>
+        <JobWaffle {...props} />
+      </Island>
+      <ul className="fig-legend" role="list">
+        <li>
+          <span className="swatch swatch--sq swatch--signal" aria-hidden="true" />
+          {f.legendHit}
+        </li>
+        <li>
+          <span className="swatch swatch--sq swatch--context" aria-hidden="true" />
+          {typo(f.legendRest, lang)}
+        </li>
+      </ul>
+      <figcaption>
+        <span className="fig-n">
+          {FIG}
+          {figNo}.
+        </span>
+        <Inline text={f.caption} lang={lang} />
+      </figcaption>
+      <DataTable
+        toggle={site[lang].work.dataToggle}
+        caption={typo(fillIn(f.table.caption, { counts }), lang)}
+        head={f.table.head.map((label, i) => ({ label, num: i > 0 }))}
+        rows={JOBS.skills.map((s) => [
+          s.name,
+          ...s.ads.map((n, i) => `${fmtNum(n, lang)} (${fmtPct((100 * n) / JOBS.sources[i].ads, lang)})`),
+        ])}
+      />
+    </figure>
+  )
+}
+
 export function CaseStudy({ route }) {
   const lang = route.lang
   const p = findWork(route.slug)
@@ -92,10 +135,11 @@ export function CaseStudy({ route }) {
   const home = homePath(lang)
   const showImprove = hasContent(c.improve)
   // Figure numbers, in page order: the architecture diagram; in the results, the project's screenshot
-  // and the Milan chart when there are, then the results image.
+  // and the Milan chart when there are, the job market's square-per-ad figure, then the results image.
   const shotFig = p.figures.shot ? 2 : 0
   const chartFig = p.figures.chart === 'milan-daily' ? (shotFig ? 3 : 2) : 0
-  const resultsFig = Math.max(1, shotFig, chartFig) + 1
+  const waffleFig = p.figures.waffle ? Math.max(1, shotFig, chartFig) + 1 : 0
+  const resultsFig = Math.max(1, shotFig, chartFig, waffleFig) + 1
 
   const toc = [
     ['context', t.sections.context],
@@ -283,6 +327,7 @@ export function CaseStudy({ route }) {
             </figure>
           )}
           {chartFig > 0 && <MilanChart lang={lang} caption={c.results.chart.caption} figNo={chartFig} />}
+          {waffleFig > 0 && <WaffleFigure lang={lang} f={c.home.waffle} figNo={waffleFig} />}
           <figure className="fig fig--image" style={{ maxWidth: `${rf.width + 2}px` }}>
             <div className="fig-frame">
               <Picture

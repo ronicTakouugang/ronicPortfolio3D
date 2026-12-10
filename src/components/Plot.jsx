@@ -1,4 +1,4 @@
-// The interaction contract of Fig. 2 to 5, shared by their islands.
+// The interaction contract of Fig. 2, 5 and 6, shared by their islands.
 // - The plot is one tab stop: a group whose label says what the arrow keys do.
 // - Arrow keys, Home and End walk the records that matter (keys); Escape hides the tooltip.
 // - A pointer shows the record under it (pick): hover with a mouse, tap on a touch screen. A tap

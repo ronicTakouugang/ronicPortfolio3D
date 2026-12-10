@@ -1,4 +1,4 @@
-// The geometry of Fig. 5 (islands/ShopSwarm.jsx): one swarm of dots per retailer, price on a log
+// The geometry of Fig. 6 (islands/ShopSwarm.jsx): one swarm of dots per retailer, price on a log
 // scale, and the figure's two direct labels. Plain functions, so the layout can be checked from Node.
 //
 // Each layout is drawn at its narrowest width, in CSS pixels: wide (names on the left, from a 600 px

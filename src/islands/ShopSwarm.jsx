@@ -1,4 +1,4 @@
-// Fig. 5, ShopWise: every priced result of one search, one dot each, in a row per retailer; price on a
+// Fig. 6, ShopWise: every priced result of one search, one dot each, in a row per retailer; price on a
 // log scale. The eight offers for the same mouse (Logitech M171) in vermilion.
 // Each row is an SVG strip that stretches with the width (preserveAspectRatio none); dots are
 // zero-length strokes with round caps that keep their size in CSS pixels (vector-effect, site.css).

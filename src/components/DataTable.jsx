@@ -1,4 +1,4 @@
-// The numbers behind a figure: a table in a <details>, the text fallback of Fig. 2 to 5.
+// The numbers behind a figure: a table in a <details>, the text fallback of Fig. 2 to 7.
 // head: [{ label, num }], num for a numeric column; rows: arrays of cells, the first one the row header.
 export function DataTable({ toggle, caption, head, rows }) {
   return (
