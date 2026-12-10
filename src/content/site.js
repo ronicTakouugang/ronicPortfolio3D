@@ -71,14 +71,14 @@ export const site = {
         headline:
           'My anomaly detector found Christmas and New Year on its own, across 10,000 telecom zones in Milan.',
         detail:
-          'Bars: zones whose internet traffic broke their usual weekday pattern (z > 3), 1 November 2013 to 1 January 2014. A median day has 4; 25 December has 423; 1 January, 1,140. The calendar was only used afterwards, to check. Column height: mean internet traffic. 11–20 December is missing from the export. Data: Telecom Italia, ODbL.',
+          'Bars: zones whose internet traffic broke their usual pattern for that weekday, from 1 November 2013 to 1 January 2014 (11–20 December missing). A median day has 4, 1 January has 1,140; data from Telecom Italia, ODbL licence.',
         dayLabel: { one: '{date} · {count} zone flagged', other: '{date} · {count} zones flagged' },
         dateFormat: { day: 'numeric', month: 'long', year: 'numeric' },
         replay: 'Replay the 52 days',
         stop: 'Stop',
         replayDone: 'Replay finished.',
         sliderLabel: 'Day shown on the map',
-        dataToggle: 'The numbers behind the chart',
+        dataToggle: 'The numbers behind the figure',
         dataHead: ['Day', 'Zones flagged'],
         howLink: 'How the detector works',
         legendFlagged: 'Flagged zone',
@@ -105,7 +105,6 @@ export const site = {
       code: 'Code',
       live: 'Live app',
       dashboard: 'Dashboard',
-      chapter: 'Includes the chapter on train punctuality',
     },
 
     others: {
@@ -126,7 +125,7 @@ export const site = {
         available: { label: 'Available for a data job', dates: 'from September 2027' },
         ongoing: 'ongoing',
         caption:
-          'One bar per job or course of study, on a time axis. Jobs are drawn by month; degrees by year, because only their years are given, from one year mark to the next. Dashed: still ahead. In vermilion: when I can start.',
+          'Jobs are drawn by month, degrees from one year mark to the next, since only their years are given. Dashed: still ahead; in vermilion, when I can start.',
         table: { caption: 'Jobs, degrees and what comes next, with their dates', head: ['What', 'Where', 'When'] },
       },
       items: [
@@ -137,9 +136,9 @@ export const site = {
           dates: 'January 2024 – January 2025',
           place: 'Yaoundé, Cameroon',
           bullets: [
-            'Helped set up a data warehouse on a secure cloud architecture, modelled as a star schema in SQL Server to speed up analytical queries. Monthly reporting went from 6 days to 2 hours.',
-            'Wrote Python ETL scripts on cloud APIs to automate financial data flows, loading data every day from several CSV files and through OLE DB.',
-            'Built a RAG chatbot in n8n that answered client messages automatically on WhatsApp, Telegram and Facebook Messenger. It answered 43% of messages without a human.',
+            '**Monthly reporting from 6 days to 2 hours.** I helped set up a data warehouse on a secure cloud architecture, modelled as a star schema in SQL Server to speed up analytical queries.',
+            '**Financial data loaded every day without manual steps.** I wrote Python ETL scripts on cloud APIs, fed by several CSV files and OLE DB.',
+            '**43% of client messages answered without a human.** I built a RAG chatbot in n8n that replies on WhatsApp, Telegram and Facebook Messenger.',
           ],
         },
         {
@@ -149,9 +148,9 @@ export const site = {
           dates: 'April 2023 – September 2023',
           place: 'Yaoundé, Cameroon',
           bullets: [
-            'Collected product data from Glotelho, Amazon and Facebook with Python scrapers and archived it in cloud storage: more than 100,000 rows saved.',
-            'Cleaned and structured raw datasets before loading them into a remote PostgreSQL database.',
-            'Took part in migrating on-premises data to the cloud: the company’s data moved to a new Google Cloud Storage environment.',
+            '**More than 100,000 product rows saved.** I collected them from Glotelho, Amazon and Facebook with Python scrapers and archived them in cloud storage.',
+            '**Raw datasets cleaned and structured** before loading them into a remote PostgreSQL database.',
+            '**The company’s data moved to Google Cloud Storage.** I took part in migrating it from on-premises servers.',
           ],
         },
         {
@@ -161,9 +160,9 @@ export const site = {
           dates: 'February 2022 – June 2022',
           place: 'Yaoundé, Cameroon',
           bullets: [
-            'Fixed bugs and added features to the company’s inventory management application, in Java.',
-            'Rewrote slow SQL queries behind the inventory reports, using indexes and partitioning: from 2,200 ms to 30 ms.',
-            'Designed new modules in UML before coding them.',
+            '**Bugs fixed and features added** to the company’s inventory management application, in Java.',
+            '**Inventory reports from 2,200 ms to 30 ms.** I rewrote the slow SQL queries behind them, with indexes and partitioning.',
+            '**New modules designed in UML** before coding them.',
           ],
         },
       ],
@@ -183,15 +182,24 @@ export const site = {
         { degree: 'Master in Data Science', short: 'Master in Data Science', school: 'Institut Universitaire Saint Jean', dates: '2023–2025', years: [2023, 2025] },
         { degree: 'Licence Génie Logiciel (bachelor’s in software engineering)', short: 'Licence Génie Logiciel', school: 'Institut Universitaire Saint Jean', dates: '2022', years: [2022, 2023] },
       ],
-      skillsTitle: 'Tools I use',
-      skills: [
-        { group: 'Languages', items: ['Python', 'SQL'] },
-        { group: 'Data engineering', items: ['pandas', 'Polars', 'dbt', 'Airflow', 'Docker'] },
-        { group: 'Databases & cloud', items: ['PostgreSQL / PostGIS', 'SQL Server', 'SQLite', 'GCP (BigQuery)', 'Terraform'] },
-        { group: 'BI & visualisation', items: ['Power BI', 'Tableau', 'Looker Studio', 'Streamlit'] },
-        { group: 'Machine learning', items: ['scikit-learn', 'NLP / Hugging Face'] },
-        { group: 'APIs & automation', items: ['FastAPI', 'Flask', 'n8n'] },
-      ],
+      skillsTitle: 'Tools, project by project',
+      // The tools grid: every tool in the five projects' stack lines (content/work), one row each, a
+      // mark under each project that uses it. The groups only order the rows; a stack tool missing
+      // from them stops the build (components/ToolsGrid.jsx).
+      tools: {
+        tool: 'Tool',
+        used: 'used',
+        columns: { 'toit-et-trajet': 'Toit & Trajet', 'milan-telecom-anomalies': 'Milan', 'data-job-market': 'Job market', stockz: 'Stockz', shopwise: 'ShopWise' },
+        groups: [
+          { label: 'Languages & analysis', tools: ['Python', 'TypeScript', 'pandas', 'NumPy', 'geopandas', 'rapidfuzz'] },
+          { label: 'Pipelines & collection', tools: ['Airflow', 'dbt', 'APScheduler', 'requests (REST, OAuth2)', 'curl_cffi', 'r5py', 'pytest'] },
+          { label: 'Storage', tools: ['PostgreSQL', 'SQLite', 'MongoDB'] },
+          { label: 'Models', tools: ['Prophet', 'FinBERT', 'Gemini'] },
+          { label: 'Apps & APIs', tools: ['FastAPI', 'Flask', 'React', 'Next.js', 'Angular 19'] },
+          { label: 'Maps & dashboards', tools: ['deck.gl', 'MapLibre', 'Tableau'] },
+          { label: 'Delivery', tools: ['Docker', 'GitHub Actions'] },
+        ],
+      },
     },
 
     contact: {
@@ -219,7 +227,7 @@ export const site = {
       submit: 'Send message',
       sending: 'Sending…',
       success: 'Message sent. I’ll reply by email.',
-      failure: 'The message didn’t go through. Try again in a minute, or email me directly.',
+      failure: 'The message didn’t go through. Try again in a minute, or write to me at',
       summary: 'Check the fields marked below.',
       errors: {
         nameRequired: 'Enter your name.',
@@ -307,14 +315,14 @@ export const site = {
         headline:
           'Mon détecteur d’anomalies a trouvé Noël et le Nouvel An tout seul, sur 10 000 zones télécom de Milan.',
         detail:
-          'Barres : zones dont le trafic internet sort de leur profil habituel pour ce jour de la semaine (z > 3), du 1er novembre 2013 au 1er janvier 2014. Un jour médian en compte 4 ; le 25 décembre, 423 ; le 1er janvier, 1 140. Le calendrier n’a servi qu’après coup, pour vérifier. Hauteur des colonnes : trafic internet moyen. Du 11 au 20 décembre : absent de l’export. Données : Telecom Italia, licence ODbL.',
+          'Barres : zones dont le trafic internet sort de leur profil habituel pour ce jour de la semaine, du 1er novembre 2013 au 1er janvier 2014 (11–20 décembre absents). Un jour médian en compte 4, le 1er janvier 1 140 ; données Telecom Italia, licence ODbL.',
         dayLabel: { one: '{date} · {count} zone signalée', other: '{date} · {count} zones signalées' },
         dateFormat: { day: 'numeric', month: 'long', year: 'numeric' },
         replay: 'Rejouer les 52 jours',
         stop: 'Arrêter',
         replayDone: 'Fin de la relecture.',
         sliderLabel: 'Jour affiché sur la carte',
-        dataToggle: 'Les chiffres derrière le graphique',
+        dataToggle: 'Les chiffres derrière la figure',
         dataHead: ['Jour', 'Zones signalées'],
         howLink: 'Comment marche le détecteur',
         legendFlagged: 'Zone signalée',
@@ -341,7 +349,6 @@ export const site = {
       code: 'Code',
       live: 'Application en ligne',
       dashboard: 'Tableau de bord',
-      chapter: 'Avec le chapitre sur la ponctualité des trains',
     },
 
     others: {
@@ -361,7 +368,7 @@ export const site = {
         available: { label: 'Disponible pour un poste data', dates: 'à partir de septembre 2027' },
         ongoing: 'en cours',
         caption:
-          'Une barre par poste ou formation, sur un axe du temps. Les postes sont tracés au mois ; les diplômes à l’année, car seules leurs années sont données, d’un repère annuel au suivant. En pointillés : ce qui est à venir. En vermillon : quand je peux commencer.',
+          'Les postes sont tracés au mois, les diplômes d’un repère annuel au suivant, faute de dates plus précises. En pointillés : ce qui est à venir ; en vermillon, quand je peux commencer.',
         table: { caption: 'Postes, diplômes et la suite, avec leurs dates', head: ['Quoi', 'Où', 'Quand'] },
       },
       items: [
@@ -372,9 +379,9 @@ export const site = {
           dates: 'Janvier 2024 – janvier 2025',
           place: 'Yaoundé, Cameroun',
           bullets: [
-            'J’ai participé à la mise en place d’un entrepôt de données sur une architecture cloud sécurisée, modélisé en étoile sous SQL Server pour accélérer les requêtes analytiques. Le reporting mensuel est passé de 6 jours à 2 heures.',
-            'J’ai écrit en Python des scripts ETL branchés sur des API cloud pour automatiser les flux de données financières, en chargeant chaque jour des données issues de plusieurs fichiers CSV et via OLE DB.',
-            'J’ai construit avec n8n un chatbot RAG qui répondait automatiquement aux messages des clients sur WhatsApp, Telegram et Facebook Messenger. Il a répondu à 43 % des messages sans intervention humaine.',
+            '**Reporting mensuel passé de 6 jours à 2 heures.** J’ai participé à la mise en place d’un entrepôt de données sur une architecture cloud sécurisée, modélisé en étoile sous SQL Server pour accélérer les requêtes analytiques.',
+            '**Données financières chargées chaque jour sans étape manuelle.** J’ai écrit en Python des scripts ETL branchés sur des API cloud, alimentés par plusieurs fichiers CSV et par OLE DB.',
+            '**43 % des messages clients traités sans intervention humaine.** J’ai construit avec n8n un chatbot RAG qui répond sur WhatsApp, Telegram et Facebook Messenger.',
           ],
         },
         {
@@ -384,9 +391,9 @@ export const site = {
           dates: 'Avril 2023 – septembre 2023',
           place: 'Yaoundé, Cameroun',
           bullets: [
-            'J’ai collecté des données produits sur Glotelho, Amazon et Facebook avec des scrapers Python et les ai archivées dans un stockage cloud : plus de 100 000 lignes sauvegardées.',
-            'J’ai nettoyé et structuré des jeux de données bruts avant de les charger dans une base PostgreSQL distante.',
-            'J’ai participé à la migration vers le cloud de données hébergées en interne : les données de l’entreprise sont passées sur un nouvel espace Google Cloud Storage.',
+            '**Plus de 100 000 lignes de données produits sauvegardées.** Je les ai collectées sur Glotelho, Amazon et Facebook avec des scrapers Python, puis archivées dans un stockage cloud.',
+            '**Jeux de données bruts nettoyés et structurés** avant leur chargement dans une base PostgreSQL distante.',
+            '**Données de l’entreprise passées sur Google Cloud Storage.** J’ai participé à leur migration depuis les serveurs internes.',
           ],
         },
         {
@@ -396,9 +403,9 @@ export const site = {
           dates: 'Février 2022 – juin 2022',
           place: 'Yaoundé, Cameroun',
           bullets: [
-            'J’ai corrigé des bugs et ajouté des fonctionnalités à l’application de gestion de stock de l’entreprise, en Java.',
-            'J’ai réécrit les requêtes SQL lentes derrière les rapports d’inventaire, avec des index et du partitionnement : de 2 200 ms à 30 ms.',
-            'J’ai conçu les nouveaux modules en UML avant de les coder.',
+            '**Bugs corrigés et fonctionnalités ajoutées** à l’application de gestion de stock de l’entreprise, en Java.',
+            '**Rapports d’inventaire passés de 2 200 ms à 30 ms.** J’ai réécrit les requêtes SQL lentes derrière eux, avec des index et du partitionnement.',
+            '**Nouveaux modules conçus en UML** avant d’être codés.',
           ],
         },
       ],
@@ -418,15 +425,21 @@ export const site = {
         { degree: 'Master en data science', short: 'Master en data science', school: 'Institut Universitaire Saint Jean', dates: '2023–2025', years: [2023, 2025] },
         { degree: 'Licence Génie logiciel', short: 'Licence Génie logiciel', school: 'Institut Universitaire Saint Jean', dates: '2022', years: [2022, 2023] },
       ],
-      skillsTitle: 'Les outils que j’utilise',
-      skills: [
-        { group: 'Langages', items: ['Python', 'SQL'] },
-        { group: 'Ingénierie de données', items: ['pandas', 'Polars', 'dbt', 'Airflow', 'Docker'] },
-        { group: 'Bases de données et cloud', items: ['PostgreSQL / PostGIS', 'SQL Server', 'SQLite', 'GCP (BigQuery)', 'Terraform'] },
-        { group: 'BI et visualisation', items: ['Power BI', 'Tableau', 'Looker Studio', 'Streamlit'] },
-        { group: 'Machine learning', items: ['scikit-learn', 'NLP / Hugging Face'] },
-        { group: 'API et automatisation', items: ['FastAPI', 'Flask', 'n8n'] },
-      ],
+      skillsTitle: 'Les outils, projet par projet',
+      tools: {
+        tool: 'Outil',
+        used: 'utilisé',
+        columns: { 'toit-et-trajet': 'Toit & Trajet', 'milan-telecom-anomalies': 'Milan', 'data-job-market': 'Emploi data', stockz: 'Stockz', shopwise: 'ShopWise' },
+        groups: [
+          { label: 'Langages et analyse', tools: ['Python', 'TypeScript', 'pandas', 'NumPy', 'geopandas', 'rapidfuzz'] },
+          { label: 'Pipelines et collecte', tools: ['Airflow', 'dbt', 'APScheduler', 'requests (REST, OAuth2)', 'curl_cffi', 'r5py', 'pytest'] },
+          { label: 'Stockage', tools: ['PostgreSQL', 'SQLite', 'MongoDB'] },
+          { label: 'Modèles', tools: ['Prophet', 'FinBERT', 'Gemini'] },
+          { label: 'Applications et API', tools: ['FastAPI', 'Flask', 'React', 'Next.js', 'Angular 19'] },
+          { label: 'Cartes et tableaux de bord', tools: ['deck.gl', 'MapLibre', 'Tableau'] },
+          { label: 'Mise en production', tools: ['Docker', 'GitHub Actions'] },
+        ],
+      },
     },
 
     contact: {
@@ -454,7 +467,7 @@ export const site = {
       submit: 'Envoyer le message',
       sending: 'Envoi…',
       success: 'Message envoyé. Je vous réponds par e-mail.',
-      failure: 'Le message n’est pas parti. Réessayez dans une minute, ou écrivez-moi directement.',
+      failure: 'Le message n’est pas parti. Réessayez dans une minute, ou écrivez-moi à',
       summary: 'Vérifiez les champs signalés ci-dessous.',
       errors: {
         nameRequired: 'Indiquez votre nom.',

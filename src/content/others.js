@@ -1,11 +1,11 @@
-// "Other projects": a screenshot, one line and one link each, no case study. Only work with a public
+// "Other projects": a text index, one line and one link each, no case study. Only work with a public
 // repository, app or dashboard (checkpoint 2); confidential work stays in the experience section.
 // Checked on 2 December 2026: the two Hugging Face Spaces exist (they sleep until visited), the
 // diabetes repository has its API, client, Dockerfile and training code, and the Tableau workbook is
 // published.
-// shot: the screenshot's alt text. The pictures are public/images/others/<id>-<width>.(avif|webp),
-// taken by scripts/assets/make-shots.mjs from each public page, and for the diabetes project from its
-// Streamlit client run locally (it has no public deployment).
+// count: the size of the data the app itself shows, as in its screenshot; only where there is one.
+// shot: the screenshot's alt text. The pictures (public/images/others/, scripts/assets/make-shots.mjs)
+// are no longer on the home page; the descriptions stay as the record of what each screen shows.
 
 export const others = [
   {
@@ -15,6 +15,7 @@ export const others = [
       fr: 'Fraud Gard, l’application Streamlit : les totaux pour 16 426 transactions, dont 8 213 frauduleuses, et un camembert des types de transaction.',
     },
     title: 'CreditFraudPrediction',
+    count: { en: '16,426 transactions', fr: '16 426 transactions' },
     href: 'https://huggingface.co/spaces/RonicTK89/CreditFraudPrediction',
     linkKind: 'space',
     en: 'Credit fraud detection: a supervised classification model behind a Streamlit app.',
@@ -39,6 +40,7 @@ export const others = [
       fr: 'Diabetes Guard, le client Streamlit : 768 patientes, dont 268 diabétiques (34,9 %), une glycémie moyenne de 121,7 mg/dL et un âge moyen de 33 ans, au-dessus de la distribution de la glycémie selon le diagnostic.',
     },
     title: { en: 'Diabetes prediction', fr: 'Prédiction du diabète' },
+    count: { en: '768 patients', fr: '768 patientes' },
     href: 'https://github.com/ronicTakouugang/diabetes_guard_ai',
     linkKind: 'code',
     en: 'A PyCaret ensemble trained on the Pima dataset, served by a FastAPI API with a Streamlit client, in Docker.',

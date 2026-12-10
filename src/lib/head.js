@@ -23,7 +23,7 @@ function person(lang) {
     sameAs: [profiles.linkedin, profiles.github, profiles.huggingface, profiles.tableau],
     affiliation: { '@type': 'CollegeOrUniversity', name: 'Université Paris 8' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Institut Universitaire Saint Jean' },
-    knowsAbout: s.about.skills.flatMap((g) => g.items),
+    knowsAbout: s.about.tools.groups.flatMap((g) => g.tools),
   }
 }
 

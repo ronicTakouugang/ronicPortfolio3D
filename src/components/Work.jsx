@@ -44,9 +44,9 @@ function Finding({ p, lang, className = 'proj-finding' }) {
   )
 }
 
-// The stack, the chapter link if any, then the case study and the project's own links.
+// The stack, then the case study and the project's own links. A chapter without results yet (train
+// punctuality) is linked from its case study only.
 function Meta({ p, lang }) {
-  const c = p[lang]
   const s = site[lang]
   const w = s.work
   const href = workPath(lang, p.slug)
@@ -62,13 +62,6 @@ function Meta({ p, lang }) {
         <span className="sr-only">{s.caseStudy.facts.stack}: </span>
         {typo(p.stack.map((x) => stackLabel(x, lang)).join(', '), lang)}
       </p>
-      {c.chapter && (
-        <p className="proj-chapter">
-          <a href={`${href}#${c.chapter.id}`}>
-            {w.chapter} <Icon name="arrow" />
-          </a>
-        </p>
-      )}
       <ul className="proj-links" role="list">
         <li>
           <a className="text-link" href={href}>
@@ -217,7 +210,7 @@ function JobFigure({ p, lang }) {
 function StockzFigure({ p, lang }) {
   const f = p[lang].home.fig
   const props = { lang, t: { label: f.label, tip: f.tip } }
-  // The legend's key repeats the first panel's header, so the two numbers can be matched by eye.
+  // The legend's key repeats the first panel's number, so it can be matched by eye.
   const first = STOCKZ.windows[0]
   const firstWin = first.prophet < first.naive
   const day = (iso, year) => fmtDate(iso, lang, { day: 'numeric', month: 'short', ...(year && { year: 'numeric' }) })
@@ -245,8 +238,7 @@ function StockzFigure({ p, lang }) {
         </li>
         <li>
           <span className="fig-key-errs" aria-hidden="true">
-            <span className={`pz-f${firstWin ? ' is-low' : ''}`}>{fmtPct(first.prophet, lang, 2)}</span>{' '}
-            <span className={`pz-n${firstWin ? '' : ' is-low'}`}>{fmtPct(first.naive, lang, 2)}</span>
+            <span className={`pz-f${firstWin ? ' is-low' : ''}`}>{fmtPct(first.prophet, lang, 2)}</span>
           </span>
           {typo(f.legend.key, lang)}
         </li>
@@ -335,15 +327,13 @@ const LAYOUTS = {
     </div>
   ),
   stockz: ({ p, lang }) => (
-    <div className="wrap">
-      <div className="proj-grid">
-        <div className="proj-text">
-          <Head p={p} lang={lang} />
-        </div>
-        <div className="proj-side">
-          <Finding p={p} lang={lang} />
-          <Meta p={p} lang={lang} />
-        </div>
+    <div className="wrap proj-grid">
+      <div className="proj-text">
+        <Head p={p} lang={lang} />
+      </div>
+      <div className="proj-side">
+        <Finding p={p} lang={lang} />
+        <Meta p={p} lang={lang} />
       </div>
       <StockzFigure p={p} lang={lang} />
     </div>

@@ -11,6 +11,7 @@ import { OtherProjects } from '../components/OtherProjects.jsx'
 import { TimelineItem } from '../components/TimelineItem.jsx'
 import { Timeline } from '../components/Timeline.jsx'
 import { CareerFigure } from '../components/CareerFigure.jsx'
+import { ToolsGrid } from '../components/ToolsGrid.jsx'
 import { WorkSection } from '../components/Work.jsx'
 import HeroFigure from '../islands/HeroFigure.jsx'
 import ContactForm from '../islands/ContactForm.jsx'
@@ -151,7 +152,7 @@ function Figure1({ lang }) {
   )
 }
 
-// About: the heading and the bio beside the photo, then the tools. Education is in Fig. 7.
+// About: the heading and the bio beside the photo, then the tools grid. Education is in Fig. 7.
 function About({ lang }) {
   const a = site[lang].about
   return (
@@ -182,23 +183,10 @@ function About({ lang }) {
           </div>
         )}
         <div className="about-skills">
-          <h3 className="about-sub">{a.skillsTitle}</h3>
-          <dl className="skills">
-            {a.skills.map((g) => (
-              <div key={g.group}>
-                <dt>{g.group}</dt>
-                <dd>
-                  {g.items.map((item, i) => (
-                    <span key={item}>
-                      {i > 0 && <span aria-hidden="true">{'\u00a0·'}</span>}
-                      {i > 0 && ' '}
-                      <span className="tool">{item}</span>
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <h3 className="about-sub" id="about-tools">
+            {a.skillsTitle}
+          </h3>
+          <ToolsGrid lang={lang} labelledBy="about-tools" />
         </div>
       </div>
     </section>
