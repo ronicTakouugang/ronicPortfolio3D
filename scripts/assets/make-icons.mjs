@@ -1,6 +1,6 @@
 // Favicon set from public/favicon.svg: favicon.ico (16 and 32 px, PNG inside), apple-touch-icon.png
-// (180 px, full bleed: iOS rounds the corners itself), icon-192.png and icon-512.png, and the
-// web app manifest that lists them.
+// (180 px: full-bleed background, since iOS rounds the corners itself, with the monogram inset so it
+// keeps a margin once rounded), icon-192.png and icon-512.png, and the web app manifest that lists them.
 // Run: node scripts/assets/make-icons.mjs   (needs sharp: npm install --no-save sharp)
 import fs from 'node:fs'
 import path from 'node:path'
@@ -9,7 +9,10 @@ import sharp from 'sharp'
 
 const pub = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public')
 const svg = fs.readFileSync(path.join(pub, 'favicon.svg'), 'utf8')
-const square = svg.replace(/ rx="[\d.]+"/, '')
+// Same artwork on a 40-unit canvas: the 32-unit tile's content sits 4 units in from each edge.
+const padded = svg
+  .replace('viewBox="0 0 32 32"', 'viewBox="-4 -4 40 40"')
+  .replace(/<rect width="32" height="32" rx="[\d.]+"/, '<rect x="-4" y="-4" width="40" height="40"')
 
 const png = (source, size) =>
   sharp(Buffer.from(source), { density: (72 * size) / 32 })
@@ -41,7 +44,7 @@ function ico(entries) {
 const sizes = [16, 32]
 const entries = await Promise.all(sizes.map(async (size) => ({ size, data: await png(svg, size) })))
 fs.writeFileSync(path.join(pub, 'favicon.ico'), ico(entries))
-fs.writeFileSync(path.join(pub, 'apple-touch-icon.png'), await png(square, 180))
+fs.writeFileSync(path.join(pub, 'apple-touch-icon.png'), await png(padded, 180))
 fs.writeFileSync(path.join(pub, 'icon-192.png'), await png(svg, 192))
 fs.writeFileSync(path.join(pub, 'icon-512.png'), await png(svg, 512))
 fs.writeFileSync(
