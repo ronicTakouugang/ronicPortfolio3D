@@ -62,7 +62,7 @@ export default {
         '**48 communes** fit both the budget and a one-hour commute for a professionalisation-contract apprentice. For a first-year apprentice on €994 a month: none.',
       fig: {
         caption:
-          'One dot per commune: the 1,285 communes of Île-de-France, Paris counted as its 20 arrondissements, by average commute for an apprentice who spends 60% of the time at La Défense and 40% at Université Paris 8, transit plus the walk. The 48 large vermilion dots are where a 25 m² studio also costs under a third of income, for a professionalisation-contract apprentice on €1,875 a month. Hover, tap or focus a dot for the money left each month after rent and energy. Recomputed from the project’s raw data: ANIL rents, ADEME energy certificates, r5py travel times.',
+          'The 1,285 communes of Île-de-France (Paris as its 20 arrondissements), by average commute for an apprentice who splits the week 60/40 between La Défense and Université Paris 8. The 48 large vermilion dots also keep a 25 m² studio under a third of a €1,875 monthly income; data from ANIL rents, ADEME certificates and r5py travel times.',
         label:
           'Map of the 1,285 communes of Île-de-France for this scenario. The arrow keys go through the 48 communes that pass both tests, from the most money left to the least.',
         legendTitle: 'Average commute:',
@@ -234,7 +234,7 @@ export default {
         '**48 communes** tiennent à la fois le budget et un trajet d’une heure pour un alternant en contrat pro. Pour un apprenti de 1re année à 994 € par mois : aucune.',
       fig: {
         caption:
-          'Un point par commune : les 1 285 communes d’Île-de-France, Paris compté en 20 arrondissements, selon le temps de trajet moyen d’un alternant qui passe 60 % de son temps à La Défense et 40 % à l’université Paris 8, transports en commun et marche compris. Les 48 gros points vermillon sont celles où un studio de 25 m² coûte aussi moins d’un tiers des revenus, pour un alternant en contrat de professionnalisation payé 1 875 € par mois. Survolez ou touchez un point, ou parcourez la carte au clavier, pour voir le reste à vivre mensuel après loyer et énergie. Recalculé à partir des données brutes du projet : loyers ANIL, diagnostics énergétiques ADEME, temps de trajet r5py.',
+          'Les 1 285 communes d’Île-de-France (Paris en 20 arrondissements), selon le trajet moyen d’un alternant qui partage sa semaine à 60/40 entre La Défense et l’université Paris 8. Les 48 gros points vermillon gardent aussi un studio de 25 m² sous le tiers d’un revenu de 1 875 € par mois ; données : loyers ANIL, diagnostics ADEME, trajets r5py.',
         label:
           'Carte des 1 285 communes d’Île-de-France pour ce scénario. Les flèches parcourent les 48 communes qui passent les deux tests, du plus grand reste à vivre au plus petit.',
         legendTitle: 'Trajet moyen :',

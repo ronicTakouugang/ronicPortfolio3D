@@ -56,7 +56,7 @@ export default {
         rows: { internet: 'Internet (Fig. 1)', sms: 'SMS', call: 'Calls', multi: 'Two channels or more' },
         count: '{n} anomalies',
         caption:
-          'One row per detection setting: the share of flagged zone-days that fall on a day in the event calendar (public holidays, shopping dates, home matches at San Siro), and how many were flagged. The detector never saw the calendar; it was only used afterwards, to check. The axis starts at 80%. From the project’s notebook, `eda.ipynb`.',
+          'The share of flagged zone-days that fall on a day in the event calendar (holidays, shopping dates, home matches at San Siro), which the detector never saw. The axis starts at 80%; data from the project’s notebook, `eda.ipynb`.',
         table: { caption: 'Calendar match by detection setting', head: ['Setting', 'Anomalies', 'On a calendar day', 'Match'] },
       },
     },
@@ -160,7 +160,7 @@ export default {
         rows: { internet: 'Internet (Fig. 1)', sms: 'SMS', call: 'Appels', multi: 'Au moins deux canaux' },
         count: '{n} anomalies',
         caption:
-          'Une ligne par réglage du détecteur : la part des journées-zones signalées qui tombent un jour du calendrier d’événements (jours fériés, dates commerciales, matchs à domicile à San Siro), et leur nombre. Le détecteur n’a jamais vu le calendrier : il n’a servi qu’après coup, pour vérifier. L’axe commence à 80 %. Données : le notebook du projet, `eda.ipynb`.',
+          'La part des journées-zones signalées qui tombent un jour du calendrier d’événements (fériés, dates commerciales, matchs à San Siro), que le détecteur n’a jamais vu. L’axe commence à 80 % ; données : le notebook du projet, `eda.ipynb`.',
         table: { caption: 'Correspondance avec le calendrier, par réglage', head: ['Réglage', 'Anomalies', 'Un jour du calendrier', 'Part'] },
       },
     },

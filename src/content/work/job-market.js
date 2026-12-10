@@ -51,13 +51,13 @@ export default {
         axis: 'Share of the France Travail ads',
         value: '{n} ads',
         caption:
-          'Share of the 1,399 France Travail ads whose description names each skill, as the pipeline detects it. France Travail only: its search returns the whole description, while APEC’s and Adzuna’s stop at the first 280 or 500 characters, so a skill named further down their ads goes unseen (see the case study). The nine technical skills named in at least 150 of the 8,679 ads; R and Hive are left out, because their patterns also match “R&D” and “archive”. From the pipeline’s SQLite warehouse.',
+          'France Travail only, because its search returns the whole description while APEC’s and Adzuna’s stop at 280 or 500 characters (see the case study). The nine technical skills named in at least 150 of the 8,679 ads; R and Hive are left out, as their patterns also match “R&D” and “archive”.',
         table: { caption: 'France Travail ads that name each skill (1,399 ads)', head: ['Skill', 'Ads', 'Share'] },
       },
       // The square-per-ad view, in the case study's results.
       waffle: {
         caption:
-          'One square per job ad: the 8,679 ads left after deduplication, in one block per source. In vermilion, the ads whose description names the skill picked above. APEC and Adzuna’s searches return only the start of each ad, France Travail’s the whole description, so the same skill turns up far less often in the first two blocks. The choice: the nine technical skills named in at least 150 ads, as the pipeline detects them; R and Hive are left out, because their patterns also match “R&D” and “archive”. From the pipeline’s SQLite warehouse.',
+          'One square per ad, 8,679 in all, in one block per source; in vermilion, the ads that name the skill picked above. APEC and Adzuna return only the start of each ad, so the same skill turns up far less often in their blocks than in France Travail’s.',
         picker: 'Skill',
         label: 'The 8,679 job ads, one square each, in one block per source. Arrow keys: one source at a time.',
         names: { one: '{n} of {ads} ads names {skill}', other: '{n} of {ads} ads name {skill}' },
@@ -157,12 +157,12 @@ export default {
         axis: 'Part des offres France Travail',
         value: '{n} offres',
         caption:
-          'Part des 1 399 offres France Travail dont la description cite chaque compétence, telle que le pipeline la détecte. France Travail seulement : sa recherche renvoie la description entière, quand celles de l’APEC et d’Adzuna s’arrêtent aux 280 ou 500 premiers caractères, si bien qu’une compétence citée plus bas leur échappe (voir l’étude de cas). Les neuf compétences techniques citées dans au moins 150 des 8 679 offres ; R et Hive sont écartées, car leurs motifs attrapent aussi « R&D » et « archive ». Données : l’entrepôt SQLite du pipeline.',
+          'France Travail seulement, car sa recherche renvoie la description entière quand celles de l’APEC et d’Adzuna s’arrêtent à 280 ou 500 caractères (voir l’étude de cas). Les neuf compétences techniques citées dans au moins 150 des 8 679 offres ; R et Hive sont écartées, leurs motifs attrapant aussi « R&D » et « archive ».',
         table: { caption: 'Offres France Travail qui citent chaque compétence (1 399 offres)', head: ['Compétence', 'Offres', 'Part'] },
       },
       waffle: {
         caption:
-          'Un carré par offre : les 8 679 offres restées après dédoublonnage, un bloc par source. En vermillon, les offres dont la description cite la compétence choisie au-dessus. Les recherches de l’APEC et d’Adzuna ne renvoient que le début de chaque annonce, celle de France Travail la description entière : la même compétence apparaît donc bien moins souvent dans les deux premiers blocs. Au choix : les neuf compétences techniques citées dans au moins 150 offres, telles que le pipeline les détecte ; R et Hive sont écartées, car leurs motifs attrapent aussi « R&D » et « archive ». Données : l’entrepôt SQLite du pipeline.',
+          'Un carré par offre, 8 679 en tout, un bloc par source ; en vermillon, les offres qui citent la compétence choisie au-dessus. L’APEC et Adzuna ne renvoient que le début de chaque annonce : la même compétence y apparaît donc bien moins souvent que chez France Travail.',
         picker: 'Compétence',
         label: 'Les 8 679 offres, un carré chacune, en un bloc par source. Flèches : une source à la fois.',
         names: { one: '{n} offre sur {ads} cite {skill}', other: '{n} offres sur {ads} citent {skill}' },

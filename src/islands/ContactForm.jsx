@@ -147,7 +147,7 @@ export default function ContactForm({ t, email }) {
             {status === 'sent' && t.success}
             {status === 'failed' && (
               <>
-                {t.failure} <a href={`mailto:${email}`}>{email}</a>
+                {t.failure} <a href={`mailto:${email}`}>{email}</a>.
               </>
             )}
           </p>

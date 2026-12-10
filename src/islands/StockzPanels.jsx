@@ -81,8 +81,7 @@ export default function StockzPanels({ lang, t }) {
             <p className="panel-h">
               <span className="panel-when">{it.when}</span>
               <span className="panel-errs">
-                <span className={`pz-f${it.win ? ' is-low' : ''}`}>{it.p}</span>{' '}
-                <span className={`pz-n${it.win ? '' : ' is-low'}`}>{it.n}</span>
+                <span className={`pz-f${it.win ? ' is-low' : ''}`}>{it.p}</span>
               </span>
             </p>
             <svg viewBox={`0 0 ${PW} ${PH}`} aria-hidden="true" focusable="false">
