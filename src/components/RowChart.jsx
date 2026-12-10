@@ -5,7 +5,7 @@
 // text in the page; the marks and the axis are decoration for screen readers, which get the same
 // numbers from each figure's table.
 
-// ticks: [{ at: 0..1, label, minor }] (a minor tick's label is hidden below 600 px); rows: [{ key, label, sub, value, mark, className }].
+// ticks: [{ at: 0..1, label, minor, sparse }] (a minor tick's label is hidden below 600 px, a sparse one's below 480); rows: [{ key, label, sub, value, mark, className }].
 // mark: { kind: 'dot' | 'bar' | 'span', x0, x1, x }, positions from 0 to 1.
 export function RowChart({ rows, ticks = [], axisLabel, axisNote, now, className = '' }) {
   const grid = ticks.map((t) => (
@@ -43,7 +43,7 @@ export function RowChart({ rows, ticks = [], axisLabel, axisNote, now, className
           </span>
           <span className="rc-ticks">
             {ticks.map((t) => (
-              <span key={t.at} className={`rc-tick${t.at >= 1 ? ' is-end' : t.at <= 0 ? ' is-start' : ''}${t.minor ? ' is-minor' : ''}`} style={{ left: pct(t.at) }}>
+              <span key={t.at} className={`rc-tick${t.at >= 1 ? ' is-end' : t.at <= 0 ? ' is-start' : ''}${t.minor ? ' is-minor' : ''}${t.sparse ? ' is-sparse' : ''}`} style={{ left: pct(t.at) }}>
                 {t.label}
               </span>
             ))}

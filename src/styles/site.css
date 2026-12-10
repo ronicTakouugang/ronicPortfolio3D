@@ -464,6 +464,17 @@ mark.todo {
 .tl-axis { position: relative; height: 22px; margin-top: var(--s-1); color: var(--text-3); }
 .tl-axis span { position: absolute; top: 0; white-space: nowrap; font-size: var(--step--2); }
 .tl-axis span:last-child { transform: translateX(-100%); }
+/* Below 960 px the hero teaser already shows the day strip, so Fig. 1 keeps a scrub track only: no
+   bars or notes, a line, the hatched gap, the chosen day as a mark, and the axis. It is still the
+   slider, with the same 44 px of touch height. */
+@media (max-width: 959.98px) {
+  .hero-fig .timeline { padding-top: 0; }
+  .hero-fig .tl-note, .hero-fig .tl-gap span { display: none; }
+  .hero-fig .tl-plot { height: 28px; border-bottom: 0; }
+  .hero-fig .tl-plot::before { content: ''; position: absolute; inset: 50% 0 auto; border-top: var(--hairline) solid var(--text-3); }
+  .hero-fig .tl-day i { visibility: hidden; }
+  .hero-fig .tl-day.is-on i, .hero-fig .tl-day.is-hover i { visibility: visible; height: 100%; max-width: 6px; border-radius: var(--radius); }
+}
 
 .fig-controls { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align-items: center; }
 .replay {
@@ -643,6 +654,7 @@ summary::-webkit-details-marker { display: none; }
 .rc-tick.is-end { transform: translateX(-100%); }
 .rc-tick--now { top: 1.4em; color: var(--text-2); transform: translateX(-100%); padding-right: 4px; }
 @media (max-width: 599.98px) { .rc-tick.is-minor { visibility: hidden; } }
+@media (max-width: 479.98px) { .rc-tick.is-sparse { visibility: hidden; } }
 .rc-group {
   padding: var(--s-4) 0 var(--s-1); font-size: var(--step--1); font-weight: 600; color: var(--text-2);
   border-bottom: var(--hairline) solid var(--line);

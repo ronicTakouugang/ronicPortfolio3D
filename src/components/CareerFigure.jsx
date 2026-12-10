@@ -64,7 +64,7 @@ export function CareerFigure({ lang, n }) {
       className: 'is-study',
     })),
   ]
-  const ticks = [2022, 2023, 2024, 2025, 2026, 2027, 2028].map((y) => ({ at: at(Date.UTC(y, 0, 1)), label: String(y) }))
+  const ticks = [2022, 2023, 2024, 2025, 2026, 2027, 2028].map((y) => ({ at: at(Date.UTC(y, 0, 1)), label: String(y), sparse: y % 2 === 1 }))
 
   const tableRows = [
     ...jobs.map((j) => [typo(j.role, lang), j.company, typo(j.dates, lang)]),

@@ -16,7 +16,7 @@ export default {
   slug: 'shopwise',
   year: '2026',
   stack: ['Python', 'SQL', 'TypeScript', 'Angular 19', 'PrimeNG', 'Flask', 'curl_cffi', 'BeautifulSoup', 'PostgreSQL', 'SQLite', 'APScheduler', 'Firebase Auth', 'pytest', 'Docker', 'GitHub Actions', 'Render'],
-  keyStack: ['Flask', 'curl_cffi', 'PostgreSQL', 'APScheduler', 'Angular 19', 'GitHub Actions'],
+  keyStack: ['Python', 'SQL', 'Flask', 'curl_cffi', 'PostgreSQL', 'APScheduler', 'Angular 19', 'GitHub Actions'],
   links: showLive ? { code: repo, live, liveNote } : { code: repo },
 
   lineage: {
