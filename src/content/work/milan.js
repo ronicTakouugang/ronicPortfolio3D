@@ -9,7 +9,6 @@ export default {
   slug: 'milan-telecom-anomalies',
   year: '2025–2026',
   stack: ['Python', 'pandas', 'NumPy', 'rapidfuzz', 'geopandas', 'deck.gl', 'MapLibre'],
-  thumb: { file: 'milan-telecom-anomalies.webp', width: 960, height: 600 },
   links: { code: repo, dataset: 'https://doi.org/10.7910/DVN/EGZHFV', paper: `${repo}/blob/main/dinatrax.pdf` },
 
   lineage: {
@@ -37,6 +36,9 @@ export default {
   },
 
   figures: {
+    // The detector's z-scores, from the repository's report (rapport/figures/zscore-histogram.png),
+    // framed by scripts/assets/make-thumbs.mjs.
+    shot: { file: 'milan-telecom-anomalies.webp', width: 960, height: 600 },
     chart: 'milan-daily',
     results: { file: 'milan-dashboard.webp', width: 1568, height: 709 },
   },
@@ -55,8 +57,11 @@ export default {
       figure: '99.2%',
       text: 'of the 2,062 anomalies flagged on two channels or more match a known event, against 86.8–97.6% for a single channel.',
     },
-    thumbAlt:
-      'The detector’s z-scores, one per zone and day: how far the day’s signature is from that zone’s usual day. The distribution peaks just below 0 and stretches to the right; the anomaly threshold is the red line at z = 3.',
+    shot: {
+      alt: 'Histogram of the detector’s z-scores, one per zone and day, with labels in French. The distribution peaks just below 0 and stretches to the right; a red line marks the threshold at z = 3.',
+      caption:
+        'How far each zone’s day is from that zone’s usual day, as a z-score. Days right of the red line, above z = 3, are flagged as anomalies.',
+    },
     lede:
       'An unsupervised detector for Milan’s mobile traffic, adapted from the DiNATrAX research framework: each zone’s day becomes a 24-letter signature, compared with that zone’s usual day.',
     context: [
@@ -149,8 +154,11 @@ export default {
       figure: '99,2 %',
       text: 'des 2 062 anomalies signalées sur au moins deux canaux correspondent à un événement connu, contre 86,8 à 97,6 % sur un seul canal.',
     },
-    thumbAlt:
-      'Les z-scores du détecteur, un par zone et par jour : l’écart entre la signature de la journée et la journée habituelle de la zone. La distribution culmine juste sous 0 et s’étire vers la droite ; le seuil d’anomalie est la ligne rouge à z = 3.',
+    shot: {
+      alt: 'Histogramme des scores z du détecteur, un par zone et par jour. La distribution culmine juste sous 0 et s’étire vers la droite ; une ligne rouge marque le seuil à z = 3.',
+      caption:
+        'L’écart entre la journée de chaque zone et la journée habituelle de cette zone, en score z. Les jours à droite de la ligne rouge, au-delà de z = 3, sont signalés comme anomalies.',
+    },
     lede:
       'Un détecteur non supervisé pour le trafic mobile de Milan, adapté du cadre de recherche DiNATrAX : la journée de chaque zone devient une signature de 24 lettres, comparée à la journée habituelle de cette zone.',
     context: [

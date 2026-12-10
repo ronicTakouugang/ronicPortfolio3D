@@ -1,5 +1,6 @@
-// Project card pictures: public/images/work/<id>-<width>.<ext>, 16:10 at 960 and 480 px, in AVIF and
-// WebP. One treatment for every card:
+// Framed screenshots: public/images/work/<id>-<width>.<ext>, 16:10 at 960 and 480 px, in AVIF and
+// WebP. They were the project cards' pictures; the two that show something no other figure shows
+// (Milan's z-scores, Toit & Trajet's grid view) are now in their case studies. One treatment:
 // - the part of the capture that carries the project (--crop) is shown as a window on the same mat,
 //   the site's --surface-2, 40 px from the top and the sides at 960 px, running off the bottom edge;
 // - the window has a 1 px edge in the site's hairline colour (--line); the CSS adds the card's frame;

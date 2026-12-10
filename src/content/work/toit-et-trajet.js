@@ -7,7 +7,6 @@ export default {
   slug: 'toit-et-trajet',
   year: '2026',
   stack: ['PostgreSQL + PostGIS', 'Airflow', 'dbt', 'r5py', 'FastAPI', 'React'],
-  thumb: { file: 'toit-et-trajet.webp', width: 960, height: 600 },
   links: { code: repo, decisions: `${repo}/blob/main/docs/decisions.md` },
 
   // Architecture figure: medallion layers from README "Comment ça marche".
@@ -47,6 +46,9 @@ export default {
   },
 
   figures: {
+    // The app's grid view, from the repository's docs/capture_site.png, framed by
+    // scripts/assets/make-thumbs.mjs.
+    shot: { file: 'toit-et-trajet.webp', width: 960, height: 600 },
     results: { file: 'toit-et-trajet-rent-map.webp', width: 880, height: 700 },
   },
 
@@ -97,8 +99,11 @@ export default {
       figure: '48',
       text: 'communes fit both the budget and a one-hour commute for a professionalisation-contract apprentice. For a first-year apprentice on €994 a month: none.',
     },
-    thumbAlt:
-      'Toit & Trajet: 48 of 1,285 communes match the profile. Each card shows the money left per month, the rent, the energy cost and the travel time.',
+    shot: {
+      alt: 'The app’s grid view, in French: a counter reading 48 of 1,285 communes, then one card per commune with the money left per month, the rent, the energy cost and the travel time.',
+      caption:
+        'The app’s grid view: the 48 communes that pass both tests, each with the money left per month, the rent, the energy cost and the travel time.',
+    },
     lede:
       'A data pipeline that answers one question for apprentices in Île-de-France: which towns leave enough money to live on after rent, energy and transport, and are under an hour from both work and school?',
     context: [
@@ -266,8 +271,11 @@ export default {
       figure: '48',
       text: 'communes tiennent à la fois le budget et un trajet d’une heure pour un alternant en contrat pro. Pour un apprenti de 1re année à 994 € par mois : aucune.',
     },
-    thumbAlt:
-      'Toit & Trajet : 48 communes sur 1 285 correspondent au profil. Chaque carte affiche le reste à vivre par mois, le loyer, le coût de l’énergie et le temps de trajet.',
+    shot: {
+      alt: 'La vue en grille de l’application : un compteur à 48 communes sur 1 285, puis une carte par commune avec le reste à vivre par mois, le loyer, le coût de l’énergie et le temps de trajet.',
+      caption:
+        'La vue en grille de l’application : les 48 communes qui passent les deux tests, chacune avec son reste à vivre par mois, son loyer, son coût de l’énergie et son temps de trajet.',
+    },
     lede:
       'Un pipeline de données qui répond à une seule question pour les alternants d’Île-de-France : quelles communes laissent assez pour vivre une fois le loyer, l’énergie et le transport payés, à moins d’une heure de l’entreprise et de l’école ?',
     context: [

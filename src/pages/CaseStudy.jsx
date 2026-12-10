@@ -72,7 +72,7 @@ function MilanChart({ lang, caption, figNo }) {
       <figcaption>
         <span className="fig-n">
           {FIG}
-          {figNo}
+          {figNo}.
         </span>
         <Inline text={caption} lang={lang} />
       </figcaption>
@@ -91,9 +91,11 @@ export function CaseStudy({ route }) {
   const next = work[(index + 1) % work.length]
   const home = homePath(lang)
   const showImprove = hasContent(c.improve)
-  // Figure numbers: the architecture diagram, then the Milan chart if there is one, then the results image.
-  const chartFig = p.figures.chart === 'milan-daily' ? 2 : 0
-  const resultsFig = chartFig ? 3 : 2
+  // Figure numbers, in page order: the architecture diagram; in the results, the project's screenshot
+  // and the Milan chart when there are, then the results image.
+  const shotFig = p.figures.shot ? 2 : 0
+  const chartFig = p.figures.chart === 'milan-daily' ? (shotFig ? 3 : 2) : 0
+  const resultsFig = Math.max(1, shotFig, chartFig) + 1
 
   const toc = [
     ['context', t.sections.context],
@@ -123,9 +125,6 @@ export function CaseStudy({ route }) {
         </nav>
         <div className="grid case-head">
           <div className="case-intro">
-            <p className="case-meta mono">
-              {typo(c.kind, lang)} · {p.year}
-            </p>
             <h1 className="case-title">{c.title}</h1>
             <p className="case-tagline">
               <Inline text={c.tagline} lang={lang} />
@@ -135,20 +134,24 @@ export function CaseStudy({ route }) {
             </p>
           </div>
           <dl className="facts">
+            <div>
+              <dt>{t.facts.kind}</dt>
+              <dd>{typo(c.kind, lang)}</dd>
+            </div>
             {visible(c.status) && (
               <div>
-                <dt className="mono">{t.facts.status}</dt>
+                <dt>{t.facts.status}</dt>
                 <dd>
                   <Inline text={c.status} lang={lang} />
                 </dd>
               </div>
             )}
             <div>
-              <dt className="mono">{t.facts.year}</dt>
+              <dt>{t.facts.year}</dt>
               <dd>{p.year}</dd>
             </div>
             <div>
-              <dt className="mono">{t.facts.stack}</dt>
+              <dt>{t.facts.stack}</dt>
               <dd>
                 {p.stack.map((s) => stackLabel(s, lang)).map((item, i) => (
                   <Fragment key={item}>
@@ -161,7 +164,7 @@ export function CaseStudy({ route }) {
             </div>
             {extLinks.length > 0 && (
               <div>
-                <dt className="mono">{t.facts.links}</dt>
+                <dt>{t.facts.links}</dt>
                 <dd>
                   <ul role="list">
                     {extLinks.map((l) => (
@@ -180,14 +183,14 @@ export function CaseStudy({ route }) {
         <div className="key-result">
           {c.cardResult.figure && <span className="big">{typo(c.cardResult.figure, lang)}</span>}
           <div>
-            <span className="label mono">{t.keyResult}</span>
+            <span className="label">{t.keyResult}</span>
             <p>
               <Inline text={c.cardResult.text} lang={lang} />
             </p>
           </div>
         </div>
         <nav className="toc" aria-labelledby="toc-label">
-          <span className="label mono" id="toc-label">
+          <span className="label" id="toc-label">
             {t.onThisPage}
           </span>
           <ol role="list">
@@ -259,6 +262,26 @@ export function CaseStudy({ route }) {
               <Inline text={c.results.limit} lang={lang} />
             </p>
           )}
+          {shotFig > 0 && (
+            <figure className="fig fig--image" style={{ maxWidth: `${p.figures.shot.width + 2}px` }}>
+              <div className="fig-frame">
+                <Picture
+                  name={fileName(p.figures.shot.file)}
+                  width={p.figures.shot.width}
+                  height={p.figures.shot.height}
+                  alt={c.shot.alt}
+                  sizes={`(min-width: ${p.figures.shot.width + 2 * 64}px) ${p.figures.shot.width}px, calc(100vw - 40px)`}
+                />
+              </div>
+              <figcaption>
+                <span className="fig-n">
+                  {FIG}
+                  {shotFig}.
+                </span>
+                <Inline text={c.shot.caption} lang={lang} />
+              </figcaption>
+            </figure>
+          )}
           {chartFig > 0 && <MilanChart lang={lang} caption={c.results.chart.caption} figNo={chartFig} />}
           <figure className="fig fig--image" style={{ maxWidth: `${rf.width + 2}px` }}>
             <div className="fig-frame">
@@ -273,7 +296,7 @@ export function CaseStudy({ route }) {
             <figcaption>
               <span className="fig-n">
                 {FIG}
-                {resultsFig}
+                {resultsFig}.
               </span>
               <Inline text={c.results.figure.caption} lang={lang} />
             </figcaption>
@@ -293,7 +316,7 @@ export function CaseStudy({ route }) {
             </div>
             {visible(c.chapter.status) && (
               <div className="chapter-status">
-                <span className="label mono">{t.facts.status}</span>
+                <span className="label">{t.facts.status}</span>
                 <p>
                   <Inline text={c.chapter.status} lang={lang} />
                 </p>
@@ -338,7 +361,7 @@ export function CaseStudy({ route }) {
 
         <nav className="case-next" aria-label={t.next}>
           <a href={workPath(lang, next.slug)}>
-            <span className="label mono">{t.next}</span>
+            <span className="label">{t.next}</span>
             <span className="next-title">{next[lang].title} →</span>
           </a>
           <a className="all" href={`${home}#work`}>

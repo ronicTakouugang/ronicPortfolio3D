@@ -35,7 +35,7 @@ function StageList({ stages, nodes, edges, byId, feedsLabel }) {
     <ol className="stage-list" role="list">
       {stages.map((stage, i) => (
         <li key={stage}>
-          <p className="stage-name mono">{stage}</p>
+          <p className="stage-name">{stage}</p>
           <ul role="list">
             {nodes
               .filter((n) => n.stage === i)
@@ -168,10 +168,10 @@ export function Lineage({ project, lang, figNo }) {
       </div>
       <div className="lineage-list">{list}</div>
       <figcaption>
-        <span className="fig-n">{'Fig. '}{figNo}</span>
+        <span className="fig-n">{'Fig. '}{figNo}.</span>
         <Inline text={project[lang].architecture.caption} lang={lang} />
       </figcaption>
-      <ul className="lineage-legend mono" role="list">
+      <ul className="lineage-legend" role="list">
         <li>
           <span className="key-box key-box--source" aria-hidden="true" />
           {t.legendSource}

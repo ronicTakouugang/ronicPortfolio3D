@@ -9,7 +9,6 @@ export default {
   slug: 'data-job-market',
   year: '2026',
   stack: ['Python', 'pandas', 'requests (REST, OAuth2)', 'SQLite', 'pytest', 'Tableau'],
-  thumb: { file: 'data-job-market.webp', width: 960, height: 600 },
   links: { code: repo, dashboard },
 
   lineage: {
@@ -69,8 +68,6 @@ export default {
       figure: '8,679',
       text: 'job ads after deduplication, from APEC, Adzuna and France Travail, checked for 47 skills, 40 of them technical.',
     },
-    thumbAlt:
-      'Tableau dashboard: the ten most requested technical skills, a heatmap of skills by job category and a map of job ads across France.',
     lede:
       'A medallion ETL (bronze, silver, gold) that collects data job ads from three official APIs, cleans and enriches them, and loads a star schema into SQLite.',
     context: [
@@ -169,8 +166,6 @@ export default {
       figure: '8 679',
       text: 'offres après dédoublonnage, issues de l’APEC, d’Adzuna et de France Travail, passées au crible de 47 compétences, dont 40 techniques.',
     },
-    thumbAlt:
-      'Tableau de bord Tableau : les dix compétences techniques les plus demandées, une heatmap des compétences par catégorie de poste et une carte des offres en France.',
     lede:
       'Un ETL médaillon (bronze, silver, gold) qui collecte des offres d’emploi data via trois API officielles, les nettoie, les enrichit et charge un schéma en étoile dans SQLite.',
     context: [

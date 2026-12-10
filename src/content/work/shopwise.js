@@ -16,7 +16,6 @@ export default {
   slug: 'shopwise',
   year: '2026',
   stack: ['Angular 19', 'Flask', 'curl_cffi', 'PostgreSQL', 'APScheduler', 'Docker', 'GitHub Actions'],
-  thumb: { file: 'shopwise.webp', width: 960, height: 600 },
   links: showLive ? { code: repo, live, liveNote } : { code: repo },
 
   lineage: {
@@ -79,7 +78,6 @@ export default {
       figure: '3.6 s',
       text: 'median search across five retailers.',
     },
-    thumbAlt: 'ShopWise search results: headphone product cards with the retailer, the price and the crossed-out previous price.',
     lede:
       'A price comparison app: it searches several e-commerce sites at once, normalises and deduplicates the results, keeps each product’s price history and alerts users when a tracked price drops.',
     context: [
@@ -168,7 +166,6 @@ export default {
       figure: '3,6 s',
       text: 'en médiane pour chercher un produit chez cinq enseignes.',
     },
-    thumbAlt: 'Résultats de recherche ShopWise : des cartes de casques audio avec l’enseigne, le prix et l’ancien prix barré.',
     lede:
       'Une application de comparaison de prix : elle interroge plusieurs sites e-commerce à la fois, normalise et dédoublonne les résultats, garde l’historique de prix de chaque produit et prévient l’utilisateur quand un prix suivi baisse.',
     context: [

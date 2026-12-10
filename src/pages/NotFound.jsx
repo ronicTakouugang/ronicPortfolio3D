@@ -37,7 +37,6 @@ export function NotFound({ route }) {
   return (
     <Layout route={route}>
       <div className="wrap nf">
-        <p className="nf-code mono">{site.fr.notFound.code}</p>
         <div className="grid nf-grid">
           <Block lang="fr" heading="h1" />
           <Block lang="en" heading="h2" />
@@ -48,7 +47,7 @@ export function NotFound({ route }) {
             <RequestedPath {...props} />
           </Island>
           {"';\n"}
-          <span className="c">-- 0 rows</span>
+          <span className="c">-- 0 rows ({site.fr.notFound.code})</span>
         </pre>
       </div>
     </Layout>
