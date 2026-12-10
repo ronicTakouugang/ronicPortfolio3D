@@ -44,17 +44,19 @@ function Hero({ lang }) {
               </p>
             </div>
             {cv.length > 0 && (
-              <div className="hero-cv" role="group" aria-label={h.cvGroup}>
+              <div className="hero-cv">
                 <span className="hero-cv-label" aria-hidden="true">
-                  {h.cvLabel}
+                  {h.cvLabel} <span className="fmt">PDF</span>
                 </span>
-                {cv.map((file) => (
-                  <a key={file.href} href={file.href} type="application/pdf" className="hero-cv-opt">
-                    <span className="sr-only">{h.cvLabel} </span>
-                    {file.label.split('— ').pop()}
-                    <span className="sr-only"> (PDF)</span>
-                  </a>
-                ))}
+                <div className="hero-cv-btns" role="group" aria-label={h.cvGroup}>
+                  {cv.map((file) => (
+                    <a key={file.href} href={file.href} type="application/pdf" className="hero-cv-opt">
+                      <span className="sr-only">{h.cvLabel} </span>
+                      {file.label.split('— ').pop()}
+                      <span className="sr-only"> (PDF)</span>
+                    </a>
+                  ))}
+                </div>
               </div>
             )}
             <p className="hero-value">

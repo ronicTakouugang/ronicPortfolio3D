@@ -374,18 +374,21 @@ mark.todo {
 .hero-teaser .tl-plot { height: 72px; }
 .hero-teaser-cap { margin-top: var(--s-2); font-size: var(--step--1); line-height: 1.5; color: var(--text-2); }
 .hero-teaser-cap strong { color: var(--text); font-weight: 700; }
-.hero-teaser-cap a { color: var(--text); font-weight: 600; white-space: nowrap; }
-.hero-cv {
-  margin-top: var(--s-5); display: inline-flex; align-items: stretch; min-height: var(--tap);
+.hero-teaser-cap a { color: var(--text); font-weight: 600; white-space: nowrap; display: inline-block; padding-block: 13px; margin-block: -13px; }
+.hero-cv { margin-top: var(--s-5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+.hero-cv-label { font-weight: 700; font-size: var(--step-0); }
+.hero-cv-btns {
+  display: inline-flex; align-items: stretch; min-height: var(--tap);
   background: var(--text); color: var(--bg); border-radius: var(--radius); font-weight: 600; font-size: var(--step-0);
 }
-.hero-cv-label { display: inline-flex; align-items: center; padding: 0 var(--s-3) 0 var(--s-4); font-weight: 750; }
 .hero-cv-opt {
   display: inline-flex; align-items: center; padding: 0 var(--s-4); color: inherit; text-decoration: none;
-  border-left: var(--hairline) solid color-mix(in srgb, var(--bg) 35%, var(--text));
   transition: background-color var(--dur-2) var(--ease);
 }
-.hero-cv-opt:hover { background: var(--btn-hover); }
+/* Between the two halves, a hairline in the paper colour drawn as an inset shadow, not a border. */
+.hero-cv-opt + .hero-cv-opt { box-shadow: inset var(--hairline) 0 0 color-mix(in srgb, var(--bg) 35%, var(--text)); }
+.hero-cv-opt:hover { background-color: var(--btn-hover); }
+.hero-cv-opt:first-child { border-radius: var(--radius) 0 0 var(--radius); }
 .hero-cv-opt:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
 .hero-cv-opt:focus-visible { outline-offset: 2px; }
 .hero-value { margin-top: var(--s-5); }
@@ -635,7 +638,7 @@ summary::-webkit-details-marker { display: none; }
 .rc-tick { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 .rc-tick.is-start { transform: none; }
 .rc-tick.is-end { transform: translateX(-100%); }
-.rc-tick--now { top: 1.4em; color: var(--text-2); }
+.rc-tick--now { top: 1.4em; color: var(--text-2); transform: translateX(-100%); padding-right: 4px; }
 @media (max-width: 599.98px) { .rc-tick.is-minor { visibility: hidden; } }
 .rc-group {
   padding: var(--s-4) 0 var(--s-1); font-size: var(--step--1); font-weight: 600; color: var(--text-2);
@@ -653,6 +656,11 @@ summary::-webkit-details-marker { display: none; }
 .rc--time .is-study .rc-span { background: var(--data-2); }
 .rc--time .is-ahead .rc-span { background: none; border: 2px dashed var(--data-4); }
 .rc--time .is-subject .rc-span { border-color: var(--signal); border-right: 0; border-radius: var(--radius) 0 0 var(--radius); }
+/* Open-ended: an arrowhead past the dashes, pointing on. */
+.rc--time .rc-span.is-open::after {
+  content: ""; position: absolute; right: -9px; top: 50%; margin-top: -6px;
+  border-left: 8px solid var(--signal); border-block: 6px solid transparent;
+}
 .rc--time .is-subject .rc-label b { color: var(--signal-ink); }
 @media (min-width: 600px) { .rc--time { --rc-label: 15rem; } }
 @media (max-width: 599.98px) {
@@ -671,9 +679,9 @@ summary::-webkit-details-marker { display: none; }
 .swatch--step2 { background: var(--data-2); }
 .swatch--step3 { background: var(--data-1); }
 .swatch--none { box-shadow: inset 0 0 0 1.5px var(--text-3); }
-.swatch--line, .swatch--dash { width: 18px; height: 0; border-top: 2px solid var(--signal); }
+.swatch--line, .swatch--dash { width: 18px; height: 0; border-top: 2px solid var(--data-4); }
 .swatch--dash { border-top: 2px dashed var(--text-3); }
-.swatch--tick { width: 2px; height: 12px; margin-inline: 8px; background: var(--signal); opacity: 0.6; }
+.swatch--tick { width: 2px; height: 12px; margin-inline: 8px; background: var(--data-4); opacity: 0.7; }
 
 /* One tab stop per figure; the tooltip stays inside the plot (Plot.jsx flips it at the edges). */
 .plot { position: relative; -webkit-tap-highlight-color: transparent; }
@@ -769,6 +777,8 @@ summary::-webkit-details-marker { display: none; }
 
 /* Fig. 5, Stockz: twelve back-test windows, on the deep band. */
 .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
+/* Three a row from 360 px: on a phone the twelve windows take four rows, not six. */
+@media (min-width: 360px) and (max-width: 599.98px) { .panels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--s-2); } }
 .panel { min-width: 0; }
 .panel.is-dim { opacity: 0.35; }
 .panel-h {
@@ -776,15 +786,18 @@ summary::-webkit-details-marker { display: none; }
   font-size: var(--step--1); line-height: 1.35; font-variant-numeric: tabular-nums;
 }
 .panel-when { font-weight: 600; color: var(--text); }
-.pz-f { color: var(--signal-ink); }
+.pz-f { color: var(--text-2); }
+.is-win .pz-f, .fig-key-errs .pz-f.is-low { color: var(--signal-ink); }
 .pz-n { color: var(--text-3); }
 .pz-f.is-low, .pz-n.is-low { font-weight: 700; }
 .panels svg { width: 100%; height: auto; overflow: visible; }
 .panels svg * { fill: none; vector-effect: non-scaling-stroke; }
 .pz-frame { stroke: var(--line); stroke-width: 1px; }
 .pz-naive { stroke: var(--text-3); stroke-width: 1.2px; stroke-dasharray: 3 3; }
-.pz-error { stroke: var(--signal); stroke-width: 1.4px; opacity: 0.6; }
-.pz-forecast { stroke: var(--signal); stroke-width: 2px; stroke-linejoin: round; }
+.pz-error { stroke: var(--data-4); stroke-width: 1.4px; opacity: 0.7; }
+.pz-forecast { stroke: var(--data-4); stroke-width: 2px; stroke-linejoin: round; }
+/* Vermilion marks the subject only: the windows where the forecast beat "won't move". */
+.is-win .pz-forecast, .is-win .pz-error { stroke: var(--signal); }
 .pz-close { stroke: var(--text); stroke-width: 5px; stroke-linecap: round; }
 @media (min-width: 600px) { .panels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 960px) { .panels { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

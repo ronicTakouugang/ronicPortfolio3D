@@ -9,7 +9,9 @@ import { Inline } from '../lib/inline.jsx'
 import { typo } from '../lib/text.js'
 
 const START = Date.UTC(2022, 0, 1)
-const END = Date.UTC(2028, 0, 1)
+// The axis runs a quarter past 2027, so the open-ended availability mark and its arrowhead stay inside.
+const END = Date.UTC(2028, 3, 1)
+const OPEN_END = Date.UTC(2028, 0, 1)
 const at = (t) => (t - START) / (END - START)
 const month = (ym, after = false) => {
   const [y, m] = ym.split('-').map(Number)
@@ -50,7 +52,7 @@ export function CareerFigure({ lang, n }) {
       key: 'available',
       label: <b>{typo(f.available.label, lang)}</b>,
       sub: typo(f.available.dates, lang),
-      mark: span(month(AVAILABLE), END, { open: true }),
+      mark: span(month(AVAILABLE), OPEN_END, { open: true }),
       className: 'is-ahead is-subject',
     },
     { key: 'g-study', group: f.studies },
@@ -62,7 +64,7 @@ export function CareerFigure({ lang, n }) {
       className: 'is-study',
     })),
   ]
-  const ticks = [2022, 2023, 2024, 2025, 2026, 2027, 2028].map((y) => ({ at: at(Date.UTC(y, 0, 1)), label: y < 2028 ? String(y) : '' }))
+  const ticks = [2022, 2023, 2024, 2025, 2026, 2027, 2028].map((y) => ({ at: at(Date.UTC(y, 0, 1)), label: String(y) }))
 
   const tableRows = [
     ...jobs.map((j) => [typo(j.role, lang), j.company, typo(j.dates, lang)]),

@@ -77,7 +77,7 @@ export default function StockzPanels({ lang, t }) {
     <Plot label={t.label} keys={items} pick={pick} className="panels">
       {(shown) =>
         items.map((it, i) => (
-          <div key={it.id} className={`panel${shown && shown.i !== i ? ' is-dim' : ''}`} data-i={i}>
+          <div key={it.id} className={`panel${it.win ? ' is-win' : ''}${shown && shown.i !== i ? ' is-dim' : ''}`} data-i={i}>
             <p className="panel-h">
               <span className="panel-when">{it.when}</span>
               <span className="panel-errs">
