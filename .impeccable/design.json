@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T12:00:00Z",
+  "title": "Design System: Ronic Takougang",
+  "extensions": {
+    "colorMeta": {
+      "petrol-3": { "role": "primary", "displayName": "Petrol", "canonical": "#0F7BA7", "tonalRamp": ["#034866", "#016085", "#0F7BA7", "#3899C5", "#6BB9DF", "#A2D6F0"] },
+      "vermilion": { "role": "secondary", "displayName": "Vermilion signal", "canonical": "#E64A1B", "tonalRamp": ["#C0401C", "#E64A1B", "#F0662B", "#F9D8CB"] },
+      "paper": { "role": "neutral", "displayName": "Warm paper", "canonical": "#F7F6F1", "tonalRamp": ["#12191F", "#464E55", "#5C656B", "#80868C", "#A9ADB0", "#D6D6CF", "#ECEBE5", "#F7F6F1"] },
+      "deep": { "role": "neutral", "displayName": "Deep petrol-black", "canonical": "#0D1E27", "tonalRamp": ["#0A1820", "#0D1E27", "#17303D", "#2A3F4B", "#7C8D97", "#99A7B0", "#BBC6CD", "#EBEFF2"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name, once per page." },
+      "headline": { "displayName": "Headline", "purpose": "Section and project titles." },
+      "data": { "displayName": "Data", "purpose": "Axes, table numbers, readouts and code only." }
+    },
+    "shadows": [
+      { "name": "menu", "value": "0 8px 24px rgb(18 25 31 / 0.12)", "purpose": "The open mobile menu, the one floating element." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "State transitions." },
+      { "name": "dur-1", "value": "150ms", "purpose": "Press feedback." },
+      { "name": "dur-2", "value": "200ms", "purpose": "Hover colour and border changes." },
+      { "name": "dur-3", "value": "300ms", "purpose": "Menu and disclosure." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "600px" },
+      { "name": "md", "value": "720px" },
+      { "name": "lg", "value": "960px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action: send the message, download the CV.",
+      "html": "<button class=\"ds-btn-primary\">Send</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; min-height:48px; padding:0 22px; font:600 15px/1 'IBM Plex Sans', system-ui, sans-serif; background:#12191F; color:#F7F6F1; border:1px solid transparent; border-radius:2px; cursor:pointer; transition:background-color 200ms cubic-bezier(0.2,0.8,0.2,1), transform 150ms; } .ds-btn-primary:hover { background:#000; } .ds-btn-primary:active { transform:translateY(1px); } .ds-btn-primary:focus-visible { outline:2px solid #C0401C; outline-offset:3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A second action beside the primary one.",
+      "html": "<button class=\"ds-btn-secondary\">CV (PDF)</button>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; min-height:48px; padding:0 22px; font:600 15px/1 'IBM Plex Sans', system-ui, sans-serif; background:#fff; color:#12191F; border:1px solid #80868C; border-radius:2px; cursor:pointer; transition:border-color 200ms; } .ds-btn-secondary:hover { border-color:#12191F; } .ds-btn-secondary:focus-visible { outline:2px solid #C0401C; outline-offset:3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Contact form fields.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input type=\"email\" placeholder=\"you@company.com\"></label>",
+      "css": ".ds-field { display:grid; gap:6px; font:500 15px/1.4 'IBM Plex Sans', system-ui, sans-serif; color:#12191F; } .ds-field input { font:400 17px/1.5 'IBM Plex Sans', system-ui, sans-serif; min-height:48px; padding:11px 12px; background:#fff; border:1px solid #80868C; border-radius:2px; color:#12191F; } .ds-field input:hover { border-color:#464E55; } .ds-field input:focus-visible { outline:2px solid #C0401C; outline-offset:0; border-color:#C0401C; }"
+    },
+    {
+      "name": "Figure Tooltip",
+      "kind": "custom",
+      "refersTo": "tooltip",
+      "description": "The record under the pointer or the keyboard, in every figure.",
+      "html": "<div class=\"ds-tip\"><b>Logitech M171</b><span>€11.95, the cheapest of 8 offers</span></div>",
+      "css": ".ds-tip { display:inline-grid; gap:2px; padding:8px 10px; background:#fff; border:1px solid #D6D6CF; border-radius:2px; font:400 13px/1.4 'IBM Plex Sans', system-ui, sans-serif; color:#464E55; } .ds-tip b { font-weight:600; font-size:15px; color:#12191F; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Annotated Figure",
+    "overview": "The site reads like a short technical report set in a newspaper's data section. It uses ink on warm paper and one petrol ramp for magnitude. A single vermilion mark points at what each figure is about. The figures carry the identity: Fig. 1 to Fig. 5, each drawn from a project's own records, one mark per record. Type and layout make room for them and label them.",
+    "keyCharacteristics": [
+      "Figures first: every visual is data, labelled \"Fig. n\" and backed by a table.",
+      "One hue for magnitude, one signal for the subject. Nothing else is coloured.",
+      "A condensed, heavy display face against a plain, sturdy text face.",
+      "Flat surfaces, hairline rules and 2 px corners.",
+      "Motion only to replay data."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Vermilion marks the subject of a figure and the focus ring, nothing else. Buttons are ink, links are ink, and headings never take the signal.", "section": "colors" },
+      { "name": "The Flip Rule", "body": "On a deep band the petrol ramp reverses, so the step closest to the background always means \"low\".", "section": "colors" },
+      { "name": "The Mono-Is-Data Rule", "body": "Monospace never decorates. If a string isn't a measurement, a value or code, it's set in Plex Sans.", "section": "typography" },
+      { "name": "The Flat-Paper Rule", "body": "Nothing at rest has a shadow. Separation is a hairline or a change of band.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do draw every visual from a project's own records, and label it \"Fig. n\" with a table behind it.",
+      "Do keep vermilion for the subject of a figure and the focus ring.",
+      "Do step the colours for a deep band against the deep background, and flip the ramp there.",
+      "Do keep text at 4.5:1 or more and tap targets at 44 px or more, on paper and on deep.",
+      "Do use Plex Mono only for data and code."
+    ],
+    "donts": [
+      "Don't add status pills, monospace kickers, stat tiles, card grids or screenshot grids.",
+      "Don't use gradients, glassmorphism, shadows at rest or decorative 3D.",
+      "Don't animate on scroll. Motion replays data, and stops under prefers-reduced-motion.",
+      "Don't colour buttons, links or headings with the signal.",
+      "Don't add a second hue to the ramp, or use the ramp's steps as categories."
+    ]
+  }
+}
