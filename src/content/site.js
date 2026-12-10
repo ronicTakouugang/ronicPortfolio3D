@@ -183,15 +183,24 @@ export const site = {
         { degree: 'Licence Génie Logiciel (bachelor’s in software engineering)', short: 'Licence Génie Logiciel', school: 'Institut Universitaire Saint Jean', dates: '2022', years: [2022, 2023] },
       ],
       skillsTitle: 'Tools',
-      // The tools: the tools two projects or more share, in a small grid (one mark per project that
-      // uses it), then the rest, one line per project. Both come from the projects' stack lines
-      // (content/work), so nothing is listed that no project uses (components/ToolsGrid.jsx).
+      // The tools of the projects' full stack lines (content/work), grouped by role, each with where
+      // it is used (components/ToolsGrid.jsx, lib/tools.js).
       tools: {
-        tool: 'Tool',
-        used: 'used',
-        shared: 'Shared by two projects or more',
-        single: 'Used in one project',
-        columns: { 'toit-et-trajet': 'Toit & Trajet', 'milan-telecom-anomalies': 'Milan', 'data-job-market': 'Job market', stockz: 'Stockz', shopwise: 'ShopWise' },
+        intro: 'Every tool in the five projects above, by what it does.',
+        count: '{n} projects',
+        all: 'all {n} projects',
+        roles: {
+          collect: 'Collection and scraping',
+          orchestrate: 'Orchestration and transformation',
+          store: 'Storage',
+          process: 'Processing',
+          ship: 'Tests, CI and deployment',
+          serve: 'APIs and interfaces',
+          models: 'Models',
+          viz: 'Charts and maps',
+          languages: 'Languages',
+        },
+        short: { 'toit-et-trajet': 'Toit & Trajet', 'milan-telecom-anomalies': 'Milan', 'data-job-market': 'Job market', stockz: 'Stockz', shopwise: 'ShopWise' },
       },
     },
 
@@ -420,11 +429,21 @@ export const site = {
       ],
       skillsTitle: 'Les outils',
       tools: {
-        tool: 'Outil',
-        used: 'utilisé',
-        shared: 'Partagés par au moins deux projets',
-        single: 'Dans un seul projet',
-        columns: { 'toit-et-trajet': 'Toit & Trajet', 'milan-telecom-anomalies': 'Milan', 'data-job-market': 'Emploi data', stockz: 'Stockz', shopwise: 'ShopWise' },
+        intro: 'Tous les outils des cinq projets ci-dessus, selon leur rôle.',
+        count: '{n} projets',
+        all: 'les {n} projets',
+        roles: {
+          collect: 'Collecte et scraping',
+          orchestrate: 'Orchestration et transformation',
+          store: 'Stockage',
+          process: 'Traitement',
+          ship: 'Tests, CI et déploiement',
+          serve: 'API et interfaces',
+          models: 'Modèles',
+          viz: 'Graphiques et cartes',
+          languages: 'Langages',
+        },
+        short: { 'toit-et-trajet': 'Toit & Trajet', 'milan-telecom-anomalies': 'Milan', 'data-job-market': 'Emploi data', stockz: 'Stockz', shopwise: 'ShopWise' },
       },
     },
 

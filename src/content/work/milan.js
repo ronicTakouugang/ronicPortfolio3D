@@ -9,6 +9,7 @@ export default {
   slug: 'milan-telecom-anomalies',
   year: '2025–2026',
   stack: ['Python', 'pandas', 'NumPy', 'geopandas', 'rapidfuzz', 'matplotlib', 'Folium', 'deck.gl', 'MapLibre'],
+  keyStack: ['Python', 'pandas', 'geopandas', 'rapidfuzz', 'deck.gl'],
   links: { code: repo, dataset: 'https://doi.org/10.7910/DVN/EGZHFV', paper: `${repo}/blob/main/dinatrax.pdf` },
 
   lineage: {

@@ -892,30 +892,17 @@ summary::-webkit-details-marker { display: none; }
 .about-skills { grid-column: 1 / -1; margin-top: var(--s-5); }
 .about-sub { margin-bottom: var(--s-4); }
 .facts .tool { white-space: nowrap; }
-/* The tools (components/ToolsGrid.jsx): the shared ones in a small table, one column per project
-   and a square where the project uses the tool, then one line per project for the rest. Side by
-   side from 960 px. Project names stand on their side below 600 px, to keep five columns. */
-.tools { display: grid; gap: var(--s-6) var(--gutter-wide); align-items: start; }
-@media (min-width: 960px) { .tools { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
-.tools-cap { caption-side: top; text-align: left; padding-bottom: var(--s-3); font-size: var(--step--1); font-weight: 600; color: var(--text-2); }
-.tools-grid { width: 100%; border-collapse: collapse; font-size: var(--step-0); }
-.tools-grid thead th { vertical-align: bottom; padding: 0 0 var(--s-2); font-size: var(--step--1); font-weight: 600; color: var(--text-2); }
-.tools-grid thead { border-bottom: var(--hairline) solid var(--text); }
-.tools-grid th.tg-tool { text-align: left; font-weight: 400; padding-right: var(--s-4); }
-.tools-grid thead th.tg-tool { font-weight: 600; }
-.tools-grid .tg-col { width: 6rem; text-align: center; }
-.tools-grid tbody th[scope="row"], .tools-grid td { padding: 5px 0; border-bottom: var(--hairline) solid var(--line); }
-.tools-grid td { text-align: center; }
-.tg-mark { display: inline-block; width: 10px; height: 10px; background: var(--data-4); vertical-align: middle; }
-.tools-single dl { border-top: var(--hairline) solid var(--text); }
-.tools-single dl > div { padding: var(--s-3) 0; border-bottom: var(--hairline) solid var(--line); display: grid; gap: 2px; }
-.tools-single dt { font-weight: 600; font-size: var(--step-0); }
-.tools-single dd { color: var(--text-2); font-size: var(--step-0); }
-@media (max-width: 599.98px) {
-  .tools-grid .tg-col { width: 2.5rem; }
-  .tools-grid tbody th[scope="row"], .tools-grid td { padding-block: 3px; }
-  .tools-grid .tg-col span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; display: inline-block; }
-} /* a name stays on one line; lines break after a dot */
+/* The tools (components/ToolsGrid.jsx): one row per role, the role on the left from 600 px, the
+   tools as a run of names, each with where it is used in a quieter colour. */
+.tools-intro { color: var(--text-2); margin-bottom: var(--s-3); max-width: 38em; }
+.tools-roles { border-top: var(--hairline) solid var(--text); }
+.tools-roles > div { display: grid; gap: var(--s-1) var(--gutter-wide); padding: var(--s-3) 0; border-bottom: var(--hairline) solid var(--line); }
+.tools-roles dt { font-weight: 600; }
+.tools-roles ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
+.tools-roles li { white-space: nowrap; }
+.tools-where { color: var(--text-2); font-size: var(--step--1); }
+@media (min-width: 600px) { .tools-roles > div { grid-template-columns: 13rem minmax(0, 1fr); } }
+/* a name stays on one line; lines break after a dot */
 @media (min-width: 600px) {
   .about-photo { grid-column: 1; grid-row: 2 / span 2; }
   .about-bio { grid-column: 2 / -1; grid-row: 2; }
@@ -1223,12 +1210,12 @@ svg .ln-lane { fill: none; stroke: var(--line); stroke-width: 1; }
 @media (min-width: 960px) {
   .proj--job, .proj--stockz, .section--others, .section--experience, .section--about, .section--contact { contain-intrinsic-size: auto 1450px; }
 }
-/* Experience (Fig. 7 and the three jobs) and About (with the tools grid) are taller: at most 3,157 and
-   2,479 px below 600, 2,388 and 2,237 below 960, 2,211 and 2,152 above. */
+/* Experience (Fig. 7 and the three jobs) and About (with the tools by role) are taller: at most 3,157
+   and 2,731 px below 600, 2,388 and 2,000 below 960, 2,211 and 1,575 above. */
 .section--experience { contain-intrinsic-size: auto 3500px; }
 .section--about { contain-intrinsic-size: auto 2800px; }
-@media (min-width: 600px) { .section--experience, .section--about { contain-intrinsic-size: auto 2650px; } }
-@media (min-width: 960px) { .section--experience, .section--about { contain-intrinsic-size: auto 2450px; } }
+@media (min-width: 600px) { .section--experience { contain-intrinsic-size: auto 2650px; } .section--about { contain-intrinsic-size: auto 2100px; } }
+@media (min-width: 960px) { .section--experience { contain-intrinsic-size: auto 2450px; } .section--about { contain-intrinsic-size: auto 1650px; } }
 
 /* ---------- Preferences ---------- */
 @media (prefers-reduced-motion: reduce) {

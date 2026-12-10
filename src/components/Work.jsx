@@ -60,7 +60,7 @@ function Meta({ p, lang }) {
     <div className="proj-meta">
       <p className="proj-stack">
         <span className="sr-only">{s.caseStudy.facts.stack}: </span>
-        {typo(p.stack.map((x) => stackLabel(x, lang)).join(', '), lang)}
+        {typo((p.keyStack ?? p.stack).map((x) => stackLabel(x, lang)).join(', '), lang)}
       </p>
       <ul className="proj-links" role="list">
         <li>

@@ -188,7 +188,7 @@ function About({ lang }) {
           <h3 className="about-sub" id="about-tools">
             {a.skillsTitle}
           </h3>
-          <ToolsGrid lang={lang} labelledBy="about-tools" />
+          <ToolsGrid lang={lang} />
         </div>
       </div>
     </section>

@@ -8,7 +8,8 @@ const dashboard =
 export default {
   slug: 'data-job-market',
   year: '2026',
-  stack: ['Python', 'SQL', 'pandas', 'requests (REST, OAuth2)', 'SQLite', 'pytest', 'Tableau'],
+  stack: ['Python', 'SQL', 'pandas', { name: 'requests', note: { en: 'REST, OAuth2', fr: 'REST, OAuth2' } }, 'SQLite', 'pytest', 'Tableau'],
+  keyStack: ['Python', { name: 'requests', note: { en: 'REST, OAuth2', fr: 'REST, OAuth2' } }, 'SQL', 'SQLite', 'pytest', 'Tableau'],
   links: { code: repo, dashboard },
 
   lineage: {

@@ -1,66 +1,41 @@
-// About: the tools, from the five projects' stack lines (lib/tools.js). Those two projects or more
-// share sit in a small table, one column per project and a mark where the project uses the tool;
-// the others follow as one line per project. Nothing is listed that no project uses.
+// About: every tool of the five projects (lib/tools.js), grouped by what it does, data-engineering
+// roles first. Each tool says where it is used: the project's short name, or how many projects.
+// Nothing is listed that no project uses, and no tool of a stack line is left out.
 import { site } from '../content/site.js'
 import { work } from '../content/work/index.js'
-import { TOOLS, toolName } from '../lib/tools.js'
-import { loc } from '../lib/text.js'
+import { ROLES, TOOLS } from '../lib/tools.js'
+import { fillIn, loc } from '../lib/text.js'
 
-export function ToolsGrid({ lang, labelledBy }) {
+export function ToolsGrid({ lang }) {
   const t = site[lang].about.tools
-  const shared = [...TOOLS].filter(([, used]) => used.size > 1).sort((a, b) => b[1].size - a[1].size)
-  const isShared = new Set(shared.map(([name]) => name))
-  // Each project's own tools, under the names its stack line gives them.
-  const single = work
-    .map((p) => [p, p.stack.map(toolName).filter((n) => !isShared.has(n) && TOOLS.has(n) && TOOLS.get(n).size === 1)])
-    .filter(([, names]) => names.length)
+  const where = ({ projects, note }) => {
+    const used =
+      projects.size > 2
+        ? fillIn(projects.size === work.length ? t.all : t.count, { n: projects.size })
+        : work.filter((p) => projects.has(p.slug)).map((p) => t.short[p.slug]).join(', ')
+    return note ? `${loc(note, lang)} · ${used}` : used
+  }
   return (
-    <div className="tools">
-      <table className="tools-grid" aria-labelledby={labelledBy}>
-        <caption className="tools-cap">{t.shared}</caption>
-        <thead>
-          <tr>
-            <th scope="col" className="tg-tool">
-              {t.tool}
-            </th>
-            {work.map((p) => (
-              <th scope="col" key={p.slug} className="tg-col">
-                <span>{t.columns[p.slug]}</span>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {shared.map(([name, used]) => (
-            <tr key={name}>
-              <th scope="row" className="tg-tool">
-                {name}
-              </th>
-              {work.map((p) => (
-                <td key={p.slug}>
-                  {used.has(p.slug) && (
-                    <>
-                      <span className="tg-mark" aria-hidden="true" />
-                      <span className="sr-only">{t.used}</span>
-                    </>
-                  )}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="tools-single">
-        <p className="tools-cap">{t.single}</p>
-        <dl>
-          {single.map(([p, names]) => (
-            <div key={p.slug}>
-              <dt>{t.columns[p.slug] ?? loc(p[lang].title, lang)}</dt>
-              <dd>{names.join(', ')}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+    <div className="about-tools">
+      <p className="tools-intro">{t.intro}</p>
+      <dl className="tools-roles">
+        {ROLES.map(([role, names]) => (
+          <div key={role}>
+            <dt>{t.roles[role]}</dt>
+            <dd>
+              <ul>
+                {[...names]
+                  .sort((a, b) => TOOLS.get(b).projects.size - TOOLS.get(a).projects.size)
+                  .map((name) => (
+                    <li key={name}>
+                      {name} <span className="tools-where">({where(TOOLS.get(name))})</span>
+                    </li>
+                  ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   )
 }

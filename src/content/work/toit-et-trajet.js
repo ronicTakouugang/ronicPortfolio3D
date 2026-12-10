@@ -7,6 +7,7 @@ export default {
   slug: 'toit-et-trajet',
   year: '2026',
   stack: ['Python', 'SQL', 'PostgreSQL + PostGIS', 'Airflow', 'dbt', 'r5py', 'pandas', 'Polars', 'geopandas', 'FastAPI', 'Streamlit', 'React', 'TypeScript', 'Docker Compose'],
+  keyStack: ['PostgreSQL + PostGIS', 'Airflow', 'dbt', 'r5py', 'FastAPI', 'Docker Compose'],
   links: { code: repo, decisions: `${repo}/blob/main/docs/decisions.md` },
 
   // Architecture figure: medallion layers from README "Comment ça marche".

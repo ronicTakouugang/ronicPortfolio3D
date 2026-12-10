@@ -15,6 +15,7 @@ export default {
   year: '2025–2026',
   // FinBERT only runs on a local install: the Render service answers "Model Offline" (see the README).
   stack: ['Python', 'TypeScript', 'Next.js', 'FastAPI', 'pandas', 'yfinance', 'Prophet', { name: 'FinBERT', note: { en: 'local only', fr: 'en local' } }, 'Gemini', 'MongoDB', 'Inngest'],
+  keyStack: ['Next.js', 'FastAPI', 'Prophet', { name: 'FinBERT', note: { en: 'local only', fr: 'en local' } }, 'MongoDB', 'Inngest'],
   links: { code: repo, live, liveNote },
 
   lineage: {
