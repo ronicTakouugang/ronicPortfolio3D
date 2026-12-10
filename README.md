@@ -33,21 +33,14 @@ A bilingual data engineering portfolio where every figure is drawn from the real
 - Hosted on Vercel; the contact form sends through EmailJS.
 
 ```mermaid
-flowchart LR
-  subgraph projects["Project data (outside this repo)"]
-    milan["Milan anomaly outputs"]
-    toit["Toit & Trajet bronze files"]
-    jobs["Job market warehouse.db"]
-    stockz["Stockz back-test"]
-    shop["ShopWise search capture"]
-  end
-  projects -- "scripts/figures/<br>design-pass tools" --> data["src/data/*.js<br>public/data/milan-map.bin"]
-  content["src/content/<br>FR + EN text"] --> react["React pages and components"]
+flowchart TB
+  projects["Project data, outside this repo:<br>Milan outputs, Toit & Trajet bronze files,<br>job market warehouse, Stockz back-test, ShopWise capture"]
+  projects -- "scripts/figures/, design-pass tools" --> data["src/data/*.js, public/data/milan-map.bin"]
+  content["src/content/: FR + EN text"] --> react["React pages and components"]
   data --> react
-  react -- "vite build --ssr<br>+ prerender.mjs" --> dist["dist/: 13 HTML pages,<br>sitemap.xml, robots.txt"]
-  dist --> vercel["Vercel"] --> browser["Browser"]
-  browser -- "entry-client.jsx" --> islands["Islands: header, figures,<br>contact form"]
-  islands --> worker["Fig. 1 worker:<br>OffscreenCanvas + WebGL2"]
+  react -- "vite build --ssr + prerender.mjs" --> dist["dist/: 13 HTML pages, sitemap.xml, robots.txt"]
+  dist -- "Vercel" --> islands["Browser: entry-client.jsx hydrates the islands"]
+  islands --> worker["Fig. 1 worker: OffscreenCanvas + WebGL2"]
 ```
 
 | Path | What |
