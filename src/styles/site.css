@@ -1096,6 +1096,18 @@ svg .ln-lane { fill: none; stroke: var(--line); stroke-width: 1; }
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+/* Until a skipped box is drawn, content taller than its placeholder spills over the next box, and a
+   check run before any scrolling (Lighthouse's contrast audit) reads that content against the next
+   box's background (or past the footer, against the page's). Where the next background differs, the
+   placeholder must cover the real height: the tallest of these four, measured from 320 to 1920 px, is
+   2,278 px below 600 px, 1,624 px below 960 px and 1,280 px above, so each value below adds a margin. */
+.proj--job, .proj--stockz, .section--about, .section--contact { contain-intrinsic-size: auto 2500px; }
+@media (min-width: 600px) {
+  .proj--job, .proj--stockz, .section--about, .section--contact { contain-intrinsic-size: auto 1800px; }
+}
+@media (min-width: 960px) {
+  .proj--job, .proj--stockz, .section--about, .section--contact { contain-intrinsic-size: auto 1450px; }
+}
 
 /* ---------- Preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
