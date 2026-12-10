@@ -64,8 +64,8 @@ export const site = {
       cvLabel: 'CV',
       cvGroup: 'Download my CV (PDF)',
       // Below 960 px, Fig. 1's day strip sits under the role, before the figure itself.
-      teaser: '**Fig. 1.** Milan zones my detector flagged each day: Christmas and New Year stand out on their own.',
-      teaserLink: 'See the map',
+      teaser: 'Milan zones my detector flagged each day, 1 November to 1 January: Christmas and New Year stand out on their own.',
+      teaserLink: 'Explore the map',
       figure: {
         number: 'Fig. 1',
         headline:
@@ -191,7 +191,7 @@ export const site = {
         used: 'used',
         columns: { 'toit-et-trajet': 'Toit & Trajet', 'milan-telecom-anomalies': 'Milan', 'data-job-market': 'Job market', stockz: 'Stockz', shopwise: 'ShopWise' },
         groups: [
-          { label: 'Languages & analysis', tools: ['Python', 'TypeScript', 'pandas', 'NumPy', 'geopandas', 'rapidfuzz'] },
+          { label: 'Languages & analysis', tools: ['Python', 'SQL', 'TypeScript', 'pandas', 'NumPy', 'geopandas', 'rapidfuzz'] },
           { label: 'Pipelines & collection', tools: ['Airflow', 'dbt', 'APScheduler', 'requests (REST, OAuth2)', 'curl_cffi', 'r5py', 'pytest'] },
           { label: 'Storage', tools: ['PostgreSQL', 'SQLite', 'MongoDB'] },
           { label: 'Models', tools: ['Prophet', 'FinBERT', 'Gemini'] },
@@ -308,8 +308,8 @@ export const site = {
       primaryCta: 'Voir les projets',
       cvLabel: 'CV',
       cvGroup: 'Télécharger mon CV (PDF)',
-      teaser: '**Fig. 1.** Zones de Milan signalées chaque jour par mon détecteur : Noël et le Nouvel An ressortent tout seuls.',
-      teaserLink: 'Voir la carte',
+      teaser: 'Zones de Milan signalées chaque jour par mon détecteur, du 1er novembre au 1er janvier : Noël et le Nouvel An ressortent tout seuls.',
+      teaserLink: 'Explorer la carte',
       figure: {
         number: 'Fig. 1',
         headline:
@@ -336,7 +336,7 @@ export const site = {
         },
         timelineLabel: 'Zones signalées par jour, du 1er novembre 2013 au 1er janvier 2014',
         ticks: { nov: '1er nov.', dec: '1er déc.', christmas: '25 déc.', jan: '1er janv.' },
-        missing: 'pas d’export',
+        missing: 'absents',
       },
     },
 
@@ -431,7 +431,7 @@ export const site = {
         used: 'utilisé',
         columns: { 'toit-et-trajet': 'Toit & Trajet', 'milan-telecom-anomalies': 'Milan', 'data-job-market': 'Emploi data', stockz: 'Stockz', shopwise: 'ShopWise' },
         groups: [
-          { label: 'Langages et analyse', tools: ['Python', 'TypeScript', 'pandas', 'NumPy', 'geopandas', 'rapidfuzz'] },
+          { label: 'Langages et analyse', tools: ['Python', 'SQL', 'TypeScript', 'pandas', 'NumPy', 'geopandas', 'rapidfuzz'] },
           { label: 'Pipelines et collecte', tools: ['Airflow', 'dbt', 'APScheduler', 'requests (REST, OAuth2)', 'curl_cffi', 'r5py', 'pytest'] },
           { label: 'Stockage', tools: ['PostgreSQL', 'SQLite', 'MongoDB'] },
           { label: 'Modèles', tools: ['Prophet', 'FinBERT', 'Gemini'] },

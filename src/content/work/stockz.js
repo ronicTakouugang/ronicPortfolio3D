@@ -14,7 +14,7 @@ export default {
   slug: 'stockz',
   year: '2025–2026',
   // FinBERT only runs on a local install: the Render service answers "Model Offline" (see the README).
-  stack: ['Next.js', 'TypeScript', 'FastAPI', 'Prophet', { name: 'FinBERT', note: { en: 'local only', fr: 'en local' } }, 'Gemini', 'MongoDB'],
+  stack: ['Python', 'TypeScript', 'Next.js', 'FastAPI', 'Prophet', { name: 'FinBERT', note: { en: 'local only', fr: 'en local' } }, 'Gemini', 'MongoDB'],
   links: { code: repo, live, liveNote },
 
   lineage: {
@@ -54,14 +54,14 @@ export default {
         'On AMZN, the 30-day forecast missed by **8.48%** on average. Simply assuming the price won’t move missed by 4.06%. The forecast came closer in **1 window out of 12**, and in 14 out of 60 across five stocks. A repeat analysis comes back from the cache in 22 ms instead of 1.3 s.',
       fig: {
         caption:
-          'AMZN in 12 back-test windows of 30 days, December 2025 to December 2026, each panel on its own price scale. Above each panel, the forecast’s mean error, in bold where it beat “won’t move”; re-run on 7 December 2026 with the repo’s bench script.',
+          'AMZN in 12 back-test windows of 30 days, December 2025 to December 2026, each panel on its own price scale. Above each panel, the forecast’s mean error, in vermilion where it beat “won’t move”; re-run on 7 December 2026 with the repo’s bench script.',
         label: 'Twelve 30-day back-test windows on AMZN, one panel each. Arrow keys: one window at a time.',
         legend: {
           close: 'Actual close, one dot per trading day',
           forecast: 'Forecast',
           error: 'That day’s error',
           naive: '“Price won’t move”',
-          key: 'Mean error of the forecast, in bold where it beat “won’t move”',
+          key: 'Mean error of the forecast; in vermilion where it beat “won’t move”',
         },
         tip: {
           errors: '{p} vs {n}',
@@ -159,14 +159,14 @@ export default {
         'Sur AMZN, la prévision à 30 jours s’est trompée de **8,48 %** en moyenne. Supposer simplement que le cours ne bouge pas se trompe de 4,06 %. La prévision a fait mieux dans **1 fenêtre sur 12**, et dans 14 sur 60 sur cinq actions. Une analyse déjà faite revient du cache en 22 ms au lieu de 1,3 s.',
       fig: {
         caption:
-          'AMZN dans 12 fenêtres de backtest de 30 jours, de décembre 2025 à décembre 2026, chaque panneau à sa propre échelle de prix. Au-dessus de chaque panneau, l’erreur moyenne de la prévision, en gras là où elle bat « ne bouge pas » ; relancé le 7 décembre 2026 avec le script de bench du dépôt.',
+          'AMZN dans 12 fenêtres de backtest de 30 jours, de décembre 2025 à décembre 2026, chaque panneau à sa propre échelle de prix. Au-dessus de chaque panneau, l’erreur moyenne de la prévision, en vermillon là où elle bat « ne bouge pas » ; relancé le 7 décembre 2026 avec le script de bench du dépôt.',
         label: 'Douze fenêtres de backtest de 30 jours sur AMZN, un panneau chacune. Flèches : une fenêtre à la fois.',
         legend: {
           close: 'Clôture réelle, un point par séance',
           forecast: 'Prévision',
           error: 'L’erreur du jour',
           naive: '« Le cours ne bouge pas »',
-          key: 'Erreur moyenne de la prévision, en gras là où elle bat « ne bouge pas »',
+          key: 'Erreur moyenne de la prévision ; en vermillon là où elle bat « ne bouge pas »',
         },
         tip: {
           errors: '{p} contre {n}',
