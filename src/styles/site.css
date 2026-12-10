@@ -565,9 +565,12 @@ summary::-webkit-details-marker { display: none; }
   .proj--milan .proj-grid, .proj--stockz .proj-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .proj--stockz .proj-finding { margin-top: 0; }
   .proj--stockz .proj-fig { grid-column: 1 / -1; margin-top: var(--s-4); }
-  /* 9: beside a taller figure, the text stays in view while the figure scrolls. */
-  .proj-grid > .proj-text, .proj--stockz .proj-side { position: sticky; top: var(--s-6); }
-  .proj--stockz .proj-text { position: static; }
+  /* Beside a taller figure in its own column, the text stays in view while the figure scrolls.
+     Only these four layouts: Stockz's figure runs full width under its text, so nothing there is
+     sticky (a sticky block would slide over the panels). */
+  .proj--toit .proj-text, .proj--milan .proj-text, .proj--job .proj-text, .proj--shop .proj-text {
+    position: sticky; top: var(--s-6);
+  }
   .hero-intro { position: sticky; top: var(--s-6); }
   .proj--job .proj-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
   .proj--job .proj-fig { padding-top: var(--s-2); }
