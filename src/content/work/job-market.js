@@ -116,7 +116,7 @@ export default {
         { figure: '8,679', text: 'ads after deduplication: APEC 2,467, Adzuna 4,813, France Travail 1,399.' },
         { figure: '47', text: 'skills tracked, 40 of them technical, from Python and SQL to Spark, Power BI and AWS.' },
         { figure: '47%', text: 'of ads give a salary, and 14% an education level. That depends on what each source fills in, not on the pipeline.' },
-        { figure: '~181', text: 'work-study (alternance) offers for data analysts and data engineers in Île-de-France.' },
+        { figure: '150', text: 'Île-de-France ads that mention work-study (alternance) and have “analyst” or “engineer” in the job title, out of the 8,679. [The query](https://github.com/ronicTakouugang/ronicPortfolio3D/blob/main/scripts/figures/work_study.sql).' },
       ],
       limit:
         'Known limit: the APEC and Adzuna search endpoints return truncated descriptions (about 283 and 500 characters), which lowers skill detection on those two sources.',
@@ -214,7 +214,7 @@ export default {
         { figure: '8 679', text: 'offres après dédoublonnage : APEC 2 467, Adzuna 4 813, France Travail 1 399.' },
         { figure: '47', text: 'compétences suivies, dont 40 techniques, de Python et SQL à Spark, Power BI et AWS.' },
         { figure: '47 %', text: 'des offres donnent un salaire, et 14 % un niveau d’étude. Cela dépend de ce que chaque source renseigne, pas du pipeline.' },
-        { figure: '~181', text: 'offres en alternance de data analyst et de data engineer en Île-de-France.' },
+        { figure: '150', text: 'offres d’Île-de-France qui mentionnent l’alternance et dont l’intitulé contient « analyst » ou « engineer », sur les 8 679. [La requête](https://github.com/ronicTakouugang/ronicPortfolio3D/blob/main/scripts/figures/work_study.sql).' },
       ],
       limit:
         'Limite connue : les endpoints de recherche de l’APEC et d’Adzuna renvoient des descriptions tronquées (environ 283 et 500 caractères), ce qui réduit la détection des compétences sur ces deux sources.',
