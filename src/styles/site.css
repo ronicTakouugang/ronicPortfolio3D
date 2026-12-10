@@ -370,11 +370,15 @@ mark.todo {
 
 /* ---------- Fig. 1, in the hero ---------- */
 /* On the page itself: the poster is flattened on paper and the live canvas clears to transparent.
-   The title comes first in the markup; `order` shows the map first, so it sits as high as possible.
-   Only the map, the timeline, the controls and the data toggle take focus, in that order. */
+   The title comes first in the markup. Below 960 px, where the figure follows the text, it shows
+   first too, and on a phone the map starts around the bottom of the first screen, as before the
+   design pass (docs/redesign/README.md, "Design pass"). From 960 px, beside the text, `order` shows
+   the map first, so it sits as high as possible. Only the map, the timeline, the controls and the
+   data toggle take focus, in that order. */
 .hero-fig { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--s-5); }
 .fig-map { order: 1; }
-.fig-head { order: 2; }
+.fig-head { order: 0; }
+@media (min-width: 960px) { .fig-head { order: 2; } }
 .fig-text { order: 3; }
 .fig-ctl { order: 4; }
 .fig-foot { order: 5; display: flex; flex-direction: column; gap: var(--s-4); }

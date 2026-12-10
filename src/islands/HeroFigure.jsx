@@ -1,5 +1,6 @@
 // Fig. 1, interactive part: the map, the day readout, the timeline slider and the replay button.
-// The map starts as a poster image (the same render, 1 January 2014). The renderer and its 15 KB of
+// The map starts as a poster image (the same render, 1 January 2014), fetched at high priority: on a
+// desktop or a tall phone it is the largest element of the first screen. The renderer and its 15 KB of
 // data load once the figure is in view and the browser is idle, and draw in a worker where the
 // browser allows it (see map/client.js); when the reader prefers reduced motion, saves data or has
 // little memory, they wait for the first interaction instead.
@@ -257,6 +258,7 @@ export default function HeroFigure({ labels, days, howHref, poster, lang }) {
               height={poster.height}
               alt=""
               decoding="async"
+              fetchpriority="high"
             />
           </picture>
           <canvas ref={canvasRef} aria-hidden="true" />
