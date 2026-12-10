@@ -8,7 +8,7 @@ const repo = 'https://github.com/ronicTakouugang/4g-5g-anomaly-detection'
 export default {
   slug: 'milan-telecom-anomalies',
   year: '2025–2026',
-  stack: ['Python', 'pandas', 'NumPy', 'rapidfuzz', 'geopandas', 'deck.gl', 'MapLibre'],
+  stack: ['Python', 'pandas', 'NumPy', 'geopandas', 'rapidfuzz', 'matplotlib', 'Folium', 'deck.gl', 'MapLibre'],
   links: { code: repo, dataset: 'https://doi.org/10.7910/DVN/EGZHFV', paper: `${repo}/blob/main/dinatrax.pdf` },
 
   lineage: {

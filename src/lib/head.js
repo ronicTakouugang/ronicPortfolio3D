@@ -3,6 +3,7 @@ import { site, profiles } from '../content/site.js'
 import { findWork } from '../content/work/index.js'
 import { SITE_URL, absolute, homePath, workPath } from './routes.js'
 import { plain, stackName } from './text.js'
+import { TOOLS } from './tools.js'
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const json = (data) => JSON.stringify(data).replace(/</g, '\\u003c')
@@ -23,7 +24,7 @@ function person(lang) {
     sameAs: [profiles.linkedin, profiles.github, profiles.huggingface, profiles.tableau],
     affiliation: { '@type': 'CollegeOrUniversity', name: 'Université Paris 8' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Institut Universitaire Saint Jean' },
-    knowsAbout: s.about.tools.groups.flatMap((g) => g.tools),
+    knowsAbout: [...TOOLS.keys()],
   }
 }
 

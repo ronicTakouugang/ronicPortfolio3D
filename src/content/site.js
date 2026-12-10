@@ -182,23 +182,16 @@ export const site = {
         { degree: 'Master in Data Science', short: 'Master in Data Science', school: 'Institut Universitaire Saint Jean', dates: '2023–2025', years: [2023, 2025] },
         { degree: 'Licence Génie Logiciel (bachelor’s in software engineering)', short: 'Licence Génie Logiciel', school: 'Institut Universitaire Saint Jean', dates: '2022', years: [2022, 2023] },
       ],
-      skillsTitle: 'Tools, project by project',
-      // The tools grid: every tool in the five projects' stack lines (content/work), one row each, a
-      // mark under each project that uses it. The groups only order the rows; a stack tool missing
-      // from them stops the build (components/ToolsGrid.jsx).
+      skillsTitle: 'Tools',
+      // The tools: the tools two projects or more share, in a small grid (one mark per project that
+      // uses it), then the rest, one line per project. Both come from the projects' stack lines
+      // (content/work), so nothing is listed that no project uses (components/ToolsGrid.jsx).
       tools: {
         tool: 'Tool',
         used: 'used',
+        shared: 'Shared by two projects or more',
+        single: 'Used in one project',
         columns: { 'toit-et-trajet': 'Toit & Trajet', 'milan-telecom-anomalies': 'Milan', 'data-job-market': 'Job market', stockz: 'Stockz', shopwise: 'ShopWise' },
-        groups: [
-          { label: 'Languages & analysis', tools: ['Python', 'SQL', 'TypeScript', 'pandas', 'NumPy', 'geopandas', 'rapidfuzz'] },
-          { label: 'Pipelines & collection', tools: ['Airflow', 'dbt', 'APScheduler', 'requests (REST, OAuth2)', 'curl_cffi', 'r5py', 'pytest'] },
-          { label: 'Storage', tools: ['PostgreSQL', 'SQLite', 'MongoDB'] },
-          { label: 'Models', tools: ['Prophet', 'FinBERT', 'Gemini'] },
-          { label: 'Apps & APIs', tools: ['FastAPI', 'Flask', 'React', 'Next.js', 'Angular 19'] },
-          { label: 'Maps & dashboards', tools: ['deck.gl', 'MapLibre', 'Tableau'] },
-          { label: 'Delivery', tools: ['Docker', 'GitHub Actions'] },
-        ],
       },
     },
 
@@ -425,20 +418,13 @@ export const site = {
         { degree: 'Master en data science', short: 'Master en data science', school: 'Institut Universitaire Saint Jean', dates: '2023–2025', years: [2023, 2025] },
         { degree: 'Licence Génie logiciel', short: 'Licence Génie logiciel', school: 'Institut Universitaire Saint Jean', dates: '2022', years: [2022, 2023] },
       ],
-      skillsTitle: 'Les outils, projet par projet',
+      skillsTitle: 'Les outils',
       tools: {
         tool: 'Outil',
         used: 'utilisé',
+        shared: 'Partagés par au moins deux projets',
+        single: 'Dans un seul projet',
         columns: { 'toit-et-trajet': 'Toit & Trajet', 'milan-telecom-anomalies': 'Milan', 'data-job-market': 'Emploi data', stockz: 'Stockz', shopwise: 'ShopWise' },
-        groups: [
-          { label: 'Langages et analyse', tools: ['Python', 'SQL', 'TypeScript', 'pandas', 'NumPy', 'geopandas', 'rapidfuzz'] },
-          { label: 'Pipelines et collecte', tools: ['Airflow', 'dbt', 'APScheduler', 'requests (REST, OAuth2)', 'curl_cffi', 'r5py', 'pytest'] },
-          { label: 'Stockage', tools: ['PostgreSQL', 'SQLite', 'MongoDB'] },
-          { label: 'Modèles', tools: ['Prophet', 'FinBERT', 'Gemini'] },
-          { label: 'Applications et API', tools: ['FastAPI', 'Flask', 'React', 'Next.js', 'Angular 19'] },
-          { label: 'Cartes et tableaux de bord', tools: ['deck.gl', 'MapLibre', 'Tableau'] },
-          { label: 'Mise en production', tools: ['Docker', 'GitHub Actions'] },
-        ],
       },
     },
 

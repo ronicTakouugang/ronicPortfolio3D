@@ -15,7 +15,7 @@ const liveNote = { en: 'first search ~30 s', fr: 'première recherche ~30 s' }
 export default {
   slug: 'shopwise',
   year: '2026',
-  stack: ['Python', 'SQL', 'Angular 19', 'Flask', 'curl_cffi', 'PostgreSQL', 'APScheduler', 'Docker', 'GitHub Actions'],
+  stack: ['Python', 'SQL', 'TypeScript', 'Angular 19', 'PrimeNG', 'Flask', 'curl_cffi', 'BeautifulSoup', 'PostgreSQL', 'SQLite', 'APScheduler', 'Firebase Auth', 'pytest', 'Docker', 'GitHub Actions', 'Render'],
   links: showLive ? { code: repo, live, liveNote } : { code: repo },
 
   lineage: {

@@ -1,71 +1,66 @@
-// About: the tools, built from the five projects' stack lines (content/work): one row per tool, one
-// column per project, a mark where the project uses it. A real table, so it reads row by row; the
-// groups (content/site.js, about.tools) only order the rows.
+// About: the tools, from the five projects' stack lines (lib/tools.js). Those two projects or more
+// share sit in a small table, one column per project and a mark where the project uses the tool;
+// the others follow as one line per project. Nothing is listed that no project uses.
 import { site } from '../content/site.js'
 import { work } from '../content/work/index.js'
-
-// Stack entries that name the same tool.
-const ALIAS = { 'PostgreSQL + PostGIS': 'PostgreSQL' }
-const toolName = (x) => {
-  const name = typeof x === 'string' ? x : x.name
-  return ALIAS[name] ?? name
-}
-const USES = new Map()
-for (const p of work) {
-  for (const x of p.stack) {
-    const name = toolName(x)
-    if (!USES.has(name)) USES.set(name, new Set())
-    USES.get(name).add(p.slug)
-  }
-}
+import { TOOLS, toolName } from '../lib/tools.js'
+import { loc } from '../lib/text.js'
 
 export function ToolsGrid({ lang, labelledBy }) {
   const t = site[lang].about.tools
-  const grouped = new Set(t.groups.flatMap((g) => g.tools))
-  const missing = [...USES.keys()].filter((name) => !grouped.has(name))
-  if (missing.length) throw new Error(`ToolsGrid: no group for ${missing.join(', ')}`)
+  const shared = [...TOOLS].filter(([, used]) => used.size > 1).sort((a, b) => b[1].size - a[1].size)
+  const isShared = new Set(shared.map(([name]) => name))
+  // Each project's own tools, under the names its stack line gives them.
+  const single = work
+    .map((p) => [p, p.stack.map(toolName).filter((n) => !isShared.has(n) && TOOLS.has(n) && TOOLS.get(n).size === 1)])
+    .filter(([, names]) => names.length)
   return (
-    <table className="tools-grid" aria-labelledby={labelledBy}>
-      <thead>
-        <tr>
-          <th scope="col" className="tg-tool">
-            {t.tool}
-          </th>
-          {work.map((p) => (
-            <th scope="col" key={p.slug} className="tg-col">
-              <span>{t.columns[p.slug]}</span>
+    <div className="tools">
+      <table className="tools-grid" aria-labelledby={labelledBy}>
+        <caption className="tools-cap">{t.shared}</caption>
+        <thead>
+          <tr>
+            <th scope="col" className="tg-tool">
+              {t.tool}
             </th>
-          ))}
-        </tr>
-      </thead>
-      {t.groups.map((g) => (
-        <tbody key={g.label}>
-          <tr className="tg-group">
-            <th scope="colgroup" colSpan={work.length + 1}>
-              {g.label}
-            </th>
-          </tr>
-          {g.tools
-            .filter((name) => USES.has(name))
-            .map((name) => (
-              <tr key={name}>
-                <th scope="row" className="tg-tool">
-                  {name}
-                </th>
-                {work.map((p) => (
-                  <td key={p.slug}>
-                    {USES.get(name).has(p.slug) && (
-                      <>
-                        <span className="tg-mark" aria-hidden="true" />
-                        <span className="sr-only">{t.used}</span>
-                      </>
-                    )}
-                  </td>
-                ))}
-              </tr>
+            {work.map((p) => (
+              <th scope="col" key={p.slug} className="tg-col">
+                <span>{t.columns[p.slug]}</span>
+              </th>
             ))}
+          </tr>
+        </thead>
+        <tbody>
+          {shared.map(([name, used]) => (
+            <tr key={name}>
+              <th scope="row" className="tg-tool">
+                {name}
+              </th>
+              {work.map((p) => (
+                <td key={p.slug}>
+                  {used.has(p.slug) && (
+                    <>
+                      <span className="tg-mark" aria-hidden="true" />
+                      <span className="sr-only">{t.used}</span>
+                    </>
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
         </tbody>
-      ))}
-    </table>
+      </table>
+      <div className="tools-single">
+        <p className="tools-cap">{t.single}</p>
+        <dl>
+          {single.map(([p, names]) => (
+            <div key={p.slug}>
+              <dt>{t.columns[p.slug] ?? loc(p[lang].title, lang)}</dt>
+              <dd>{names.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
   )
 }

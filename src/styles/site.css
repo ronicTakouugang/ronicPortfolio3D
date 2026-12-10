@@ -892,18 +892,25 @@ summary::-webkit-details-marker { display: none; }
 .about-skills { grid-column: 1 / -1; margin-top: var(--s-5); }
 .about-sub { margin-bottom: var(--s-4); }
 .facts .tool { white-space: nowrap; }
-/* The tools grid (components/ToolsGrid.jsx): one row per tool, one column per project, a square
-   where the project uses it. Project names stand on their side below 600 px, to keep five columns. */
-.tools-grid { width: 100%; max-width: 52rem; border-collapse: collapse; font-size: var(--step-0); }
+/* The tools (components/ToolsGrid.jsx): the shared ones in a small table, one column per project
+   and a square where the project uses the tool, then one line per project for the rest. Side by
+   side from 960 px. Project names stand on their side below 600 px, to keep five columns. */
+.tools { display: grid; gap: var(--s-6) var(--gutter-wide); align-items: start; }
+@media (min-width: 960px) { .tools { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.tools-cap { caption-side: top; text-align: left; padding-bottom: var(--s-3); font-size: var(--step--1); font-weight: 600; color: var(--text-2); }
+.tools-grid { width: 100%; border-collapse: collapse; font-size: var(--step-0); }
 .tools-grid thead th { vertical-align: bottom; padding: 0 0 var(--s-2); font-size: var(--step--1); font-weight: 600; color: var(--text-2); }
 .tools-grid thead { border-bottom: var(--hairline) solid var(--text); }
 .tools-grid th.tg-tool { text-align: left; font-weight: 400; padding-right: var(--s-4); }
 .tools-grid thead th.tg-tool { font-weight: 600; }
-.tools-grid .tg-col { width: 7rem; text-align: center; }
+.tools-grid .tg-col { width: 6rem; text-align: center; }
 .tools-grid tbody th[scope="row"], .tools-grid td { padding: 5px 0; border-bottom: var(--hairline) solid var(--line); }
 .tools-grid td { text-align: center; }
-.tg-group th { text-align: left; padding: var(--s-4) 0 var(--s-1); font-size: var(--step--1); font-weight: 600; color: var(--text-2); }
 .tg-mark { display: inline-block; width: 10px; height: 10px; background: var(--data-4); vertical-align: middle; }
+.tools-single dl { border-top: var(--hairline) solid var(--text); }
+.tools-single dl > div { padding: var(--s-3) 0; border-bottom: var(--hairline) solid var(--line); display: grid; gap: 2px; }
+.tools-single dt { font-weight: 600; font-size: var(--step-0); }
+.tools-single dd { color: var(--text-2); font-size: var(--step-0); }
 @media (max-width: 599.98px) {
   .tools-grid .tg-col { width: 2.5rem; }
   .tools-grid tbody th[scope="row"], .tools-grid td { padding-block: 3px; }
