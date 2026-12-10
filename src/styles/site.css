@@ -410,8 +410,9 @@ mark.todo {
 .hero-fig { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--s-5); }
 .fig-map { order: 1; }
 .fig-head { order: 0; }
-@media (min-width: 960px) { .fig-head { order: 2; } }
 .fig-text { order: 3; }
+/* From 960 px the day strip comes right under the map, so it shows on a 1440 × 900 screen. */
+@media (min-width: 960px) { .fig-text { order: 2; } .fig-head { order: 3; } }
 .fig-ctl { order: 4; }
 .fig-foot { order: 5; display: flex; flex-direction: column; gap: var(--s-4); }
 @media (min-width: 960px) {
@@ -423,8 +424,8 @@ mark.todo {
   font: 600 var(--step-3)/1.22 var(--font-display); font-variation-settings: "wdth" 100; letter-spacing: -0.01em; max-width: 40ch;
 }
 .fig-num { font-weight: 750; }
-.fig-readout { font: 400 var(--step-0)/1.4 var(--font-mono); font-variant-numeric: tabular-nums; min-height: 1.4em; }
-.fig-readout b { font-weight: 400; background: var(--signal); color: #12191F; padding: 0 0.3em; border-radius: var(--radius); }
+.fig-readout { font: 500 var(--step-0)/1.4 var(--font-text); font-variant-numeric: tabular-nums; min-height: 1.4em; }
+.fig-readout b { font-weight: 600; background: var(--signal); color: #12191F; padding: 0 0.3em; border-radius: var(--radius); }
 
 /* Timeline: one bar per day; the bars are the hit targets and the strip is a slider. */
 .timeline { margin-top: var(--s-3); position: relative; padding-top: 22px; touch-action: pan-y; cursor: pointer; outline-offset: 6px; }
@@ -483,9 +484,11 @@ mark.todo {
 .fig-legend li { display: inline-flex; align-items: center; gap: var(--s-2); }
 .swatch { width: var(--swatch); height: var(--swatch); flex: none; }
 .swatch--flag { background: var(--signal); }
-.swatch--col { background: linear-gradient(90deg, #207095 50%, #8EB6C9 50%); }
+/* The map's column ramp (src/map/layout.js), its two ends drawn with the nearest data tokens: a
+   tall column dark, a short one pale, as two flat halves. */
+.swatch--col { background: var(--data-1); box-shadow: inset calc(var(--swatch) / 2) 0 0 var(--data-4); }
 .fig-legend .north { margin-left: auto; color: var(--text-3); }
-.fig-detail { font-size: var(--step-0); line-height: 1.55; color: var(--text-2); max-width: 75ch; }
+.fig-detail { font-size: var(--step-0); line-height: 1.55; color: var(--text-2); max-width: 35em; }
 /* French ordinals (1er, 2e): raised without opening up the line. */
 sup.ord { position: relative; top: -0.42em; vertical-align: baseline; font-size: 0.72em; line-height: 0; margin-left: 0.03em; }
 
@@ -503,14 +506,17 @@ summary::-webkit-details-marker { display: none; }
 .data-toggle table { margin-top: var(--s-3); width: 100%; max-width: 360px; }
 
 /* ---------- Sections ---------- */
-/* The shared heading. Each section sets its own scale and place: the work large and wide, other
-   projects small on a white band, experience tall and condensed, about beside the photo, contact
-   on the deep band. */
+/* One h2 for every section of the home page (the work's title, other projects, experience, about,
+   contact) and one h3 for the headings inside them; project names keep their own display size. */
 .section { padding: var(--s-9) 0; border-top: var(--hairline) solid var(--line); }
 .section-head { margin-bottom: var(--s-7); row-gap: var(--s-4); align-items: end; }
-.section-title {
-  grid-column: 1 / -1; font-family: var(--font-display); font-variation-settings: "wdth" var(--wdth-display); font-weight: 740;
-  font-size: var(--step-5); line-height: 1; letter-spacing: -0.03em;
+.section-title, .work-title, .about-title {
+  font-family: var(--font-display); font-variation-settings: "wdth" var(--wdth-display); font-weight: 800;
+  font-size: var(--step-6); line-height: 0.95; letter-spacing: -0.03em;
+}
+.section-title { grid-column: 1 / -1; }
+.about-sub, .contact-sub, .other-title, .job-role, .form-title {
+  font: 600 var(--step-2)/1.3 var(--font-text); letter-spacing: -0.01em;
 }
 .section-intro { grid-column: 1 / -1; color: var(--text-2); max-width: 46ch; }
 @media (min-width: 960px) {
@@ -524,10 +530,6 @@ summary::-webkit-details-marker { display: none; }
    figure. One column below 960 px, text first. */
 .work { border-top: var(--hairline) solid var(--line); padding-top: var(--s-9); }
 .work-head { display: grid; gap: var(--s-4) var(--gutter-wide); align-items: end; }
-.work-title {
-  font-family: var(--font-display); font-variation-settings: "wdth" var(--wdth-display); font-weight: 800;
-  font-size: var(--step-6); line-height: 0.95; letter-spacing: -0.03em;
-}
 .work-intro { color: var(--text-2); max-width: 56ch; }
 .work-intro strong { color: var(--text); font-weight: 600; }
 
@@ -547,23 +549,38 @@ summary::-webkit-details-marker { display: none; }
 .proj-finding strong { color: var(--text); font-weight: 600; }
 .proj-meta { margin-top: var(--s-5); }
 .proj-stack { font-size: var(--step-0); color: var(--text-3); max-width: 50ch; }
-.proj-chapter { margin-top: var(--s-2); }
-.proj-chapter a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); font-size: var(--step-0); font-weight: 600; }
-.proj-chapter svg, .proj-links svg { width: var(--icon); height: var(--icon); flex: none; }
+.proj-links svg { width: var(--icon); height: var(--icon); flex: none; }
 .proj-links { margin-top: var(--s-1); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-5); font-size: var(--step-0); }
 .proj-links a:not(.text-link) { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--text-2); font-weight: 500; }
 .proj-links a:not(.text-link):hover { color: var(--text); }
-.proj--stockz .proj-finding { margin-top: 0; max-width: 58ch; }
-.proj--stockz .proj-fig { margin-top: var(--s-7); }
+.proj--stockz .proj-finding { max-width: 58ch; }
 @media (min-width: 960px) {
   .work-head { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .proj--toit .proj-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .proj--toit .proj-text { padding-top: var(--s-6); }
   .proj--toit .proj-fig, .proj--shop .proj-fig { order: -1; }
   .proj--milan .proj-grid, .proj--stockz .proj-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .proj--stockz .proj-finding { margin-top: 0; }
+  .proj--stockz .proj-fig { grid-column: 1 / -1; margin-top: var(--s-4); }
+  /* 9: beside a taller figure, the text stays in view while the figure scrolls. */
+  .proj-grid > .proj-text, .proj--stockz .proj-side { position: sticky; top: var(--s-6); }
+  .proj--stockz .proj-text { position: static; }
+  .hero-intro { position: sticky; top: var(--s-6); }
   .proj--job .proj-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
   .proj--job .proj-fig { padding-top: var(--s-2); }
   .proj--shop .proj-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+}
+
+/* Below 960 px each project shows, then tells: the name and the question, the figure, then the
+   finding and the links. The text blocks dissolve into the grid so their parts can be reordered. */
+@media (max-width: 959.98px) {
+  .proj-grid { row-gap: 0; }
+  .proj-text, .proj-side { display: contents; }
+  .proj-title { order: 0; }
+  .proj-tagline { order: 1; }
+  .proj-grid > .proj-fig { order: 2; margin-top: var(--s-6); }
+  .proj-finding { order: 3; margin-top: var(--s-6); }
+  .proj-meta { order: 4; }
 }
 
 /* ---------- Fig. 2 to 6 ---------- */
@@ -574,7 +591,7 @@ summary::-webkit-details-marker { display: none; }
 .proj-fig { min-width: 0; }
 .proj-fig .fig-legend { margin-top: var(--s-3); }
 .proj-fig-foot { margin-top: var(--s-4); }
-.fig-cap { font-size: var(--step-0); line-height: 1.55; color: var(--text-2); max-width: 75ch; }
+.fig-cap { font-size: var(--step-0); line-height: 1.55; color: var(--text-2); max-width: 35em; } /* about 70 characters */
 .fig-cap b { color: var(--text); font-weight: 700; }
 .fig-key { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-2) var(--s-5); margin-top: var(--s-3); }
 .proj-fig .fig-key .fig-legend { margin-top: 0; }
@@ -606,6 +623,7 @@ summary::-webkit-details-marker { display: none; }
   top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
   background: var(--data-3); box-shadow: 0 0 0 2px var(--plot-bg, var(--bg));
 }
+.rc--dots .rc-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: var(--hairline) solid var(--text-3); }
 .rc-bar { left: 0; top: 50%; height: 14px; margin-top: -7px; background: var(--data-3); border-radius: 0 var(--radius) var(--radius) 0; }
 .rc-span { top: 50%; height: 14px; margin-top: -7px; background: var(--data-3); border-radius: var(--radius); }
 .is-subject .rc-dot, .is-subject .rc-bar { background: var(--signal); }
@@ -642,7 +660,7 @@ summary::-webkit-details-marker { display: none; }
   .rc--time .rc-axis { grid-template-columns: minmax(0, 1fr); }
   .rc--time .rc-axis-title:empty { display: none; }
 }
-.swatch--sq { width: 8px; height: 8px; margin: 2px; border-radius: 1px; }
+.swatch--sq { width: 8px; height: 8px; margin: 2px; }
 .swatch--big { width: 12px; height: 12px; margin: 0; }
 .swatch--signal { background: var(--signal); }
 .swatch--other { background: var(--data-2); }
@@ -700,7 +718,10 @@ summary::-webkit-details-marker { display: none; }
 .tm-pole-core { stroke: var(--text); stroke-width: 4px; }
 .tm-place, .sw-direct {
   position: absolute; white-space: nowrap; pointer-events: none;
-  text-shadow: 0 0 2px var(--plot-bg), 0 0 2px var(--plot-bg), 0 0 3px var(--plot-bg), 0 0 4px var(--plot-bg);
+  /* A crisp 2 px halo in the ground colour, so a label reads over the dots under it. */
+  --halo: var(--plot-bg);
+  text-shadow: -2px 0 var(--halo), 2px 0 var(--halo), 0 -2px var(--halo), 0 2px var(--halo),
+    -1.5px -1.5px var(--halo), 1.5px -1.5px var(--halo), -1.5px 1.5px var(--halo), 1.5px 1.5px var(--halo);
 }
 .tm-place { font: 600 var(--step-0)/1 var(--font-text); color: var(--text); }
 .tm-place--0 { transform: translate(calc(-100% - 10px), 8px); }
@@ -805,42 +826,19 @@ summary::-webkit-details-marker { display: none; }
 }
 
 /* ---------- Other projects ---------- */
-/* An index on a white band, under a small heading that moves into the left column from 960 px. One
-   row each: below 600 px a small screenshot beside the title, the line and the link under both; from
-   600 px the screenshot on the left of all three. Pictures are 16:10 in a 1 px rule, held from the
-   top left corner (scripts/assets/make-shots.mjs). */
-.section--others { background: var(--surface); border-top: 0; padding: var(--s-8) 0; }
+/* A text index on a white band, under the shared heading. One row each: the title and its line, the
+   size of its data where the app shows one, the link. From 960 px the four sit on one row. */
+.section--others { background: var(--surface); border-top: 0; }
 .section--others + .section { border-top: 0; }
-.section--others .section-head { display: block; margin-bottom: var(--s-5); }
-.section--others .section-title {
-  font-size: var(--step-3); font-weight: 700; font-variation-settings: "wdth" 100; line-height: 1.15; letter-spacing: -0.01em;
-}
-.section--others .section-intro { margin-top: var(--s-2); max-width: 30ch; }
 .others { border-top: var(--hairline) solid var(--text); }
-.other {
-  display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s-2) var(--s-4); align-items: start;
-  padding: var(--s-5) 0; border-bottom: var(--hairline) solid var(--line);
-}
-.other-title { grid-column: 2; grid-row: 1; font: 600 var(--step-1)/1.35 var(--font-text); }
-.other-shot { grid-column: 1; grid-row: 1; display: block; border: var(--hairline) solid var(--line); background: var(--surface); overflow: hidden; }
-.other-desc, .other-link { grid-column: 1 / -1; }
-.other-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+.other { display: grid; gap: var(--s-1) var(--gutter); padding: var(--s-5) 0; border-bottom: var(--hairline) solid var(--line); }
 .other-desc { color: var(--text-2); max-width: var(--measure); }
+.other-count { font-size: var(--step-0); font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; }
 .other-link a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--step-0); font-weight: 500; }
-/* From 600 px the screenshot sits on the left. The last, flexible row takes its extra height, so the
-   line stays right under the title. */
-@media (min-width: 600px) {
-  .other { grid-template-columns: 13rem minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--s-5); row-gap: var(--s-1); }
-  .other-shot { grid-row: 1 / span 3; }
-  .other-desc, .other-link { grid-column: 2; }
-  .other-desc { grid-row: 2; }
-  .other-link { grid-row: 3; }
-}
 @media (min-width: 960px) {
-  .section--others .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-  .section--others .section-head { grid-column: 1 / span 4; margin: 0; }
-  .others { grid-column: 5 / -1; }
-  .other { grid-template-columns: 11rem minmax(0, 1fr); }
+  .other { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 2fr) minmax(0, 2fr); align-items: baseline; }
+  .other-title { grid-column: 1; } .other-desc { grid-column: 2; } .other-count { grid-column: 3; }
+  .other-link { grid-column: 4; justify-self: end; }
 }
 
 /* ---------- Experience ---------- */
@@ -854,17 +852,13 @@ summary::-webkit-details-marker { display: none; }
   font: 600 var(--step-3)/1.22 var(--font-display); font-variation-settings: "wdth" 100; letter-spacing: -0.01em;
   max-width: 40ch; margin-bottom: var(--s-6);
 }
-.section--experience .section-title {
-  font-size: var(--step-7); font-variation-settings: "wdth" 62; font-weight: 800; line-height: 0.86; letter-spacing: -0.01em;
-}
 .jobs { border-top: var(--hairline) solid var(--text); }
 .job { padding: var(--s-6) 0; border-bottom: var(--hairline) solid var(--line); row-gap: var(--s-3); }
 .job-role, .job-when, .job-did { grid-column: 1 / -1; }
-.job-role { font: 600 var(--step-2)/1.3 var(--font-text); letter-spacing: -0.01em; }
 .job-company { display: block; font-weight: 400; color: var(--text-2); font-size: var(--step-1); margin-top: 2px; }
 .job-when { color: var(--text-2); font-size: var(--step-0); font-variant-numeric: tabular-nums; }
-.job-did { margin-top: var(--s-1); padding-left: 1.1em; display: grid; gap: var(--s-2); max-width: var(--measure); }
-.job-did li::marker { color: var(--text-3); }
+.job-did { margin-top: var(--s-1); list-style: none; padding: 0; display: grid; gap: var(--s-3); max-width: var(--measure); color: var(--text-2); }
+.job-did strong { color: var(--text); font-weight: 600; }
 @media (min-width: 960px) {
   .job { grid-template-rows: auto 1fr; }
   .job-when { grid-column: 1 / span 4; grid-row: 1 / span 2; padding-top: var(--s-1); font-size: var(--step-1); }
@@ -873,32 +867,41 @@ summary::-webkit-details-marker { display: none; }
 }
 
 /* ---------- About ---------- */
-/* A smaller heading, beside the photo with the bio under it; then the tools (education is in Fig. 7). */
+/* The heading beside the photo with the bio under it; then the tools grid (education is in Fig. 7). */
 .about-grid { row-gap: var(--s-5); align-items: start; }
-.about-title {
-  grid-column: 1 / -1; font: 700 var(--step-4)/1.05 var(--font-display); font-variation-settings: "wdth" 100; letter-spacing: -0.015em;
-}
+.about-title { grid-column: 1 / -1; }
 .about-photo { grid-column: 1 / span 2; }
 .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; background: var(--surface); }
 .about-bio { grid-column: 1 / -1; display: grid; gap: var(--s-4); font-size: var(--step-2); line-height: 1.5; max-width: 38em; }
 .about-skills { grid-column: 1 / -1; margin-top: var(--s-5); }
-.about-sub { font: 600 var(--step-2)/1.3 var(--font-text); margin-bottom: var(--s-4); }
-.skills { border-top: var(--hairline) solid var(--text); }
-.skills div { padding: var(--s-4) 0; border-bottom: var(--hairline) solid var(--line); display: grid; gap: var(--s-1); align-content: start; }
-.skills dt { font-weight: 600; font-size: var(--step-0); }
-.skills dd { line-height: 1.7; }
-.skills .tool, .facts .tool { white-space: nowrap; } /* a name stays on one line; lines break after a dot */
+.about-sub { margin-bottom: var(--s-4); }
+.facts .tool { white-space: nowrap; }
+/* The tools grid (components/ToolsGrid.jsx): one row per tool, one column per project, a square
+   where the project uses it. Project names stand on their side below 600 px, to keep five columns. */
+.tools-grid { width: 100%; max-width: 52rem; border-collapse: collapse; font-size: var(--step-0); }
+.tools-grid thead th { vertical-align: bottom; padding: 0 0 var(--s-2); font-size: var(--step--1); font-weight: 600; color: var(--text-2); }
+.tools-grid thead { border-bottom: var(--hairline) solid var(--text); }
+.tools-grid th.tg-tool { text-align: left; font-weight: 400; padding-right: var(--s-4); }
+.tools-grid thead th.tg-tool { font-weight: 600; }
+.tools-grid .tg-col { width: 7rem; text-align: center; }
+.tools-grid tbody th[scope="row"], .tools-grid td { padding: 5px 0; border-bottom: var(--hairline) solid var(--line); }
+.tools-grid td { text-align: center; }
+.tg-group th { text-align: left; padding: var(--s-4) 0 var(--s-1); font-size: var(--step--1); font-weight: 600; color: var(--text-2); }
+.tg-mark { display: inline-block; width: 10px; height: 10px; background: var(--data-4); vertical-align: middle; }
+@media (max-width: 599.98px) {
+  .tools-grid .tg-col { width: 2.5rem; }
+  .tools-grid tbody th[scope="row"], .tools-grid td { padding-block: 3px; }
+  .tools-grid .tg-col span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; display: inline-block; }
+} /* a name stays on one line; lines break after a dot */
 @media (min-width: 600px) {
   .about-photo { grid-column: 1; grid-row: 2 / span 2; }
   .about-bio { grid-column: 2 / -1; grid-row: 2; }
-  .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
 }
 @media (min-width: 960px) {
   .about-photo { grid-column: 1 / span 3; grid-row: 1 / span 2; }
   .about-title { grid-column: 5 / -1; grid-row: 1; padding-top: var(--s-1); }
   .about-bio { grid-column: 5 / span 7; grid-row: 2; }
   .about-skills { grid-column: 1 / -1; grid-row: 3; margin-top: var(--s-7); }
-  .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* ---------- Contact ---------- */
@@ -906,7 +909,6 @@ summary::-webkit-details-marker { display: none; }
    960 px, then the address and links on the left and the form on the right. */
 .section--contact { border-top: 0; }
 .section--contact .section-head { margin-bottom: var(--s-8); }
-.section--contact .section-title { font-size: var(--step-6); font-weight: 800; line-height: 0.95; }
 .contact-line { grid-column: 1 / -1; max-width: 28em; font: 500 var(--step-3)/1.3 var(--font-text); letter-spacing: -0.01em; }
 .contact-grid { row-gap: var(--s-8); }
 .contact-direct, .contact-form { grid-column: 1 / -1; }
@@ -916,7 +918,7 @@ summary::-webkit-details-marker { display: none; }
   .contact-direct { grid-column: 1 / span 5; }
   .contact-form { grid-column: 7 / span 6; }
 }
-.contact-sub { font: 600 var(--step-1)/1.3 var(--font-text); margin-bottom: var(--s-2); }
+.contact-sub { margin-bottom: var(--s-2); }
 .email-row {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3);
   padding-bottom: var(--s-5); border-bottom: var(--hairline) solid var(--line);
@@ -939,7 +941,7 @@ summary::-webkit-details-marker { display: none; }
 .contact-cv .host, .elsewhere .host { color: var(--text-3); font-size: var(--step--1); }
 
 /* Form */
-.form-title { font: 600 var(--step-1)/1.3 var(--font-text); }
+
 .form-note { color: var(--text-3); margin-top: var(--s-1); }
 .form-noscript { padding: var(--s-4); background: var(--surface); border-left: 3px solid var(--ui-border); }
 .no-js .contact-form .island { display: none; }
@@ -1198,11 +1200,12 @@ svg .ln-lane { fill: none; stroke: var(--line); stroke-width: 1; }
 @media (min-width: 960px) {
   .proj--job, .proj--stockz, .section--others, .section--experience, .section--about, .section--contact { contain-intrinsic-size: auto 1450px; }
 }
-/* Experience, with Fig. 7 and the three jobs, is the tallest: 3,400 px below 600, 2,447 below 960,
-   2,255 above. */
-.section--experience { contain-intrinsic-size: auto 3700px; }
-@media (min-width: 600px) { .section--experience { contain-intrinsic-size: auto 2700px; } }
-@media (min-width: 960px) { .section--experience { contain-intrinsic-size: auto 2500px; } }
+/* Experience (Fig. 7 and the three jobs) and About (with the tools grid) are taller: at most 3,157 and
+   2,479 px below 600, 2,388 and 2,237 below 960, 2,211 and 2,152 above. */
+.section--experience { contain-intrinsic-size: auto 3500px; }
+.section--about { contain-intrinsic-size: auto 2800px; }
+@media (min-width: 600px) { .section--experience, .section--about { contain-intrinsic-size: auto 2650px; } }
+@media (min-width: 960px) { .section--experience, .section--about { contain-intrinsic-size: auto 2450px; } }
 
 /* ---------- Preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
