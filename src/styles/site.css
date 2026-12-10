@@ -468,12 +468,22 @@ mark.todo {
    bars or notes, a line, the hatched gap, the chosen day as a mark, and the axis. It is still the
    slider, with the same 44 px of touch height. */
 @media (max-width: 959.98px) {
-  .hero-fig .timeline { padding-top: 0; }
-  .hero-fig .tl-note, .hero-fig .tl-gap span { display: none; }
+  .hero-fig .timeline { padding-top: 2.6em; }
+  .hero-fig .tl-gap span { display: none; }
   .hero-fig .tl-plot { height: 28px; border-bottom: 0; }
+  .hero-fig .tl-plot, .hero-fig .tl-axis { margin-inline: 8px; } /* room for the handle at either end */
   .hero-fig .tl-plot::before { content: ''; position: absolute; inset: 50% 0 auto; border-top: var(--hairline) solid var(--text-3); }
+  .hero-fig .tl-day { position: relative; }
   .hero-fig .tl-day i { visibility: hidden; }
-  .hero-fig .tl-day.is-on i, .hero-fig .tl-day.is-hover i { visibility: visible; height: 100%; max-width: 6px; border-radius: var(--radius); }
+  /* Landmarks: a tick at 25 December and 1 January, with their counts stacked above the track. */
+  .hero-fig .tl-day.is-mark i { visibility: visible; width: 1px; height: 100%; background: var(--text-3); border-radius: 0; }
+  .hero-fig .tl-note--xmas { top: auto !important; bottom: 100%; transform: translate(-100%, -2px); }
+  .hero-fig .tl-note--jan { top: 0; }
+  /* The chosen day: a round handle on the line. */
+  .hero-fig .tl-day.is-on i, .hero-fig .tl-day.is-hover i {
+    visibility: visible; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; max-width: none;
+    transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 2px var(--bg);
+  }
 }
 
 .fig-controls { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align-items: center; }
@@ -523,6 +533,8 @@ summary::-webkit-details-marker { display: none; }
 /* One h2 for every section of the home page (the work's title, other projects, experience, about,
    contact) and one h3 for the headings inside them; project names keep their own display size. */
 .section { padding: var(--s-9) 0; border-top: var(--hairline) solid var(--line); }
+/* Phones: half the space between sections; the hairline and the band colours still mark the break. */
+@media (max-width: 599.98px) { .section { padding-block: var(--s-7); } }
 .section-head { margin-bottom: var(--s-7); row-gap: var(--s-4); align-items: end; }
 .section-title, .work-title, .about-title {
   font-family: var(--font-display); font-variation-settings: "wdth" var(--wdth-display); font-weight: 800;
@@ -543,6 +555,7 @@ summary::-webkit-details-marker { display: none; }
    market put their text beside a row chart, Stockz runs on the deep band and ShopWise leads with its
    figure. One column below 960 px, text first. */
 .work { border-top: var(--hairline) solid var(--line); padding-top: var(--s-9); }
+@media (max-width: 599.98px) { .work { padding-top: var(--s-7); } }
 .work-head { display: grid; gap: var(--s-4) var(--gutter-wide); align-items: end; }
 .work-intro { color: var(--text-2); max-width: 56ch; }
 .work-intro strong { color: var(--text); font-weight: 600; }
@@ -679,7 +692,9 @@ summary::-webkit-details-marker { display: none; }
 .rc--time .is-subject .rc-label b { color: var(--signal-ink); }
 @media (min-width: 600px) { .rc--time { --rc-label: 15rem; } }
 @media (max-width: 599.98px) {
-  .rc--time .rc-row { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); padding-block: var(--s-2); }
+  .rc--time .rc-row { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); padding-block: var(--s-1); }
+  .rc--time .rc-row .rc-sub { display: inline; }
+  .rc--time .rc-row .rc-sub::before { content: " · "; }
   .rc--time .rc-axis { grid-template-columns: minmax(0, 1fr); }
   .rc--time .rc-axis-title:empty { display: none; }
 }

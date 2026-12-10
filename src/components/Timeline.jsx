@@ -37,7 +37,7 @@ export function Timeline({ labels, lang, interactive = false, selected = LAST, h
     }
     const c = counts[s.day]
     const h = c === 0 ? 0 : Math.max((c / max) * 100, 1.2)
-    const cls = ['tl-day', c === 0 && 'is-zero', s.day === selected && 'is-on', s.day === hovered && 'is-hover']
+    const cls = ['tl-day', c === 0 && 'is-zero', s.day === selected && 'is-on', s.day === hovered && 'is-hover', (s.iso === '2013-12-25' || s.day === LAST) && 'is-mark']
       .filter(Boolean)
       .join(' ')
     bars.push(

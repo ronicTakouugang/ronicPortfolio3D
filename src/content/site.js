@@ -71,7 +71,7 @@ export const site = {
         headline:
           'My anomaly detector found Christmas and New Year on its own, across 10,000 telecom zones in Milan.',
         detail:
-          'Bars: zones whose internet traffic broke their usual pattern for that weekday, from 1 November 2013 to 1 January 2014 (11–20 December missing). A median day has 4, 1 January has 1,140; data from Telecom Italia, ODbL licence.',
+          'In vermilion, the zones whose internet traffic broke their usual pattern for that weekday, on the day chosen between 1 November 2013 and 1 January 2014 (11–20 December missing); column height is the traffic. A median day has 4, 1 January has 1,140; data from Telecom Italia, ODbL licence.',
         dayLabel: { one: '{date} · {count} zone flagged', other: '{date} · {count} zones flagged' },
         dateFormat: { day: 'numeric', month: 'long', year: 'numeric' },
         replay: 'Replay the 52 days',
@@ -317,7 +317,7 @@ export const site = {
         headline:
           'Mon détecteur d’anomalies a trouvé Noël et le Nouvel An tout seul, sur 10 000 zones télécom de Milan.',
         detail:
-          'Barres : zones dont le trafic internet sort de leur profil habituel pour ce jour de la semaine, du 1er novembre 2013 au 1er janvier 2014 (11–20 décembre absents). Un jour médian en compte 4, le 1er janvier 1 140 ; données Telecom Italia, licence ODbL.',
+          'En vermillon, les zones dont le trafic internet sort de leur profil habituel pour ce jour de la semaine, le jour choisi entre le 1er novembre 2013 et le 1er janvier 2014 (11–20 décembre absents) ; la hauteur donne le trafic. Un jour médian en compte 4, le 1er janvier 1 140 ; données Telecom Italia, licence ODbL.',
         dayLabel: { one: '{date} · {count} zone signalée', other: '{date} · {count} zones signalées' },
         dateFormat: { day: 'numeric', month: 'long', year: 'numeric' },
         replay: 'Rejouer les 52 jours',

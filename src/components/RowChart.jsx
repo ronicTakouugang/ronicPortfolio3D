@@ -23,7 +23,7 @@ export function RowChart({ rows, ticks = [], axisLabel, axisNote, now, className
             <li key={r.key} className={`rc-row${r.className ? ` ${r.className}` : ''}`}>
               <span className="rc-label">
                 {r.label}
-                {r.sub && <span className="rc-sub">{r.sub}</span>}
+                {r.sub && <> <span className="rc-sub">{r.sub}</span></>}
               </span>
               <span className="rc-track" aria-hidden="true">
                 {grid}
