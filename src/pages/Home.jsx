@@ -1,14 +1,16 @@
-// Home page: hero (with Fig. 1), selected work (Fig. 2 to 5), other projects, experience, about and contact.
+// Home page: hero (with Fig. 1), selected work (Fig. 2 to 6), other projects, experience (Fig. 7), about
+// and contact.
 import { site, profiles } from '../content/site.js'
 import { findWork } from '../content/work/index.js'
 import { dates, counts } from '../data/milan.js'
 import { POSTER } from '../data/poster.js'
 import { Island, Layout, Picture, Section } from '../components/Layout.jsx'
 import { A } from '../components/Link.jsx'
-import { Button } from '../components/Button.jsx'
 import { MilanTable } from '../components/MilanTable.jsx'
 import { OtherProjects } from '../components/OtherProjects.jsx'
 import { TimelineItem } from '../components/TimelineItem.jsx'
+import { Timeline } from '../components/Timeline.jsx'
+import { CareerFigure } from '../components/CareerFigure.jsx'
 import { WorkSection } from '../components/Work.jsx'
 import HeroFigure from '../islands/HeroFigure.jsx'
 import ContactForm from '../islands/ContactForm.jsx'
@@ -18,9 +20,13 @@ import { cvFiles } from '../lib/context.js'
 import { workPath } from '../lib/routes.js'
 import { fmtDate, fmtNum, hasContent, plural, typo, visible } from '../lib/text.js'
 
+// The hero's first column. On a phone it reads: role, Fig. 1's day strip (a static copy that links
+// to the figure), the CV as the main action, then the value, availability and links. From 960 px
+// the strip is hidden (Fig. 1 sits beside it) and the CV moves under the availability line.
 function Hero({ lang }) {
   const s = site[lang]
   const h = s.hero
+  const cv = cvFiles(lang)
   return (
     <section className="hero" aria-labelledby="hero-name">
       <div className="wrap">
@@ -30,6 +36,26 @@ function Hero({ lang }) {
         <div className="grid hero-grid">
           <div className="hero-intro">
             <p className="hero-role">{typo(h.role, lang)}</p>
+            <div className="hero-teaser">
+              <Timeline labels={figureProps(lang).labels} lang={lang} />
+              <p className="hero-teaser-cap">
+                <Inline text={h.teaser} lang={lang} /> <a href="#fig1">{h.teaserLink}</a>
+              </p>
+            </div>
+            {cv.length > 0 && (
+              <div className="hero-cv" role="group" aria-label={h.cvGroup}>
+                <span className="hero-cv-label" aria-hidden="true">
+                  {h.cvLabel}
+                </span>
+                {cv.map((file) => (
+                  <a key={file.href} href={file.href} type="application/pdf" className="hero-cv-opt">
+                    <span className="sr-only">{h.cvLabel} </span>
+                    {file.label.split('— ').pop()}
+                    <span className="sr-only"> (PDF)</span>
+                  </a>
+                ))}
+              </div>
+            )}
             <p className="hero-value">
               <Inline text={h.value} lang={lang} />
             </p>
@@ -37,10 +63,10 @@ function Hero({ lang }) {
               <Inline text={h.next} lang={lang} /> <Inline text={h.recently} lang={lang} />
             </p>
             <div className="hero-ctas">
-              <Button href="#work" icon="arrow">
-                {h.primaryCta}
-              </Button>
               <ul className="hero-links" role="list">
+                <li>
+                  <a href="#work">{h.primaryCta}</a>
+                </li>
                 <li>
                   <A href={profiles.linkedin} lang={lang}>
                     LinkedIn
@@ -125,8 +151,7 @@ function Figure1({ lang }) {
   )
 }
 
-// About: the heading and the bio beside the photo, then education and tools in two columns (three
-// from 960 px: education, then the tools in two).
+// About: the heading and the bio beside the photo, then the tools. Education is in Fig. 7.
 function About({ lang }) {
   const a = site[lang].about
   return (
@@ -156,18 +181,6 @@ function About({ lang }) {
             ))}
           </div>
         )}
-        <div className="about-edu">
-          <h3 className="about-sub">{a.educationTitle}</h3>
-          <ul className="edu" role="list">
-            {a.education.map((d) => (
-              <li key={d.degree}>
-                <span className="degree">{typo(d.degree, lang)}</span>
-                <span className="school">{typo(d.school, lang)}</span>
-                <span className="dates">{d.dates}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
         <div className="about-skills">
           <h3 className="about-sub">{a.skillsTitle}</h3>
           <dl className="skills">
@@ -270,7 +283,8 @@ export function Home({ route }) {
       <Hero lang={lang} />
       <WorkSection lang={lang} />
       <OtherProjects lang={lang} />
-      <Section id="experience" title={s.experience.title} className="section--experience">
+      <Section id="experience" title={s.experience.title} className="section--experience on-deep">
+        <CareerFigure lang={lang} n={7} />
         <ol className="jobs" role="list">
           {s.experience.items.map((job) => (
             <TimelineItem key={job.company} job={job} lang={lang} />

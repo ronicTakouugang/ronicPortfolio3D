@@ -57,15 +57,21 @@ export const site = {
       value:
         'I build the pipelines between raw data and a decision: ingestion, modelling and tests, then the dashboard someone actually opens.',
       // One paragraph under the value; the Open Graph card uses the first sentence alone.
-      next: 'From March to August 2027, I’ll be a Data Client Analyst intern at Maison Chaumet.',
+      next: 'Interning at Maison Chaumet from March to August 2027, available from September 2027.',
       recently: 'Recently: **3.29 million** energy certificates loaded and **8,679** job ads pulled from three APIs.',
       primaryCta: 'See selected work',
+      // The hero's main action: one CV per profile (the profile is what follows "— " in cv.files).
+      cvLabel: 'CV',
+      cvGroup: 'Download my CV (PDF)',
+      // Below 960 px, Fig. 1's day strip sits under the role, before the figure itself.
+      teaser: '**Fig. 1.** Milan zones my detector flagged each day: Christmas and New Year stand out on their own.',
+      teaserLink: 'See the map',
       figure: {
         number: 'Fig. 1',
         headline:
           'My anomaly detector found Christmas and New Year on its own, across 10,000 telecom zones in Milan.',
         detail:
-          'Bars: zones whose day broke their usual weekday pattern (z > 3), 1 November 2013 to 1 January 2014. A median day has 4; 25 December has 423; 1 January, 1,140. The calendar was only used afterwards, to check. Column height: mean internet traffic. 11–20 December is missing from the export. Data: Telecom Italia, ODbL.',
+          'Bars: zones whose internet traffic broke their usual weekday pattern (z > 3), 1 November 2013 to 1 January 2014. A median day has 4; 25 December has 423; 1 January, 1,140. The calendar was only used afterwards, to check. Column height: mean internet traffic. 11–20 December is missing from the export. Data: Telecom Italia, ODbL.',
         dayLabel: { one: '{date} · {count} zone flagged', other: '{date} · {count} zones flagged' },
         dateFormat: { day: 'numeric', month: 'long', year: 'numeric' },
         replay: 'Replay the 52 days',
@@ -93,7 +99,7 @@ export const site = {
     work: {
       title: 'Selected work',
       intro:
-        'Five projects, data engineering first. **Every mark in these figures is one record** from the project’s own data: a commune, a job ad, a trading day, a search result. Each case study covers the data, the architecture, the decisions and what I’d change.',
+        'Five projects, data engineering first. **Every figure is drawn from the project’s own data**: communes, detector checks, job ads, trading days, search results. Each case study covers the data, the architecture, the decisions and what I’d change.',
       readCase: 'Read the case study',
       dataToggle: 'The numbers behind the figure',
       code: 'Code',
@@ -110,9 +116,23 @@ export const site = {
 
     experience: {
       title: 'Experience',
+      // Fig. 7: the jobs by month, the degrees by year, then the internship and availability ahead.
+      fig: {
+        headline: 'Since 2022: three jobs and three programmes of study, then Maison Chaumet and the next job.',
+        work: 'Work',
+        studies: 'Studies',
+        now: 'Now',
+        chaumet: { label: 'Data Client Analyst intern, Maison Chaumet', dates: 'March – August 2027' },
+        available: { label: 'Available for a data job', dates: 'from September 2027' },
+        ongoing: 'ongoing',
+        caption:
+          'One bar per job or course of study, on a time axis. Jobs are drawn by month; degrees by year, because only their years are given, from one year mark to the next. Dashed: still ahead. In vermilion: when I can start.',
+        table: { caption: 'Jobs, degrees and what comes next, with their dates', head: ['What', 'Where', 'When'] },
+      },
       items: [
         {
           company: 'Financial House S.A.',
+          span: ['2024-01', '2025-01'],
           role: 'Data analyst / data engineer',
           dates: 'January 2024 – January 2025',
           place: 'Yaoundé, Cameroon',
@@ -124,6 +144,7 @@ export const site = {
         },
         {
           company: 'Win Technology',
+          span: ['2023-04', '2023-09'],
           role: 'Data analyst intern',
           dates: 'April 2023 – September 2023',
           place: 'Yaoundé, Cameroon',
@@ -135,6 +156,7 @@ export const site = {
         },
         {
           company: 'Source du Pays S.A.',
+          span: ['2022-02', '2022-06'],
           role: 'Software engineer',
           dates: 'February 2022 – June 2022',
           place: 'Yaoundé, Cameroon',
@@ -156,11 +178,10 @@ export const site = {
         'What I enjoy most is the plumbing behind a number: getting data out of sources that were never meant to work together, testing it, and shaping it into something people can trust.',
         'After my internship at Maison Chaumet, from March to August 2027, I’m looking for a role in data engineering or analytics.',
       ],
-      educationTitle: 'Education',
       education: [
-        { degree: 'Master Informatique', school: 'Université Paris 8, through CFA numiA', dates: '2025–present' },
-        { degree: 'Master in Data Science', school: 'Institut Universitaire Saint Jean', dates: '2023–2025' },
-        { degree: 'Licence Génie Logiciel (bachelor’s in software engineering)', school: 'Institut Universitaire Saint Jean', dates: '2022' },
+        { degree: 'Master Informatique', short: 'Master Informatique, Paris 8', school: 'Université Paris 8, through CFA numiA', dates: '2025–present', years: [2025, null] },
+        { degree: 'Master in Data Science', short: 'Master in Data Science', school: 'Institut Universitaire Saint Jean', dates: '2023–2025', years: [2023, 2025] },
+        { degree: 'Licence Génie Logiciel (bachelor’s in software engineering)', short: 'Licence Génie Logiciel', school: 'Institut Universitaire Saint Jean', dates: '2022', years: [2022, 2023] },
       ],
       skillsTitle: 'Tools I use',
       skills: [
@@ -274,15 +295,19 @@ export const site = {
       role: 'Data engineer & data analyst, Paris',
       value:
         'Je construis les pipelines qui mènent de la donnée brute à une décision : ingestion, modélisation et tests, puis le tableau de bord qu’on ouvre vraiment.',
-      next: 'Je rejoins Maison Chaumet de mars à août 2027, en stage de Data Client Analyst.',
+      next: 'En stage chez Maison Chaumet de mars à août 2027, disponible à partir de septembre 2027.',
       recently: 'Récemment : **3,29 millions** de diagnostics énergétiques chargés et **8 679** offres d’emploi récupérées via trois API.',
       primaryCta: 'Voir les projets',
+      cvLabel: 'CV',
+      cvGroup: 'Télécharger mon CV (PDF)',
+      teaser: '**Fig. 1.** Zones de Milan signalées chaque jour par mon détecteur : Noël et le Nouvel An ressortent tout seuls.',
+      teaserLink: 'Voir la carte',
       figure: {
         number: 'Fig. 1',
         headline:
           'Mon détecteur d’anomalies a trouvé Noël et le Nouvel An tout seul, sur 10 000 zones télécom de Milan.',
         detail:
-          'Barres : zones dont la journée sort de leur profil habituel pour ce jour de la semaine (z > 3), du 1er novembre 2013 au 1er janvier 2014. Un jour médian en compte 4 ; le 25 décembre, 423 ; le 1er janvier, 1 140. Le calendrier n’a servi qu’après coup, pour vérifier. Hauteur des colonnes : trafic internet moyen. Du 11 au 20 décembre : absent de l’export. Données : Telecom Italia, licence ODbL.',
+          'Barres : zones dont le trafic internet sort de leur profil habituel pour ce jour de la semaine (z > 3), du 1er novembre 2013 au 1er janvier 2014. Un jour médian en compte 4 ; le 25 décembre, 423 ; le 1er janvier, 1 140. Le calendrier n’a servi qu’après coup, pour vérifier. Hauteur des colonnes : trafic internet moyen. Du 11 au 20 décembre : absent de l’export. Données : Telecom Italia, licence ODbL.',
         dayLabel: { one: '{date} · {count} zone signalée', other: '{date} · {count} zones signalées' },
         dateFormat: { day: 'numeric', month: 'long', year: 'numeric' },
         replay: 'Rejouer les 52 jours',
@@ -310,7 +335,7 @@ export const site = {
     work: {
       title: 'Projets choisis',
       intro:
-        'Cinq projets, l’ingénierie de données d’abord. Dans ces figures, **chaque point, chaque carré est un enregistrement** tiré des données du projet : une commune, une offre d’emploi, une séance de bourse, un résultat de recherche. Chaque étude de cas détaille les données, l’architecture, les décisions et ce que je changerais.',
+        'Cinq projets, l’ingénierie de données d’abord. **Chaque figure est tirée des données du projet** : communes, vérifications du détecteur, offres d’emploi, séances de bourse, résultats de recherche. Chaque étude de cas détaille les données, l’architecture, les décisions et ce que je changerais.',
       readCase: 'Lire l’étude de cas',
       dataToggle: 'Les chiffres derrière la figure',
       code: 'Code',
@@ -327,9 +352,22 @@ export const site = {
 
     experience: {
       title: 'Expérience',
+      fig: {
+        headline: 'Depuis 2022 : trois postes et trois formations, puis Maison Chaumet et le prochain poste.',
+        work: 'Travail',
+        studies: 'Études',
+        now: 'Aujourd’hui',
+        chaumet: { label: 'Stage de Data Client Analyst, Maison Chaumet', dates: 'mars – août 2027' },
+        available: { label: 'Disponible pour un poste data', dates: 'à partir de septembre 2027' },
+        ongoing: 'en cours',
+        caption:
+          'Une barre par poste ou formation, sur un axe du temps. Les postes sont tracés au mois ; les diplômes à l’année, car seules leurs années sont données, d’un repère annuel au suivant. En pointillés : ce qui est à venir. En vermillon : quand je peux commencer.',
+        table: { caption: 'Postes, diplômes et la suite, avec leurs dates', head: ['Quoi', 'Où', 'Quand'] },
+      },
       items: [
         {
           company: 'Financial House S.A.',
+          span: ['2024-01', '2025-01'],
           role: 'Data analyst / data engineer',
           dates: 'Janvier 2024 – janvier 2025',
           place: 'Yaoundé, Cameroun',
@@ -341,6 +379,7 @@ export const site = {
         },
         {
           company: 'Win Technology',
+          span: ['2023-04', '2023-09'],
           role: 'Stagiaire data analyst',
           dates: 'Avril 2023 – septembre 2023',
           place: 'Yaoundé, Cameroun',
@@ -352,6 +391,7 @@ export const site = {
         },
         {
           company: 'Source du Pays S.A.',
+          span: ['2022-02', '2022-06'],
           role: 'Ingénieur logiciel',
           dates: 'Février 2022 – juin 2022',
           place: 'Yaoundé, Cameroun',
@@ -373,11 +413,10 @@ export const site = {
         'Ce que je préfère, c’est la tuyauterie derrière un chiffre : sortir les données de sources qui n’ont jamais été pensées pour aller ensemble, les tester, et en faire quelque chose de fiable.',
         'Après mon stage chez Maison Chaumet, de mars à août 2027, je cherche un poste en data engineering ou en analyse de données.',
       ],
-      educationTitle: 'Formation',
       education: [
-        { degree: 'Master Informatique', school: 'Université Paris 8, via le CFA numiA', dates: 'depuis 2025' },
-        { degree: 'Master en data science', school: 'Institut Universitaire Saint Jean', dates: '2023–2025' },
-        { degree: 'Licence Génie logiciel', school: 'Institut Universitaire Saint Jean', dates: '2022' },
+        { degree: 'Master Informatique', short: 'Master Informatique, Paris 8', school: 'Université Paris 8, via le CFA numiA', dates: 'depuis 2025', years: [2025, null] },
+        { degree: 'Master en data science', short: 'Master en data science', school: 'Institut Universitaire Saint Jean', dates: '2023–2025', years: [2023, 2025] },
+        { degree: 'Licence Génie logiciel', short: 'Licence Génie logiciel', school: 'Institut Universitaire Saint Jean', dates: '2022', years: [2022, 2023] },
       ],
       skillsTitle: 'Les outils que j’utilise',
       skills: [
