@@ -1,6 +1,6 @@
 # Design pass: two mockups of the home page
 
-9 December 2026. Two static mockups that take "everything is drawn from my data" in two ways. Nothing is built: pick one first.
+9 December 2026. Two static mockups that take "everything is drawn from my data" in two ways. You picked a mix the same day: B's figures, with A's idea of a different layout for each project. It's built on branch `passe-design`, and "Design pass" in the [main report](../README.md) says what changed.
 
 - [index.html](index.html): both mockups side by side, at 1440 and 390 px.
 - [a-report.html](a-report.html) and [b-records.html](b-records.html): the mockups. They open from the file system, because their data is embedded in `assets/data.js`. Open them from inside the repository: they load the site's own fonts and images from `public/`.
@@ -47,6 +47,8 @@ The tables under each figure ("The numbers behind the figure") are built from th
    - you regenerate the warehouse, and I draw the real figure from it;
    - we use the Tableau dashboard's data instead. It's an earlier run, with 3,097 ads, so the caption would have to say so;
    - we keep the stand-in.
+
+   *Since then:* the warehouse turned up on this machine on 9 December, with its 8,679 ads. The built Fig. 3 draws them from it, one square per ad, with a skill picker: see the main report. The mockups still show the stand-in.
 2. **ShopWise: one product at five retailers.** No product came up at all five in the captured searches. For "souris", Leclerc returned nothing, and none of Amazon's 32 results is an M171. The other candidate was the Sony WH-CH520 from the "casque" search: it came up at Amazon, Glotelho and Auchan, with a price at only the last two. The figure shows every result of the search, with the one product found at three retailers highlighted.
 3. **Toit & Trajet, small gaps.**
    - The table that completes the geocoding of DPE certificates isn't in the files. It has no effect here: every certificate in the files is already geocoded.
@@ -65,7 +67,7 @@ There's one sequential ramp (petrol, light to dark) and one signal (vermilion). 
 | Signal as text and focus ring | `#C0401C`, 4.9:1 | `#F0662B`, 5.4:1 |
 | Control borders | `#80868C`, 3.4:1 | `#7C8D97`, 5.0:1 |
 
-Checked with the dataviz skill's validator (`validate_palette.js`). Contrast is WCAG 2.2.
+Checked with a palette validator: colour distances (ΔE) in OKLab, for normal vision and simulated colour blindness, and WCAG 2.2 contrast.
 - Both ramps pass every ordinal check: one hue (4° spread), lightness monotone, visible gaps between steps. The light end clears the surface: 2.02:1 on paper, 2.45:1 on deep.
 - The signal against each step of the ramp, in both modes:
   - colour-blind separation ΔE 17.3 to 24.0, against a target of 8;
@@ -89,13 +91,13 @@ The same in every figure, in both mockups:
 
 Tested in Chrome at 1440 and 390 px: no console error, no horizontal scrolling, and each figure walked with the keyboard, its tooltip inside the viewport.
 
-## If you pick one: what building it involves
+## Building it: the plan, and what was done
 
-- **Weight.** `assets/data.js` weighs 482 KB, and 444 KB of it is the Toit & Trajet geometry. In production, the map would be drawn at build time (a static SVG or image), and the commune details would load only on interaction, like the Milan map's 15 KB binary. Today, the home page's first load on mobile is 349 KB.
-- **Code.** The figures are plain SVG and canvas, with no library. They would become islands, like the Milan map.
-- **Fig. 1.** It changes colour in `src/map/layout.js` (`GREY_LO`, `GREY_HI` and `FLAG`). `tools/make-fig1.mjs` has the values.
-- **Copy.** Every new caption needs its French version.
-- **Stockz.** The daily series behind Fig. 4 would be committed to Stockz's `bench` branch, next to the saved scores.
+- **Weight.** `assets/data.js` weighs 482 KB, and 444 KB of it is the Toit & Trajet geometry. The plan: draw the map at build time and load the commune details only on interaction. *Done:* each figure is drawn into the HTML at build time, as SVG. `scripts/figures/make-data.mjs` cuts the data down to what the figures draw, in `src/data/`, with each commune reduced to a point. The details load with the figure's island when it nears the screen, not on interaction: the Toit & Trajet island, data included, weighs about 30 KB gzipped.
+- **Code.** The figures are plain SVG, with no library. *Done:* they're islands, like the Milan map (`src/islands/`), and share their keyboard, tooltip and live region (`src/components/Plot.jsx`).
+- **Fig. 1.** It changes colour in `src/map/layout.js` (`GREY_LO`, `GREY_HI` and `FLAG`). `tools/make-fig1.mjs` has the values. *Done.*
+- **Copy.** Every new caption needs its French version. *Done*, for every caption, label and tooltip.
+- **Stockz.** The daily series behind Fig. 4 would be committed to Stockz's `bench` branch, next to the saved scores. *Not done:* the series is in this repository only (`assets/data.js`, then `src/data/stockz.js`).
 
 ## Regenerate
 
