@@ -2,7 +2,7 @@
 import { work } from '../content/work/index.js'
 
 // Production origin, for canonical URLs, Open Graph and the sitemap.
-export const SITE_URL = 'https://ronic-portfolio3-d.vercel.app'
+export const SITE_URL = 'https://ronictakougang.fr'
 
 export const homePath = (lang) => (lang === 'fr' ? '/' : '/en/')
 export const workPath = (lang, slug) => (lang === 'fr' ? `/work/${slug}/` : `/en/work/${slug}/`)

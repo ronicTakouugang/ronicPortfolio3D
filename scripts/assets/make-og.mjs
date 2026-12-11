@@ -16,7 +16,7 @@ fs.mkdirSync(out, { recursive: true })
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const t = (s, lang) => esc(typo(plain(s), lang))
-const DOMAIN = 'ronic-portfolio3-d.vercel.app'
+const DOMAIN = 'ronictakougang.fr'
 const KICKER = { en: 'Case study', fr: 'Étude de cas' }
 
 const css = `

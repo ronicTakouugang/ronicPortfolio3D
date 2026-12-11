@@ -2,7 +2,7 @@
 
 A bilingual data engineering portfolio where every figure is drawn from the real data of the projects it presents.
 
-**Live:** [ronic-portfolio3-d.vercel.app](https://ronic-portfolio3-d.vercel.app/) (French at `/`, English at [`/en/`](https://ronic-portfolio3-d.vercel.app/en/))
+**Live:** [ronictakougang.fr](https://ronictakougang.fr/) (French at `/`, English at [`/en/`](https://ronictakougang.fr/en/))
 
 <p>
   <img src="docs/readme/home-desktop.webp" alt="Home page on a 1440 px screen: the name, a short introduction, and Fig. 1, an isometric map of Milan's 10,000 zones with the ones flagged on 1 January 2014 in vermilion, above a bar chart of flagged zones per day." width="74%">
